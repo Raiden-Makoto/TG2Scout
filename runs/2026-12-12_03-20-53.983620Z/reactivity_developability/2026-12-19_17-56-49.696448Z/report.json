@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "source_manifest_sha256": "50b8156911b495c52388a6d36bd8d5b9bc45d713ddb8dd878f77ac735c6286a3",
+  "input_sha256": {
+    "scripts/reactivity/report_reactivity_developability.py": "2f99b4128e7e91c0eba9422dfdfe43e675c77fdb58567715554e00ef59420f15",
+    "scripts/reactivity/report_reactivity_developability.r": "b3126cd74143bdf0e39ee71fb45eb2fd5e5b2c4a9916bad37daaad8ece19dd89"
+  },
+  "output_sha256": {
+    "warhead_reactivity.csv": "18170845c6b67a8479a881238e7eca1a4b4ee2fdce8bf46587b0f602221b65c4",
+    "developability_profile.csv": "f0285bb30487ff14eabcd7829d171d65f8b24ebadb689b3742eaf8c6afbc13b7",
+    "lead_vs_active_summary.csv": "1108bd95d6ae42e0067e1a67bcdd51ef0c10bbed81ce566fe2888affcaa7fcc2",
+    "reactivity_developability.png": "dfb39de271986ef940ad373f55c36b7ddb056feb9f5778e789d3057544ebb5cb",
+    "reactivity_developability.pdf": "419c63aab883ab0be00a40249543c13d127567b302eca3377295429618ecfddc",
+    "report.md": "1a05f6d99224cd05a0712552dbbd4a37860bbc2a150b748ff09662e28b474e3a"
+  }
+}

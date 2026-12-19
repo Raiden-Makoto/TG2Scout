@@ -1,0 +1,8 @@
+entity_id,role,parent_ki_nm,mw,clogp,tpsa,qed,sa_score,egan_gi_pass,gut_tpsa_ge_120,unspecified_alkene,brenk_warhead_alerts,brenk_non_warhead_alerts,warhead_id,delta_E_add_kcal_mol,delta_E_enolate_kcal_mol,f_plus_beta,omega_beta_ev,planarity_deviation_deg
+CHEMBL6167444,chembl_active,590.0,373.497,1.564,69.72,0.7606,4.278,True,False,0,Michael_acceptor_1,,active_sec_acrylamide,-29.691,-11.868,0.069,0.75112,0.81
+CHEMBL6151652,chembl_active,1380.0,373.497,1.518,60.93,0.7022,3.768,True,False,0,Michael_acceptor_1,,active_tert_nme_acrylamide,-30.983,-11.485,0.067,0.73432,29.08
+CHEMBL6149222,seed_parent,112000.0,413.562,2.346,69.72,0.7195,4.413,True,False,0,Michael_acceptor_1,,active_sec_acrylamide,-29.691,-11.868,0.069,0.75112,0.81
+CHEMBL6160356,seed_parent,19000.0,387.524,1.908,60.93,0.6773,3.788,True,False,0,Michael_acceptor_1,,active_tert_net_acrylamide,-30.216,-11.052,0.069,0.77274,21.56
+cand_006,hold_geometry_sampling_review;primary_pose_validation,112000.0,427.589,2.736,69.72,0.7016,4.448,True,False,0,Michael_acceptor_1,,lead1_cand6_E_crotonamide,-25.883,-7.124,0.097,0.9753,0.38
+cand_039,hold_geometry_sampling_review;primary_pose_validation,112000.0,427.589,2.736,69.72,0.7016,4.448,True,False,1,Michael_acceptor_1,,lead1_cand39_Z_crotonamide,-27.676,-8.926,0.097,1.02096,2.69
+cand_053,hold_receptor_and_strain_review;co_lead_packing_validation,19000.0,542.518,4.198,60.93,0.5068,3.798,True,False,0,Michael_acceptor_1,,lead2_cand53_Z_brcinnamamide,-25.224,-9.751,0.039,0.48962,69.57

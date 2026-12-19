@@ -1,0 +1,81 @@
+active_deliverable = "runs/active_deliverable.json"
+db_path = "celiac.duckdb"
+generation_run = "runs/2026-12-12_03-20-53.983620Z"
+output_base = "runs/2026-12-12_03-20-53.983620Z/reactivity_developability"
+gfn_level = 2
+alpb_solvent = "water"
+opt_level = "normal"
+n_conformers = 5
+embedding_seed = 8101
+per_xtb_timeout_seconds = 300
+cb_s_max_angstrom = 2.2
+
+[[warheads]]
+id = "active_sec_acrylamide"
+group = "active_parent"
+label = "ChEMBL sec-acrylamide (6149222 / 6167444)"
+smiles = "C=CC(=O)NCC(=O)N(C)C"
+notes = "Warhead of parent CHEMBL6149222 (112 uM) and top active CHEMBL6167444 (0.59 uM)"
+
+[[warheads]]
+id = "active_tert_nme_acrylamide"
+group = "active_parent"
+label = "ChEMBL tert-NMe acrylamide (6151652)"
+smiles = "C=CC(=O)N(C)CC(=O)N(C)C"
+notes = "Warhead of top tertiary active CHEMBL6151652 (1.38 uM)"
+
+[[warheads]]
+id = "active_tert_net_acrylamide"
+group = "active_parent"
+label = "ChEMBL tert-NEt acrylamide (6160356)"
+smiles = "C=CC(=O)N(CC)CC(=O)N(C)C"
+notes = "Warhead of parent CHEMBL6160356 (19 uM)"
+
+[[warheads]]
+id = "native_9BC2_enoate_amide"
+group = "native_reference"
+label = "9BC2 native (E)-enoate amide"
+smiles = "CC/C=C/C(=O)N(C)C"
+notes = "Unreacted (E)-beta-alkyl Michael warhead of 9BC2 crystal inhibitor (A1ALE)"
+
+[[warheads]]
+id = "lead1_cand6_E_crotonamide"
+group = "lead"
+label = "Lead 1: Cand 6 / 39-(E) crotonamide"
+smiles = "C/C=C/C(=O)NCC(=O)N(C)C"
+notes = "Priority 1 Lead (Candidate 6 and (E) isomer of Candidate 39)"
+
+[[warheads]]
+id = "lead1_cand39_Z_crotonamide"
+group = "lead_isomer"
+label = "Cand 39-(Z) crotonamide isomer"
+smiles = "C/C=C\\C(=O)NCC(=O)N(C)C"
+notes = "(Z) geometric isomer of Candidate 39 (unspecified alkene)"
+
+[[warheads]]
+id = "lead2_cand53_Z_brcinnamamide"
+group = "lead"
+label = "Lead 2: Cand 53 (Z)-Br-cinnamamide"
+smiles = "CCN(CC(=O)N(C)C)C(=O)/C=C\\c1cccc(Br)c1"
+notes = "Priority 2 Co-Lead (Candidate 53)"
+
+[[warheads]]
+id = "control_cand53_E_brcinnamamide"
+group = "control_isomer"
+label = "Cand 53-(E) Br-cinnamamide control"
+smiles = "CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(Br)c1"
+notes = "(E) geometric isomer control for Candidate 53"
+
+[[warheads]]
+id = "ref_high_N_phenylacrylamide"
+group = "sanity_anchor"
+label = "Anchor: N-phenylacrylamide (high)"
+smiles = "C=CC(=O)Nc1ccccc1"
+notes = "Upper-reactivity amide sanity anchor"
+
+[[warheads]]
+id = "ref_low_beta_dimethylacrylamide"
+group = "sanity_anchor"
+label = "Anchor: beta,beta-dimethylacrylamide (low)"
+smiles = "CC(C)=CC(=O)N(C)C"
+notes = "Low-reactivity beta,beta-disubstituted sanity anchor"

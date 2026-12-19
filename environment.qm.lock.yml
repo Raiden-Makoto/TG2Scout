@@ -1,0 +1,22 @@
+name: celiac-qm
+channels:
+  - conda-forge
+dependencies:
+  - _openmp_mutex=4.5=8_kmp_llvm
+  - cpcm-x=1.1.0=gfortran_h69f682d_1
+  - dftd4=4.2.0=gfortran_hc17bbfb_1
+  - jonquil=0.3.2=gfortran_h04795c8_0
+  - libblas=3.11.0=12_h51639a9_openblas
+  - libgcc=16.2.0=h3cf6597_8
+  - libgfortran=16.2.0=h07b0088_8
+  - libgfortran5=16.2.0=hdb7a957_8
+  - liblapack=3.11.0=12_hd9741b5_openblas
+  - libopenblas=0.3.34=openmp_h5e6e99c_1
+  - llvm-openmp=23.1.7=ha11b98b_0
+  - mctc-lib=0.5.2=gfortran_h0230218_0
+  - multicharge=0.5.0=gfortran_hc17bbfb_2
+  - numsa=0.2.0=gfortran_h04795c8_2
+  - simple-dftd3=1.4.0=gfortran_h0230218_1
+  - tblite=0.6.0=gfortran_hc17bbfb_0
+  - toml-f=0.5.2=gfortran_h04795c8_0
+  - xtb=6.7.1=gfortran_hc17bbfb_5

@@ -1495,3 +1495,33 @@ pose SDFs and views, CSV/SMI exports, and a hash-verified manifest
 (`deliverable.json`). All 10 files reproduce byte-for-byte on rerun.
 
 [Deliverable #1 report, lead tables, pose SDFs, and DuckDB query](runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/report.md)
+
+
+## Warhead reactivity (GFN2-xTB) and celiac developability profile
+
+A separate lightweight Conda environment (`.conda/qm`, `environment.qm.yml` /
+`environment.qm.lock.yml`) runs **GFN2-xTB 6.7.1 / ALPB(water)** via
+`scripts/reactivity/run_xtb.sh` on 10 truncated Michael-acceptor models
+(unreacted warhead, neutral MeSH adduct, anionic MeS⁻ enolate intermediate,
+and condensed Fukui `--vfukui`), paired with RDKit developability profiling
+across all 17 ChEMBL actives and 54 eligible generated candidates.
+
+- **Active ChEMBL window (n=3 scaffolds):** ΔE_add `−30.98` to `−29.69`,
+  ΔE_enolate `−11.87` to `−11.05` kcal/mol, f⁺(β-C) `0.0670`–`0.0690`.
+- **9BC2 native `(E)`-enoate amide:** ΔE_add `−27.90`, ΔE_enolate `−3.14` kcal/mol.
+- **Lead 1 (`cand_006` `(E)` / `cand_039` `(Z)` crotonamide):** ΔE_enolate
+  `−7.12` / `−8.93` kcal/mol, planar (`0.4°`–`2.7°` dev) — cleanly between
+  `9BC2` native and ChEMBL actives. Candidate 39 carries an unspecified alkene.
+- **Lead 2 (`cand_053` `(Z)`-Br-cinnamamide):** ΔE_enolate `−9.75` kcal/mol,
+  but sterically twisted out of conjugation (`69.6°` dev vs `17.5°` for `(E)`
+  control), lowering f⁺(β-C) to `0.0390`.
+- **Celiac gut-restriction:** All 17 ChEMBL actives and both leads sit below
+  TPSA `120`–`131.6 Å²` (Egan GI-absorbable); both leads have zero non-warhead
+  Brenk alerts (`SA_Score` `4.45` for 6/39, `3.80` for 53).
+
+```sh
+Rscript scripts/reactivity/assess_reactivity_developability.r
+Rscript scripts/reactivity/report_reactivity_developability.r runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z
+```
+
+[Reactivity & developability report, CSV tables, and 2-panel figure](runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z/report.md)

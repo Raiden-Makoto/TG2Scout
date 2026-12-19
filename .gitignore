@@ -58,3 +58,5 @@ runs/*/packing_redocking/*/variants/*/*/raw/
 runs/*/protonation_sensitivity/*/receptors/*/grids/
 runs/*/protonation_sensitivity/*/receptors/*/raw/
 runs/*/protonation_sensitivity/*/variants/*/*/raw/
+
+runs/*/reactivity_developability/*/raw/

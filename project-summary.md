@@ -1,7 +1,7 @@
 # TG2Scout — agent handoff
 
-Last verified: 2026-12-19, after completing Deliverable #1 (`deliverable_01`).
-Repository baseline before this handoff: commit `8e4c7cc` (plus uncommitted Deliverable #1 checkpoint work).
+Last verified: 2026-12-19, after Deliverable #1 and GFN2-xTB warhead reactivity + celiac developability profiling.
+Repository baseline before this update: commit `59fd0f5` (`dliverable #1 complete`).
 
 ## Start here
 
@@ -175,7 +175,8 @@ All current candidate experiments belong to generation run **`runs/2026-12-12_03
 | 53 paired redocking | `packing_redocking/2026-12-19_01-59-02.049796Z` | 2,250 GPU searches (fresh seeds `[6007, 6101, 6203, 6301, 6421]`). Native 5/5 each; 1,500/1,500 QC-valid; **5/5 clean top-1** across all 3 receptors and all 4 frozen references; 0 exceptions/rebuilt contacts/observed H-bonds. Refined median penalty ~20.2 vs ~25.4 unrefined (paired Δ −5.19). 46/46 outputs byte-for-byte identical; 11/11 tests passed. |
 | Updated shortlist review | `shortlist_review/2026-12-19_02-31-23.812150Z` | Active pointer updated (`runs/active_shortlist.json`); frozen pre-53 snapshot untouched. Priority 1: `6/39` refined `core_02` (Gln276 H-bond; 1 `mp0` Glu329 exception). Priority 2: `53` refined `core_01` (co-lead packing validation; 0 exceptions). 18/18 shortlist tests passed; 6/6 outputs byte-for-byte identical. |
 | 9BC2 His335 protonation sensitivity | `protonation_sensitivity/2026-12-19_03-32-24.922674Z` | 2,250 GPU searches (`HIP` +1 / `HID` 0 / `HIE` 0, fresh seeds `[7001, 7103, 7207, 7307, 7411]`). Native 5/5 each; 1,500/1,500 QC-valid; **5/5 clean top-1** for both leads across all 3 states; 0 exceptions; ≤0.11 kcal/mol median score shifts; 6/39 Gln276 H-bond 5/5 each. 47/47 outputs byte-for-byte identical; 7/7 tests passed. |
-| **Latest: Deliverable #1** | **`deliverable/2026-12-19_04-41-20.061137Z`** | **Active pointer `runs/active_deliverable.json`. Added `docking_shortlist_evidence` table and `portfolio_candidates` view to `celiac.duckdb`. Exported 8 candidate rows (6 unique products; 3 rows for 2 validated leads), 2 representative 3D pose SDFs/views, CSV/SMI, report, and manifest. 10/10 files byte-for-byte identical.** |
+| Deliverable #1 | `deliverable/2026-12-19_04-41-20.061137Z` | Active pointer `runs/active_deliverable.json`. Added `docking_shortlist_evidence` table and `portfolio_candidates` view to `celiac.duckdb`. Exported 8 candidate rows (6 unique products; 3 rows for 2 validated leads), 2 representative 3D pose SDFs/views, CSV/SMI, report, and manifest. 10/10 files byte-for-byte identical. |
+| **Latest: GFN2-xTB reactivity & developability** | **`reactivity_developability/2026-12-19_17-56-49.696448Z`** | **Separate `.conda/qm` (`xtb 6.7.1`, `environment.qm*.yml`). 10 truncated warheads (ΔE_add, ΔE_enolate, Fukui) + RDKit developability across 17 ChEMBL actives & 54 generated candidates. Lead 1 (`6/39`) sits between `9BC2` native and active acrylamides; Lead 2 (`53`) has ΔE_enolate `−9.75` kcal/mol but `69.6°` conjugation twist; zero non-warhead Brenk alerts.** |
 
 The original 6/39 pooled Glu329-contacting family remains tip-sensitive. The current priority is its **core-02 Gln276 alternative**, not rehabilitation of the original global score winner. Candidate39 aliases candidate6 after saturation of the Michael acceptor; do not count it as an independent hit. Likewise, two core geometries of one product are not two compounds.
 
