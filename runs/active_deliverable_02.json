@@ -1,0 +1,11 @@
+{
+  "deliverable_id": "deliverable_02",
+  "manifest": "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/deliverable_02.json",
+  "manifest_sha256": "0cce8223fad286d5cd6a6792e6cd38f255bbfb27a1aaac5d46ebf858b9f5fb12",
+  "report": "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/report.md",
+  "candidates_csv": "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/deliverable_02_candidates.csv",
+  "leads_csv": "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/deliverable_02_leads.csv",
+  "leads_smi": "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/deliverable_02_leads.smi",
+  "db_table": "deliverable_02_evidence",
+  "db_view": "portfolio_candidates_v2"
+}

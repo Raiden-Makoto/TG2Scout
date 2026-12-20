@@ -1658,3 +1658,44 @@ bash scripts/docking/run.sh python -m unittest discover -s tests -p test_sensiti
 ```
 
 [53_E_3F_Ph Glu329 & His335 sensitivity report, CSV tables, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/report.md)
+
+
+## Deliverable #2 — Integrated portfolio package (`deliverable_02`)
+
+Reproducible, hash-verified portfolio checkpoint uniting GFN2-xTB warhead
+reactivity/developability, explicit-solvent OpenMM MD (`1 ns` each), the
+planar Candidate 53 analogue series, and full `53_E_3F_Ph` Glu329 + His335
+sensitivity parity in **additive DuckDB objects** (`deliverable_02_evidence`
+table and `portfolio_candidates_v2` SQL view). **Deliverable #1
+(`runs/active_deliverable.json` / `portfolio_candidates`) remains frozen and
+untouched.**
+
+- **Priority 1 — `53_E_3F_Ph` (`rational_planar_analogue`):** `0.1°` twist,
+  `ΔE_enolate −7.11`, `−61 Da` / `−0.62 cLogP` vs `53`, `Glu329` `5/5 / 5/5 /
+  5/5`, `His335` `5/5 / 5/5 / 5/5`, `ASN333:ND2` `25/25`, MD **`2.216 Å`**
+  (`96% < 2.5 Å`).
+- **Priority 2 — `53_E_Br_isomer` (`rational_isomer_flip`) & `cand_053`
+  (`mol2mol_generated`):** shared adduct, `Glu329` `5/5`, `His335` `5/5`, MD
+  `2.603 Å` (`TRP241 99%`, `GLN276-H₂O 74%`).
+- **Priority 3 — `cand_006` & `cand_039` (`mol2mol_generated`):** demoted after
+  MD drift (`5.376 Å`, `7%` `GLN276-H₂O`) and 1 `mp0` Glu329 exception.
+- **Backups:** `53_E_3CN_Ph` (`4.055 Å`, `TRP241 100%`, `GLN276-H₂O 79%`) and
+  `53_E_3pyridyl_NH` (`6.074 Å`, `GLN276-H₂O 82%`).
+- All 13 exported bundle files reproduce byte-for-byte on rerun.
+
+```sh
+Rscript scripts/deliverable/export_deliverable_02.r
+Rscript scripts/deliverable/export_deliverable_02.r --output runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z
+bash scripts/docking/run.sh python -m unittest discover -s tests -p test_deliverable_02.py
+```
+
+```sql
+SELECT priority, entry_id, candidate_index, origin, parent_molecule_chembl_id,
+       generation_nll, warhead_twist_deg, delta_E_enolate_kcal_mol,
+       glu329_clean_top1, his335_clean_top1, md_ligand_rmsd_med_A, md_pct_lt_2p5A
+FROM portfolio_candidates_v2
+ORDER BY priority NULLS LAST, md_ligand_rmsd_med_A;
+```
+
+Active pointer: [runs/active_deliverable_02.json](runs/active_deliverable_02.json) ·
+[Deliverable #2 report, CSVs, poses, and 3-panel summary figure](runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/report.md)

@@ -1,7 +1,7 @@
 # TG2Scout — agent handoff
 
-Last verified: 2026-12-20, after `53_E_3F_Ph` Glu329 & His335 sensitivity docking (full parity with `53` and `6/39`).
-Repository baseline before this update: committed analogue MD run (`2026-12-20_02-21-17.028495Z`).
+Last verified: 2026-12-20, after **Deliverable #2 (`deliverable_02`)** packaging and DuckDB integration.
+Repository baseline before this update: committed `53_E_3F_Ph` sensitivity run (`2026-12-20_18-39-37.608440Z`).
 
 ## Start here
 
@@ -288,4 +288,4 @@ bash scripts/docking/run.sh python -m unittest discover -s tests -p test_shortli
 
 `refine_packing.r` starts a **new**120-minimization experiment; it is not required to continue. `redock_refined_pair.r` starts the existing **6/39** experiment; it does not perform the missing53 task. `review_shortlist.r` starts a new review and updates the active pointer; its currently frozen sources predate the53 refinement, so it does not automatically incorporate that new evidence. Treat report reruns as writes to derived artifacts; verify hashes afterward, especially if a producer/report script was changed.
 
-**Checkpoint status: `53_E_3F_Ph` now has full evidence parity with `53` and `6/39` (`runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/`).** Across 2,500 GPU searches (`5` frozen variants × `5` seeds × `50` runs, `1,250/1,250` valid clean candidate poses), **`53_E_3F_Ph` achieved `25/25` strict clean top-1** (`Glu329` `5/5 / 5/5 / 5/5`, `His335` `5/5 / 5/5 / 5/5`, `≤ 0.10 kcal/mol` shift, `ASN333:ND2` H-bond `25/25`, `His335 ≤ 4 Å` `25/25`, `0` rebuilt exceptions). All native gates passed (`5/5` on 4 variants, `4/5` on `his335_HIE`). Next step: package **Deliverable #2** (`deliverable_02`) uniting `53_E_3F_Ph`, `53`, and `6/39` with full QM, developability, MD, and sensitivity evidence.
+**Checkpoint reached: Deliverable #2 (`deliverable_02`) is complete and verified.** Active pointer: [runs/active_deliverable_02.json](runs/active_deliverable_02.json) · DuckDB view: `portfolio_candidates_v2` (7 rows: 5 ranked leads + 2 MD-evaluated backups; Deliverable #1 `portfolio_candidates` untouched). Priority 1 is **`53_E_3F_Ph`** (`rational_planar_analogue`, `0.1°` twist, `Glu329/His335 25/25`, MD **`2.216 Å`**, `96% < 2.5 Å`); Priority 2 is **`53_E_Br_isomer` / `cand_053`** (`2.603 Å`, `TRP241 99%`, `GLN276-H₂O 74%`); Priority 3 is **`cand_006` / `cand_039`** (`5.376 Å`, demoted after MD drift). Next step: commit Deliverable #2, then advance `53_E_3F_Ph` & `53-(E)` toward longer replicate MD (`5 ns × 2–3 seeds`) or experimental TG2 gluten-deamidation assay handoff.

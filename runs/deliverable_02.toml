@@ -1,0 +1,11 @@
+deliverable_id = "deliverable_02"
+db_path = "celiac.duckdb"
+output_base = "runs/2026-12-12_03-20-53.983620Z/deliverable_02"
+pointer_path = "runs/active_deliverable_02.json"
+
+deliverable_01_dir = "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z"
+reactivity_dir = "runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z"
+md_baseline_dir = "runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z"
+planar_analogues_dir = "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z"
+md_analogues_dir = "runs/2026-12-12_03-20-53.983620Z/md_analogues_53/2026-12-20_02-21-17.028495Z"
+sensitivity_3f_dir = "runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z"
