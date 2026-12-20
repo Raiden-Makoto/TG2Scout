@@ -1,0 +1,116 @@
+output_base = "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53"
+reference_preparation = "tools/9BC2/redocking"
+search_config = "runs/redocking.toml"
+evaluation_config = "runs/candidate_docking.toml"
+lead53_reference_sdf = "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf"
+frozen_reactivity_csv = "runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z/warhead_reactivity.csv"
+
+# Stage 1: GFN2-xTB / ALPB(water) warhead planarity & reactivity
+gfn_level = 2
+alpb_solvent = "water"
+opt_level = "normal"
+n_conformers = 5
+embedding_seed = 9201
+per_xtb_timeout_seconds = 300
+cb_s_max_angstrom = 2.2
+
+# Stage 2/3: Apple M3 Pro GPU 9BC2 covalent docking
+seeds = [7001, 7109, 7213]
+runs_per_seed = 50
+per_job_timeout_seconds = 600
+max_preparation_frame_error_angstrom = 0.005
+amide_window_degrees = 10.0
+amide_force_constant = 100.0
+minimization_iterations = 2000
+embedding_max_iterations = 500
+max_reference_conformers = 5
+
+[[analogues]]
+id = "53_Z_Br_parent"
+group = "parent"
+label = "Cand 53 (Z)-3-Br-cinnamamide (parent)"
+full_smiles = 'CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C\c1cccc(Br)c1'
+warhead_smiles = 'CCN(CC(=O)N(C)C)C(=O)/C=C\c1cccc(Br)c1'
+dock_new_adduct = false
+notes = "Original twisted (Z) Lead 2; shares saturated covalent adduct with 53_E_Br_isomer (uses 53_refined_control)."
+
+[[analogues]]
+id = "53_E_Br_isomer"
+group = "isomer_control"
+label = "Cand 53 (E)-3-Br-cinnamamide (isomer)"
+full_smiles = 'CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccc(Br)c1'
+warhead_smiles = 'CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(Br)c1'
+dock_new_adduct = false
+notes = "Planar (E) double-bond isomer of Lead 2; identical saturated covalent adduct to 53_Z_Br_parent (uses 53_refined_control)."
+
+[[analogues]]
+id = "53_E_Ph"
+group = "planar_aryl"
+label = "(E)-cinnamamide (H)"
+full_smiles = 'CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1ccccc1'
+warhead_smiles = 'CCN(CC(=O)N(C)C)C(=O)/C=C/c1ccccc1'
+dock_new_adduct = true
+notes = "Removes Br to reduce MW (-79 Da) and cLogP (-0.76) while testing planar (E)-phenyl packing."
+
+[[analogues]]
+id = "53_E_3F_Ph"
+group = "planar_aryl"
+label = "(E)-3-F-cinnamamide"
+full_smiles = 'CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccc(F)c1'
+warhead_smiles = 'CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(F)c1'
+dock_new_adduct = true
+notes = "Bioisosteric 3-F replacement of 3-Br: lower MW (-61 Da), inductive activation, planar (E) warhead."
+
+[[analogues]]
+id = "53_E_3CN_Ph"
+group = "planar_aryl"
+label = "(E)-3-CN-cinnamamide"
+full_smiles = 'CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccc(C#N)c1'
+warhead_smiles = 'CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(C#N)c1'
+dock_new_adduct = true
+notes = "Electron-withdrawing polar 3-CN: increases TPSA (+23.8 A^2) and Michael reactivity."
+
+[[analogues]]
+id = "53_E_3pyridyl"
+group = "planar_heteroaryl"
+label = "(E)-3-pyridyl-acrylamide"
+full_smiles = 'CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccnc1'
+warhead_smiles = 'CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccnc1'
+dock_new_adduct = true
+notes = "3-pyridyl analogue: cuts cLogP by 1.37, raises QED and TPSA, adds H-bond acceptor."
+
+[[analogues]]
+id = "53_E_4pyridyl"
+group = "planar_heteroaryl"
+label = "(E)-4-pyridyl-acrylamide"
+full_smiles = 'CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1ccncc1'
+warhead_smiles = 'CCN(CC(=O)N(C)C)C(=O)/C=C/c1ccncc1'
+dock_new_adduct = true
+notes = "4-pyridyl analogue: stronger resonance activation of beta-C with lower cLogP."
+
+[[analogues]]
+id = "53_E_crotonamide"
+group = "planar_alkyl"
+label = "(E)-crotonamide (beta-Me)"
+full_smiles = 'CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/C'
+warhead_smiles = 'CCN(CC(=O)N(C)C)C(=O)/C=C/C'
+dock_new_adduct = true
+notes = "Truncated planar (E)-crotonamide on the 53 piperazine core; same 3D face corresponds to (R) CIP label."
+
+[[analogues]]
+id = "53_E_3F_Ph_NH"
+group = "planar_nh_hybrid"
+label = "NH-(E)-3-F-cinnamamide"
+full_smiles = 'O=C(/C=C/c1cccc(F)c1)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1'
+warhead_smiles = 'O=C(/C=C/c1cccc(F)c1)NCC(=O)N(C)C'
+dock_new_adduct = true
+notes = "Secondary-amide NH hybrid of 3-F-cinnamamide on 53 core (eliminates tertiary-amide steric clash)."
+
+[[analogues]]
+id = "53_E_3pyridyl_NH"
+group = "planar_nh_hybrid"
+label = "NH-(E)-3-pyridyl-acrylamide"
+full_smiles = 'O=C(/C=C/c1cccnc1)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1'
+warhead_smiles = 'O=C(/C=C/c1cccnc1)NCC(=O)N(C)C'
+dock_new_adduct = true
+notes = "Secondary-amide NH hybrid of 3-pyridyl on 53 core (best QED/cLogP + planar conjugation)."

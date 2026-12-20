@@ -63,3 +63,7 @@ runs/*/reactivity_developability/*/raw/
 
 runs/*/md_stability/*/raw/
 runs/*/md_stability/*/systems/*/raw/
+
+runs/*/planar_analogues_53/*/raw/
+runs/*/planar_analogues_53/*/inputs/*/raw/
+runs/*/planar_analogues_53/*/variants/*/*/raw/

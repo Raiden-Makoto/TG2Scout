@@ -1,0 +1,2297 @@
+{
+  "status": "complete",
+  "configuration": {
+    "output_base": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53",
+    "reference_preparation": "tools/9BC2/redocking",
+    "search_config": "runs/redocking.toml",
+    "evaluation_config": "runs/candidate_docking.toml",
+    "lead53_reference_sdf": "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf",
+    "frozen_reactivity_csv": "runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z/warhead_reactivity.csv",
+    "gfn_level": 2,
+    "alpb_solvent": "water",
+    "opt_level": "normal",
+    "n_conformers": 5,
+    "embedding_seed": 9201,
+    "per_xtb_timeout_seconds": 300,
+    "cb_s_max_angstrom": 2.2,
+    "seeds": [
+      7001,
+      7109,
+      7213
+    ],
+    "runs_per_seed": 50,
+    "per_job_timeout_seconds": 600,
+    "max_preparation_frame_error_angstrom": 0.005,
+    "amide_window_degrees": 10.0,
+    "amide_force_constant": 100.0,
+    "minimization_iterations": 2000,
+    "embedding_max_iterations": 500,
+    "max_reference_conformers": 5,
+    "analogues": [
+      {
+        "id": "53_Z_Br_parent",
+        "group": "parent",
+        "label": "Cand 53 (Z)-3-Br-cinnamamide (parent)",
+        "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C\\c1cccc(Br)c1",
+        "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C\\c1cccc(Br)c1",
+        "dock_new_adduct": false,
+        "notes": "Original twisted (Z) Lead 2; shares saturated covalent adduct with 53_E_Br_isomer (uses 53_refined_control)."
+      },
+      {
+        "id": "53_E_Br_isomer",
+        "group": "isomer_control",
+        "label": "Cand 53 (E)-3-Br-cinnamamide (isomer)",
+        "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccc(Br)c1",
+        "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(Br)c1",
+        "dock_new_adduct": false,
+        "notes": "Planar (E) double-bond isomer of Lead 2; identical saturated covalent adduct to 53_Z_Br_parent (uses 53_refined_control)."
+      },
+      {
+        "id": "53_E_Ph",
+        "group": "planar_aryl",
+        "label": "(E)-cinnamamide (H)",
+        "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1ccccc1",
+        "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1ccccc1",
+        "dock_new_adduct": true,
+        "notes": "Removes Br to reduce MW (-79 Da) and cLogP (-0.76) while testing planar (E)-phenyl packing."
+      },
+      {
+        "id": "53_E_3F_Ph",
+        "group": "planar_aryl",
+        "label": "(E)-3-F-cinnamamide",
+        "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccc(F)c1",
+        "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(F)c1",
+        "dock_new_adduct": true,
+        "notes": "Bioisosteric 3-F replacement of 3-Br: lower MW (-61 Da), inductive activation, planar (E) warhead."
+      },
+      {
+        "id": "53_E_3CN_Ph",
+        "group": "planar_aryl",
+        "label": "(E)-3-CN-cinnamamide",
+        "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccc(C#N)c1",
+        "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(C#N)c1",
+        "dock_new_adduct": true,
+        "notes": "Electron-withdrawing polar 3-CN: increases TPSA (+23.8 A^2) and Michael reactivity."
+      },
+      {
+        "id": "53_E_3pyridyl",
+        "group": "planar_heteroaryl",
+        "label": "(E)-3-pyridyl-acrylamide",
+        "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccnc1",
+        "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccnc1",
+        "dock_new_adduct": true,
+        "notes": "3-pyridyl analogue: cuts cLogP by 1.37, raises QED and TPSA, adds H-bond acceptor."
+      },
+      {
+        "id": "53_E_4pyridyl",
+        "group": "planar_heteroaryl",
+        "label": "(E)-4-pyridyl-acrylamide",
+        "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1ccncc1",
+        "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1ccncc1",
+        "dock_new_adduct": true,
+        "notes": "4-pyridyl analogue: stronger resonance activation of beta-C with lower cLogP."
+      },
+      {
+        "id": "53_E_crotonamide",
+        "group": "planar_alkyl",
+        "label": "(E)-crotonamide (beta-Me)",
+        "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/C",
+        "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/C",
+        "dock_new_adduct": true,
+        "notes": "Truncated planar (E)-crotonamide on the 53 piperazine core; same 3D face corresponds to (R) CIP label."
+      },
+      {
+        "id": "53_E_3F_Ph_NH",
+        "group": "planar_nh_hybrid",
+        "label": "NH-(E)-3-F-cinnamamide",
+        "full_smiles": "O=C(/C=C/c1cccc(F)c1)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1",
+        "warhead_smiles": "O=C(/C=C/c1cccc(F)c1)NCC(=O)N(C)C",
+        "dock_new_adduct": true,
+        "notes": "Secondary-amide NH hybrid of 3-F-cinnamamide on 53 core (eliminates tertiary-amide steric clash)."
+      },
+      {
+        "id": "53_E_3pyridyl_NH",
+        "group": "planar_nh_hybrid",
+        "label": "NH-(E)-3-pyridyl-acrylamide",
+        "full_smiles": "O=C(/C=C/c1cccnc1)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1",
+        "warhead_smiles": "O=C(/C=C/c1cccnc1)NCC(=O)N(C)C",
+        "dock_new_adduct": true,
+        "notes": "Secondary-amide NH hybrid of 3-pyridyl on 53 core (best QED/cLogP + planar conjugation)."
+      }
+    ]
+  },
+  "xtb_version": "* xtb version 6.7.1 (edcfbbe) compiled by 'runner@sat12-gn217-0cbadaec-b866-44ae-a866-732403219ae3-6E01A8DFFD18.local' on 2026-06-10",
+  "rdkit_version": "2026.09.3",
+  "reference_nucleophiles": {
+    "MeSH": {
+      "smiles": "CS",
+      "charge": 0,
+      "energy_eh": -7.412974430773,
+      "attempts": [
+        {
+          "conf": 0,
+          "ok": true,
+          "reason": "ok",
+          "cb_s_dist_A": null,
+          "energy_eh": -7.412974430773,
+          "converged": true,
+          "gap_ev": 4.645712715932,
+          "homo_ev": -10.0282,
+          "lumo_ev": -5.3824,
+          "dipole_debye": 0.903
+        }
+      ]
+    },
+    "MeS_minus": {
+      "smiles": "C[S-]",
+      "charge": -1,
+      "energy_eh": -7.201820778554,
+      "attempts": [
+        {
+          "conf": 0,
+          "ok": true,
+          "reason": "ok",
+          "cb_s_dist_A": null,
+          "energy_eh": -7.201820778554,
+          "converged": true,
+          "gap_ev": 4.408653751506,
+          "homo_ev": -7.8173,
+          "lumo_ev": -3.4086,
+          "dipole_debye": -0.392
+        }
+      ]
+    }
+  },
+  "frozen_references": {
+    "active_sec_acrylamide": {
+      "delta_E_add_kcal_mol": -29.691,
+      "delta_E_enolate_kcal_mol": -11.868,
+      "f_plus_beta": 0.069,
+      "omega_beta_ev": 0.75112,
+      "planarity_deviation_deg": 0.81
+    },
+    "active_tert_nme_acrylamide": {
+      "delta_E_add_kcal_mol": -30.983,
+      "delta_E_enolate_kcal_mol": -11.485,
+      "f_plus_beta": 0.067,
+      "omega_beta_ev": 0.73432,
+      "planarity_deviation_deg": 29.08
+    },
+    "active_tert_net_acrylamide": {
+      "delta_E_add_kcal_mol": -30.216,
+      "delta_E_enolate_kcal_mol": -11.052,
+      "f_plus_beta": 0.069,
+      "omega_beta_ev": 0.77274,
+      "planarity_deviation_deg": 21.56
+    },
+    "native_9BC2_enoate_amide": {
+      "delta_E_add_kcal_mol": -27.896,
+      "delta_E_enolate_kcal_mol": -3.136,
+      "f_plus_beta": 0.114,
+      "omega_beta_ev": 1.16469,
+      "planarity_deviation_deg": 19.51
+    },
+    "lead1_cand6_E_crotonamide": {
+      "delta_E_add_kcal_mol": -25.883,
+      "delta_E_enolate_kcal_mol": -7.124,
+      "f_plus_beta": 0.097,
+      "omega_beta_ev": 0.9753,
+      "planarity_deviation_deg": 0.38
+    },
+    "lead1_cand39_Z_crotonamide": {
+      "delta_E_add_kcal_mol": -27.676,
+      "delta_E_enolate_kcal_mol": -8.926,
+      "f_plus_beta": 0.097,
+      "omega_beta_ev": 1.02096,
+      "planarity_deviation_deg": 2.69
+    },
+    "lead2_cand53_Z_brcinnamamide": {
+      "delta_E_add_kcal_mol": -25.224,
+      "delta_E_enolate_kcal_mol": -9.751,
+      "f_plus_beta": 0.039,
+      "omega_beta_ev": 0.48962,
+      "planarity_deviation_deg": 69.57
+    },
+    "control_cand53_E_brcinnamamide": {
+      "delta_E_add_kcal_mol": -24.509,
+      "delta_E_enolate_kcal_mol": -9.037,
+      "f_plus_beta": 0.05,
+      "omega_beta_ev": 0.73412,
+      "planarity_deviation_deg": 17.46
+    },
+    "ref_high_N_phenylacrylamide": {
+      "delta_E_add_kcal_mol": -29.485,
+      "delta_E_enolate_kcal_mol": -13.253,
+      "f_plus_beta": 0.06,
+      "omega_beta_ev": 0.78671,
+      "planarity_deviation_deg": 0.05
+    },
+    "ref_low_beta_dimethylacrylamide": {
+      "delta_E_add_kcal_mol": -23.318,
+      "delta_E_enolate_kcal_mol": 7.675,
+      "f_plus_beta": 0.136,
+      "omega_beta_ev": 1.22994,
+      "planarity_deviation_deg": 40.2
+    }
+  },
+  "qm_results": [
+    {
+      "id": "53_Z_Br_parent",
+      "group": "parent",
+      "label": "Cand 53 (Z)-3-Br-cinnamamide (parent)",
+      "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C\\c1cccc(Br)c1",
+      "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C\\c1cccc(Br)c1",
+      "dock_new_adduct": false,
+      "notes": "Original twisted (Z) Lead 2; shares saturated covalent adduct with 53_E_Br_isomer (uses 53_refined_control).",
+      "developability": {
+        "mw": 542.518,
+        "clogp": 4.198,
+        "tpsa": 60.93,
+        "hbd": 0,
+        "hba": 3,
+        "rotatable_bonds": 6,
+        "fraction_csp3": 0.607,
+        "qed": 0.5068,
+        "sa_score": 3.798,
+        "lipinski_violations": 1,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 50.57,
+        "planarity_deviation_deg": 50.57,
+        "f_plus_beta": 0.05,
+        "f_plus_alpha": 0.065,
+        "f_plus_o": 0.078,
+        "omega_ev": 12.8613,
+        "omega_beta_ev": 0.64307
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -59.902563029114,
+          "homo_ev": -10.5421,
+          "lumo_ev": -7.4099,
+          "gap_ev": 3.132177888723,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 3,
+          "n_attempts": 3
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -67.358822984792,
+          "homo_ev": -9.9392,
+          "lumo_ev": -6.7791,
+          "gap_ev": 3.160098076014,
+          "cb_s_dist_A": 1.8470032245421257,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -67.118062805604,
+          "homo_ev": -8.5791,
+          "lumo_ev": -6.5507,
+          "gap_ev": 2.028399864291,
+          "cb_s_dist_A": 1.9952739995455946,
+          "n_valid_confs": 3,
+          "n_attempts": 5
+        }
+      },
+      "delta_E_add_kcal_mol": -27.162076967682,
+      "delta_E_enolate_kcal_mol": -8.583700800529119
+    },
+    {
+      "id": "53_E_Br_isomer",
+      "group": "isomer_control",
+      "label": "Cand 53 (E)-3-Br-cinnamamide (isomer)",
+      "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccc(Br)c1",
+      "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(Br)c1",
+      "dock_new_adduct": false,
+      "notes": "Planar (E) double-bond isomer of Lead 2; identical saturated covalent adduct to 53_Z_Br_parent (uses 53_refined_control).",
+      "developability": {
+        "mw": 542.518,
+        "clogp": 4.198,
+        "tpsa": 60.93,
+        "hbd": 0,
+        "hba": 3,
+        "rotatable_bonds": 6,
+        "fraction_csp3": 0.607,
+        "qed": 0.5068,
+        "sa_score": 3.798,
+        "lipinski_violations": 1,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 5.26,
+        "planarity_deviation_deg": 5.26,
+        "f_plus_beta": 0.053,
+        "f_plus_alpha": 0.063,
+        "f_plus_o": 0.089,
+        "omega_ev": 16.0297,
+        "omega_beta_ev": 0.84958
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -59.901830909644,
+          "homo_ev": -10.4965,
+          "lumo_ev": -7.8669,
+          "gap_ev": 2.629599391745,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 4,
+          "n_attempts": 4
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -67.358818132679,
+          "homo_ev": -9.9393,
+          "lumo_ev": -6.7788,
+          "gap_ev": 3.160434549184,
+          "cb_s_dist_A": 1.8467466194995927,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -67.118062804359,
+          "homo_ev": -8.5791,
+          "lumo_ev": -6.5507,
+          "gap_ev": 2.028399794565,
+          "cb_s_dist_A": 1.9952738388027478,
+          "n_valid_confs": 3,
+          "n_attempts": 5
+        }
+      },
+      "delta_E_add_kcal_mol": -27.6184441243808,
+      "delta_E_enolate_kcal_mol": -9.043111922852392
+    },
+    {
+      "id": "53_E_Ph",
+      "group": "planar_aryl",
+      "label": "(E)-cinnamamide (H)",
+      "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1ccccc1",
+      "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1ccccc1",
+      "dock_new_adduct": true,
+      "notes": "Removes Br to reduce MW (-79 Da) and cLogP (-0.76) while testing planar (E)-phenyl packing.",
+      "developability": {
+        "mw": 463.622,
+        "clogp": 3.436,
+        "tpsa": 60.93,
+        "hbd": 0,
+        "hba": 3,
+        "rotatable_bonds": 6,
+        "fraction_csp3": 0.607,
+        "qed": 0.6075,
+        "sa_score": 3.68,
+        "lipinski_violations": 0,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 13.99,
+        "planarity_deviation_deg": 13.99,
+        "f_plus_beta": 0.059,
+        "f_plus_alpha": 0.058,
+        "f_plus_o": 0.095,
+        "omega_ev": 14.2179,
+        "omega_beta_ev": 0.83886
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -56.319014093861,
+          "homo_ev": -10.5229,
+          "lumo_ev": -7.6268,
+          "gap_ev": 2.896157572718,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -63.77277872128,
+          "homo_ev": -9.7063,
+          "lumo_ev": -6.33,
+          "gap_ev": 3.376243893404,
+          "cb_s_dist_A": 1.843582002397362,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -63.526682946252,
+          "homo_ev": -8.2328,
+          "lumo_ev": -6.1018,
+          "gap_ev": 2.131015150625,
+          "cb_s_dist_A": 1.9608178617049727,
+          "n_valid_confs": 3,
+          "n_attempts": 5
+        }
+      },
+      "delta_E_add_kcal_mol": -25.59623484426093,
+      "delta_E_enolate_kcal_mol": -3.669721737739669
+    },
+    {
+      "id": "53_E_3F_Ph",
+      "group": "planar_aryl",
+      "label": "(E)-3-F-cinnamamide",
+      "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccc(F)c1",
+      "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(F)c1",
+      "dock_new_adduct": true,
+      "notes": "Bioisosteric 3-F replacement of 3-Br: lower MW (-61 Da), inductive activation, planar (E) warhead.",
+      "developability": {
+        "mw": 481.612,
+        "clogp": 3.575,
+        "tpsa": 60.93,
+        "hbd": 0,
+        "hba": 3,
+        "rotatable_bonds": 6,
+        "fraction_csp3": 0.607,
+        "qed": 0.5839,
+        "sa_score": 3.774,
+        "lipinski_violations": 0,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 0.12,
+        "planarity_deviation_deg": 0.12,
+        "f_plus_beta": 0.054,
+        "f_plus_alpha": 0.063,
+        "f_plus_o": 0.09,
+        "omega_ev": 15.4962,
+        "omega_beta_ev": 0.8368
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -60.550539511288,
+          "homo_ev": -10.4535,
+          "lumo_ev": -7.7736,
+          "gap_ev": 2.679929823226,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -68.005130081266,
+          "homo_ev": -9.8762,
+          "lumo_ev": -6.6809,
+          "gap_ev": 3.195225821166,
+          "cb_s_dist_A": 1.8497991410089956,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -67.763683143103,
+          "homo_ev": -8.4395,
+          "lumo_ev": -6.3447,
+          "gap_ev": 2.094797452177,
+          "cb_s_dist_A": 1.9715483424931646,
+          "n_valid_confs": 2,
+          "n_attempts": 5
+        }
+      },
+      "delta_E_add_kcal_mol": -26.114521625067884,
+      "delta_E_enolate_kcal_mol": -7.105197694700088
+    },
+    {
+      "id": "53_E_3CN_Ph",
+      "group": "planar_aryl",
+      "label": "(E)-3-CN-cinnamamide",
+      "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccc(C#N)c1",
+      "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccc(C#N)c1",
+      "dock_new_adduct": true,
+      "notes": "Electron-withdrawing polar 3-CN: increases TPSA (+23.8 A^2) and Michael reactivity.",
+      "developability": {
+        "mw": 488.632,
+        "clogp": 3.307,
+        "tpsa": 84.72,
+        "hbd": 0,
+        "hba": 4,
+        "rotatable_bonds": 6,
+        "fraction_csp3": 0.586,
+        "qed": 0.5753,
+        "sa_score": 3.869,
+        "lipinski_violations": 0,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 17.17,
+        "planarity_deviation_deg": 17.17,
+        "f_plus_beta": 0.041,
+        "f_plus_alpha": 0.051,
+        "f_plus_o": 0.071,
+        "omega_ev": 15.7906,
+        "omega_beta_ev": 0.64741
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -60.846158161444,
+          "homo_ev": -10.5057,
+          "lumo_ev": -7.8411,
+          "gap_ev": 2.6646390456,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 4,
+          "n_attempts": 4
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -68.300111325815,
+          "homo_ev": -9.9017,
+          "lumo_ev": -7.5913,
+          "gap_ev": 2.310419093921,
+          "cb_s_dist_A": 1.8485161213480996,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -68.057159446196,
+          "homo_ev": -8.5578,
+          "lumo_ev": -7.3755,
+          "gap_ev": 1.182338924259,
+          "cb_s_dist_A": 1.945585632287838,
+          "n_valid_confs": 1,
+          "n_attempts": 5
+        }
+      },
+      "delta_E_add_kcal_mol": -25.714543567849017,
+      "delta_E_enolate_kcal_mol": -5.760854615936481
+    },
+    {
+      "id": "53_E_3pyridyl",
+      "group": "planar_heteroaryl",
+      "label": "(E)-3-pyridyl-acrylamide",
+      "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1cccnc1",
+      "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1cccnc1",
+      "dock_new_adduct": true,
+      "notes": "3-pyridyl analogue: cuts cLogP by 1.37, raises QED and TPSA, adds H-bond acceptor.",
+      "developability": {
+        "mw": 464.61,
+        "clogp": 2.83,
+        "tpsa": 73.82,
+        "hbd": 0,
+        "hba": 4,
+        "rotatable_bonds": 6,
+        "fraction_csp3": 0.63,
+        "qed": 0.6071,
+        "sa_score": 3.82,
+        "lipinski_violations": 0,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 11.94,
+        "planarity_deviation_deg": 11.94,
+        "f_plus_beta": 0.053,
+        "f_plus_alpha": 0.062,
+        "f_plus_o": 0.089,
+        "omega_ev": 17.1209,
+        "omega_beta_ev": 0.90741
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -56.592215517234,
+          "homo_ev": -10.1726,
+          "lumo_ev": -7.8113,
+          "gap_ev": 2.361301445999,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -64.048137984894,
+          "homo_ev": -9.9169,
+          "lumo_ev": -7.0078,
+          "gap_ev": 2.909099485217,
+          "cb_s_dist_A": 1.8439808348090463,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -63.805203769852,
+          "homo_ev": -8.5348,
+          "lumo_ev": -6.4567,
+          "gap_ev": 2.078158941113,
+          "cb_s_dist_A": 2.003834490726538,
+          "n_valid_confs": 2,
+          "n_attempts": 4
+        }
+      },
+      "delta_E_add_kcal_mol": -26.95030003900127,
+      "delta_E_enolate_kcal_mol": -7.007695776512267
+    },
+    {
+      "id": "53_E_4pyridyl",
+      "group": "planar_heteroaryl",
+      "label": "(E)-4-pyridyl-acrylamide",
+      "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/c1ccncc1",
+      "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/c1ccncc1",
+      "dock_new_adduct": true,
+      "notes": "4-pyridyl analogue: stronger resonance activation of beta-C with lower cLogP.",
+      "developability": {
+        "mw": 464.61,
+        "clogp": 2.83,
+        "tpsa": 73.82,
+        "hbd": 0,
+        "hba": 4,
+        "rotatable_bonds": 6,
+        "fraction_csp3": 0.63,
+        "qed": 0.6071,
+        "sa_score": 3.827,
+        "lipinski_violations": 0,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 0.98,
+        "planarity_deviation_deg": 0.98,
+        "f_plus_beta": 0.051,
+        "f_plus_alpha": 0.064,
+        "f_plus_o": 0.086,
+        "omega_ev": 18.4865,
+        "omega_beta_ev": 0.94281
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -56.591939560512,
+          "homo_ev": -10.1863,
+          "lumo_ev": -7.9598,
+          "gap_ev": 2.22644528311,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 4,
+          "n_attempts": 4
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -64.046802069462,
+          "homo_ev": -9.8451,
+          "lumo_ev": -7.0244,
+          "gap_ev": 2.820744902227,
+          "cb_s_dist_A": 1.842846704503965,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -63.80586848602,
+          "homo_ev": -8.5196,
+          "lumo_ev": -6.4292,
+          "gap_ev": 2.090425455778,
+          "cb_s_dist_A": 1.9763516295039691,
+          "n_valid_confs": 4,
+          "n_attempts": 5
+        }
+      },
+      "delta_E_add_kcal_mol": -26.28516590636393,
+      "delta_E_enolate_kcal_mol": -7.5979769269836
+    },
+    {
+      "id": "53_E_crotonamide",
+      "group": "planar_alkyl",
+      "label": "(E)-crotonamide (beta-Me)",
+      "full_smiles": "CCN(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(=O)/C=C/C",
+      "warhead_smiles": "CCN(CC(=O)N(C)C)C(=O)/C=C/C",
+      "dock_new_adduct": true,
+      "notes": "Truncated planar (E)-crotonamide on the 53 piperazine core; same 3D face corresponds to (R) CIP label.",
+      "developability": {
+        "mw": 401.551,
+        "clogp": 2.298,
+        "tpsa": 60.93,
+        "hbd": 0,
+        "hba": 3,
+        "rotatable_bonds": 5,
+        "fraction_csp3": 0.783,
+        "qed": 0.6644,
+        "sa_score": 3.82,
+        "lipinski_violations": 0,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 13.09,
+        "planarity_deviation_deg": 13.09,
+        "f_plus_beta": 0.1,
+        "f_plus_alpha": 0.052,
+        "f_plus_o": 0.131,
+        "omega_ev": 10.6049,
+        "omega_beta_ev": 1.06049
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -44.601035706408,
+          "homo_ev": -10.3855,
+          "lumo_ev": -6.8742,
+          "gap_ev": 3.511284650029,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 2,
+          "n_attempts": 2
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -52.057161015942,
+          "homo_ev": -9.6494,
+          "lumo_ev": -5.8208,
+          "gap_ev": 3.828672816248,
+          "cb_s_dist_A": 1.8498206527978376,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -51.812932146928,
+          "homo_ev": -8.3628,
+          "lumo_ev": -5.7784,
+          "gap_ev": 2.58436577878,
+          "cb_s_dist_A": 1.9877202853017573,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        }
+      },
+      "delta_E_add_kcal_mol": -27.07758523667723,
+      "delta_E_enolate_kcal_mol": -6.322573341122703
+    },
+    {
+      "id": "53_E_3F_Ph_NH",
+      "group": "planar_nh_hybrid",
+      "label": "NH-(E)-3-F-cinnamamide",
+      "full_smiles": "O=C(/C=C/c1cccc(F)c1)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1",
+      "warhead_smiles": "O=C(/C=C/c1cccc(F)c1)NCC(=O)N(C)C",
+      "dock_new_adduct": true,
+      "notes": "Secondary-amide NH hybrid of 3-F-cinnamamide on 53 core (eliminates tertiary-amide steric clash).",
+      "developability": {
+        "mw": 453.558,
+        "clogp": 2.842,
+        "tpsa": 69.72,
+        "hbd": 1,
+        "hba": 3,
+        "rotatable_bonds": 5,
+        "fraction_csp3": 0.577,
+        "qed": 0.6974,
+        "sa_score": 3.668,
+        "lipinski_violations": 0,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 0.08,
+        "planarity_deviation_deg": 0.08,
+        "f_plus_beta": 0.055,
+        "f_plus_alpha": 0.061,
+        "f_plus_o": 0.093,
+        "omega_ev": 14.4621,
+        "omega_beta_ev": 0.79542
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -54.218707949157,
+          "homo_ev": -10.7747,
+          "lumo_ev": -7.7944,
+          "gap_ev": 2.980287717741,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -61.670904258572,
+          "homo_ev": -9.8339,
+          "lumo_ev": -6.7738,
+          "gap_ev": 3.060108803362,
+          "cb_s_dist_A": 1.8544451455848041,
+          "n_valid_confs": 5,
+          "n_attempts": 5
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -61.429029713711,
+          "homo_ev": -8.4958,
+          "lumo_ev": -6.3799,
+          "gap_ev": 2.115955056396,
+          "cb_s_dist_A": 1.981505238904585,
+          "n_valid_confs": 4,
+          "n_attempts": 5
+        }
+      },
+      "delta_E_add_kcal_mol": -24.61210043840899,
+      "delta_E_enolate_kcal_mol": -5.334449253879755
+    },
+    {
+      "id": "53_E_3pyridyl_NH",
+      "group": "planar_nh_hybrid",
+      "label": "NH-(E)-3-pyridyl-acrylamide",
+      "full_smiles": "O=C(/C=C/c1cccnc1)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1",
+      "warhead_smiles": "O=C(/C=C/c1cccnc1)NCC(=O)N(C)C",
+      "dock_new_adduct": true,
+      "notes": "Secondary-amide NH hybrid of 3-pyridyl on 53 core (best QED/cLogP + planar conjugation).",
+      "developability": {
+        "mw": 436.556,
+        "clogp": 2.098,
+        "tpsa": 82.61,
+        "hbd": 1,
+        "hba": 4,
+        "rotatable_bonds": 5,
+        "fraction_csp3": 0.6,
+        "qed": 0.7169,
+        "sa_score": 3.717,
+        "lipinski_violations": 0,
+        "egan_gi_pass": true,
+        "veber_pass": true,
+        "bbb_risk_heuristic": true,
+        "pains_alerts": [],
+        "brenk_warhead_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "brenk_non_warhead_alerts": []
+      },
+      "descriptors": {
+        "conjugation_dihedral_deg": 6.29,
+        "planarity_deviation_deg": 6.29,
+        "f_plus_beta": 0.055,
+        "f_plus_alpha": 0.059,
+        "f_plus_o": 0.096,
+        "omega_ev": 17.6482,
+        "omega_beta_ev": 0.97065
+      },
+      "species": {
+        "warhead": {
+          "charge": 0,
+          "energy_eh": -50.259732972139,
+          "homo_ev": -10.1903,
+          "lumo_ev": -7.878,
+          "gap_ev": 2.312379876283,
+          "cb_s_dist_A": null,
+          "n_valid_confs": 4,
+          "n_attempts": 4
+        },
+        "adduct": {
+          "charge": 0,
+          "energy_eh": -57.712600634736,
+          "homo_ev": -9.8488,
+          "lumo_ev": -6.9818,
+          "gap_ev": 2.86701808504,
+          "cb_s_dist_A": 1.8465307366798098,
+          "n_valid_confs": 4,
+          "n_attempts": 4
+        },
+        "enolate": {
+          "charge": -1,
+          "energy_eh": -57.474439002019,
+          "homo_ev": -8.6268,
+          "lumo_ev": -6.6834,
+          "gap_ev": 1.94333465889,
+          "cb_s_dist_A": 1.9792984225240142,
+          "n_valid_confs": 3,
+          "n_attempts": 5
+        }
+      },
+      "delta_E_add_kcal_mol": -25.03338092055623,
+      "delta_E_enolate_kcal_mol": -8.085617282748455
+    }
+  ],
+  "input_sha256": {
+    "runs/planar_analogues_53.toml": "0363d00ca89e50c366ac1ca13962dd9d86974852ab9c335e0a6364802285fa84",
+    "scripts/analogues/run_planar_analogues_53.py": "fd8f29306fa6f04343ec61520ea26cd23affaaf737728af2c80ca10826073c7c",
+    "scripts/analogues/run_planar_analogues_53.r": "a75a102b5d557767e1af3126acdbe639ce6e82f58d467c013342621c79233700",
+    "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf": "2501b11194c1b6985fa430a67e7101b3b44ce71d3c3d0b7b66074b8d5dd9a3be",
+    "runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z/warhead_reactivity.csv": "18170845c6b67a8479a881238e7eca1a4b4ee2fdce8bf46587b0f602221b65c4",
+    "runs/redocking.toml": "7bf5393a6bc9f95adf50c75c17f136de518924dae645bd06ad2fb25363300b6a",
+    "runs/candidate_docking.toml": "1617ac577190ae6ee3d2609a93930e77871f98eec813faa647af6cbba9be8def",
+    "tools/9BC2/redocking/protein_H.pdb": "ce90fa178a709043b3f81455d24a9d88fd64f0873bfb343fbd4187775046af43",
+    "tools/9BC2/redocking/receptor_rigid.pdbqt": "f83e919f9283fc61804f69242c75064779225a1882645844b67984f5ad08d015",
+    "tools/9BC2/redocking/native_adduct_bound.sdf": "baf67beb5b59db69d008fa75140d32bc81e357da6947fbde6d28934b03321d24"
+  },
+  "prepared_inputs": {
+    "53_refined_control": {
+      "product_id": "53_refined_control",
+      "canonical_product_smiles": "CCS[C@@H](CC(=O)N(CC)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)c1cccc(Br)c1",
+      "ligand_heavy_atoms": 35,
+      "site_atom_indices": [
+        27,
+        26,
+        24,
+        25
+      ],
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_refined_control",
+      "prep_checks": {
+        "graph_stereo_roundtrip": true,
+        "all_amides_rigid": true,
+        "unique_tether": true,
+        "sdf_sha256": "0a15a9e195c03345821d3dfb4ec0142809a9867cc111df1c0cef4af8c7d7d9dc",
+        "pdbqt_sha256": "de2021dcf9d31ef62707da0eda0d0a5be59a1f17529315d42cb3855f2fe3cf65"
+      },
+      "frame_error_A": 0.001,
+      "anchor_error_A": 0.0,
+      "prepared_mmff_kcal_mol": null
+    },
+    "53_E_Ph": {
+      "product_id": "53_E_Ph",
+      "canonical_product_smiles": "CCS[C@@H](CC(=O)N(CC)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)c1ccccc1",
+      "ligand_heavy_atoms": 34,
+      "site_atom_indices": [
+        27,
+        26,
+        24,
+        25
+      ],
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_Ph",
+      "prep_checks": {
+        "graph_stereo_roundtrip": true,
+        "all_amides_rigid": true,
+        "unique_tether": true,
+        "sdf_sha256": "a5defca574f5691ff94ff4c7d344579c28a2bebb7643349de16b4b331e99fffe",
+        "pdbqt_sha256": "230ba0133a0937c3df8eb5e13e83009708c07355e4cff802b17187f7c77d7316"
+      },
+      "frame_error_A": 0.00122,
+      "anchor_error_A": 0.0,
+      "prepared_mmff_kcal_mol": 93.38
+    },
+    "53_E_3F_Ph": {
+      "product_id": "53_E_3F_Ph",
+      "canonical_product_smiles": "CCS[C@@H](CC(=O)N(CC)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)c1cccc(F)c1",
+      "ligand_heavy_atoms": 35,
+      "site_atom_indices": [
+        27,
+        26,
+        24,
+        25
+      ],
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph",
+      "prep_checks": {
+        "graph_stereo_roundtrip": true,
+        "all_amides_rigid": true,
+        "unique_tether": true,
+        "sdf_sha256": "0e07883c488a176305d9a5123739f9af21340ef2d5400cb2bc04539c4152d123",
+        "pdbqt_sha256": "df701b7a83aa707b1800a09cd56586d2eb6d730dc348ded9b2ff64b51bc4f9e6"
+      },
+      "frame_error_A": 0.00113,
+      "anchor_error_A": 0.0,
+      "prepared_mmff_kcal_mol": 88.82
+    },
+    "53_E_3CN_Ph": {
+      "product_id": "53_E_3CN_Ph",
+      "canonical_product_smiles": "CCS[C@@H](CC(=O)N(CC)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)c1cccc(C#N)c1",
+      "ligand_heavy_atoms": 36,
+      "site_atom_indices": [
+        27,
+        26,
+        24,
+        25
+      ],
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3CN_Ph",
+      "prep_checks": {
+        "graph_stereo_roundtrip": true,
+        "all_amides_rigid": true,
+        "unique_tether": true,
+        "sdf_sha256": "38c56173dc80ec5982c5e8161f1d5b3e45ce532fc3236de15717165e8aee814f",
+        "pdbqt_sha256": "8dba018a88691dc1b3a9878b64745581997c5530e080ebb0334a995339dae9a1"
+      },
+      "frame_error_A": 0.00114,
+      "anchor_error_A": 0.0,
+      "prepared_mmff_kcal_mol": 104.474
+    },
+    "53_E_3pyridyl": {
+      "product_id": "53_E_3pyridyl",
+      "canonical_product_smiles": "CCS[C@@H](CC(=O)N(CC)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)c1cccnc1",
+      "ligand_heavy_atoms": 34,
+      "site_atom_indices": [
+        27,
+        26,
+        24,
+        25
+      ],
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3pyridyl",
+      "prep_checks": {
+        "graph_stereo_roundtrip": true,
+        "all_amides_rigid": true,
+        "unique_tether": true,
+        "sdf_sha256": "95c69f4d6ffb8ca2433966d2f8359646d1d28e0db43918e8272997830f37354e",
+        "pdbqt_sha256": "f28f8443bc214891aedbf4aeec2b6cb2a4a98b7351aab73bab53cadc88f7bef8"
+      },
+      "frame_error_A": 0.00127,
+      "anchor_error_A": 0.0,
+      "prepared_mmff_kcal_mol": 91.877
+    },
+    "53_E_4pyridyl": {
+      "product_id": "53_E_4pyridyl",
+      "canonical_product_smiles": "CCS[C@@H](CC(=O)N(CC)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)c1ccncc1",
+      "ligand_heavy_atoms": 34,
+      "site_atom_indices": [
+        27,
+        26,
+        24,
+        25
+      ],
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_4pyridyl",
+      "prep_checks": {
+        "graph_stereo_roundtrip": true,
+        "all_amides_rigid": true,
+        "unique_tether": true,
+        "sdf_sha256": "eeaf67caee65e9765354c29cb2c7604244f31334fd35c235dbcf2b06048c9563",
+        "pdbqt_sha256": "55f54e9577d500356fbcf4536e3f9b9372ec33f9a718d3c9441dd5841d4a2950"
+      },
+      "frame_error_A": 0.00115,
+      "anchor_error_A": 0.0,
+      "prepared_mmff_kcal_mol": 85.61
+    },
+    "53_E_crotonamide": {
+      "product_id": "53_E_crotonamide",
+      "canonical_product_smiles": "CCS[C@H](C)CC(=O)N(CC)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1",
+      "ligand_heavy_atoms": 29,
+      "site_atom_indices": [
+        27,
+        26,
+        24,
+        25
+      ],
+      "beta_cip": "R",
+      "beta_face_sign": 1,
+      "input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_crotonamide",
+      "prep_checks": {
+        "graph_stereo_roundtrip": true,
+        "all_amides_rigid": true,
+        "unique_tether": true,
+        "sdf_sha256": "58384738180d1ec9c83909d301c2aa88e78ca4adc232f04cf5b6e12bb0d3669e",
+        "pdbqt_sha256": "3003d3e5aebac591fd47540f609a89a8c12a5770023c8503da02d66bfef438b6"
+      },
+      "frame_error_A": 0.00127,
+      "anchor_error_A": 0.0,
+      "prepared_mmff_kcal_mol": 72.268
+    },
+    "53_E_3F_Ph_NH": {
+      "product_id": "53_E_3F_Ph_NH",
+      "canonical_product_smiles": "CCS[C@@H](CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)c1cccc(F)c1",
+      "ligand_heavy_atoms": 33,
+      "site_atom_indices": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph_NH",
+      "prep_checks": {
+        "graph_stereo_roundtrip": true,
+        "all_amides_rigid": true,
+        "unique_tether": true,
+        "sdf_sha256": "4e7d8707443f408ba4d2c62b5511ceb70fa8e2be88b49ac697fe28c17ff57bb2",
+        "pdbqt_sha256": "be96916af33cb153bb2ec22025da61c7148cecfd16a57fbe99aac453fadd9f58"
+      },
+      "frame_error_A": 0.00114,
+      "anchor_error_A": 0.0,
+      "prepared_mmff_kcal_mol": 79.443
+    },
+    "53_E_3pyridyl_NH": {
+      "product_id": "53_E_3pyridyl_NH",
+      "canonical_product_smiles": "CCS[C@@H](CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)c1cccnc1",
+      "ligand_heavy_atoms": 32,
+      "site_atom_indices": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3pyridyl_NH",
+      "prep_checks": {
+        "graph_stereo_roundtrip": true,
+        "all_amides_rigid": true,
+        "unique_tether": true,
+        "sdf_sha256": "c473e8462b380b8c1a186688ddc956edb96615e9e382814cf2120c7cd7936fa2",
+        "pdbqt_sha256": "f894c13d3a2a040fa9ef0b47c1a8129cc09ecf09636aed19c0e8ddb4b3c9be73"
+      },
+      "frame_error_A": 0.00121,
+      "anchor_error_A": 0.0,
+      "prepared_mmff_kcal_mol": 76.847
+    }
+  },
+  "native_gate": {
+    "passed_seeds": 3,
+    "total_seeds": 3,
+    "passed": true,
+    "seeds": [
+      {
+        "seed": 7001,
+        "top1_rmsd_A": 1.348,
+        "top5_min_rmsd_A": 1.34,
+        "passed": true
+      },
+      {
+        "seed": 7109,
+        "top1_rmsd_A": 1.341,
+        "top5_min_rmsd_A": 1.341,
+        "passed": true
+      },
+      {
+        "seed": 7213,
+        "top1_rmsd_A": 1.349,
+        "top5_min_rmsd_A": 1.346,
+        "passed": true
+      }
+    ]
+  },
+  "executions": [
+    {
+      "job_id": "native_seed_7001",
+      "member_id": "9BC2_native",
+      "seed": 7001,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres tools/9BC2/redocking/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/9BC2_native/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 53.635,
+      "raw_sha256": {
+        "variants/baseline/9BC2_native/raw/seed_7001.log": "a56731831ba72705837163585b73e785f9a37681a0ab477a4a0fc94fca3e4be9",
+        "variants/baseline/9BC2_native/raw/seed_7001.dlg": "31cb426d999ac29462adb2513c27192c24ed88b0f9a26186c0429ff2b53aa509",
+        "variants/baseline/9BC2_native/raw/seed_7001.xml": "fe536ea79c6c1bb8c323be08cbb22d7367ade41a804d23344e8dcd1663895b22"
+      }
+    },
+    {
+      "job_id": "native_seed_7109",
+      "member_id": "9BC2_native",
+      "seed": 7109,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres tools/9BC2/redocking/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/9BC2_native/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 53.265,
+      "raw_sha256": {
+        "variants/baseline/9BC2_native/raw/seed_7109.dlg": "44a0f7cd54605976a2c179ad31392846b018535aae6ac4a37ced032c957cd432",
+        "variants/baseline/9BC2_native/raw/seed_7109.xml": "28ef7908abc61c3d17fb354a4fe6a88afbeb880119576f270a54f4862d5071f4",
+        "variants/baseline/9BC2_native/raw/seed_7109.log": "f2f1e9cb7075c001a21738a8f7cc76b089c976c2dce99b31b2b5a2689d3bf159"
+      }
+    },
+    {
+      "job_id": "native_seed_7213",
+      "member_id": "9BC2_native",
+      "seed": 7213,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres tools/9BC2/redocking/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/9BC2_native/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 54.288,
+      "raw_sha256": {
+        "variants/baseline/9BC2_native/raw/seed_7213.log": "f27dfee93e16da041db95bb85cbaa73ea858e91b6dd414b5e1a1b94ff39e181d",
+        "variants/baseline/9BC2_native/raw/seed_7213.dlg": "edd0d864b62e868ef167669315c6dbf6c9a0c3e030a0fb464237fbc245c8da61",
+        "variants/baseline/9BC2_native/raw/seed_7213.xml": "b7e5227c4207b5f8067b9c3ae6fd8cfaa799ec7e51d0b05baf1b9cc03ae7a546"
+      }
+    },
+    {
+      "job_id": "53_refined_control_seed_7001",
+      "member_id": "53_refined_control",
+      "seed": 7001,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_refined_control/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_refined_control/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 22.032,
+      "raw_sha256": {
+        "variants/baseline/53_refined_control/raw/seed_7001.log": "dfb8c99d0917197e4f6ea9dafb5c76ef975556b650edbfe270e0d5ab0b868b43",
+        "variants/baseline/53_refined_control/raw/seed_7001.dlg": "32308c2ba2750b5a3533fc45d709d18b37c32e3caa70d428e88f5f138904fde0",
+        "variants/baseline/53_refined_control/raw/seed_7001.xml": "7e73948e39e497f8cab9776a7f051c2b41107bfb935615574fbc9992601fc93f"
+      }
+    },
+    {
+      "job_id": "53_refined_control_seed_7109",
+      "member_id": "53_refined_control",
+      "seed": 7109,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_refined_control/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_refined_control/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 22.022,
+      "raw_sha256": {
+        "variants/baseline/53_refined_control/raw/seed_7109.dlg": "e27600cf2268b0c6d47a1e649cddfab28641e2f73db6426d5eb04d7f2ba07a74",
+        "variants/baseline/53_refined_control/raw/seed_7109.xml": "a2ddc35c10ee76010bf13c52dc22fe2ae6b6f46dad381f34671869217f5ee00b",
+        "variants/baseline/53_refined_control/raw/seed_7109.log": "c2678b00fc6b58413267fc8387c29168cb0b27aaed80bfbb232ed5f7ab7c38cf"
+      }
+    },
+    {
+      "job_id": "53_refined_control_seed_7213",
+      "member_id": "53_refined_control",
+      "seed": 7213,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_refined_control/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_refined_control/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 22.066,
+      "raw_sha256": {
+        "variants/baseline/53_refined_control/raw/seed_7213.log": "db2afc3af666b3c371d017bd80b754d31262c6f8943bca4397d985ed1f740d3c",
+        "variants/baseline/53_refined_control/raw/seed_7213.dlg": "ac5ed23a293b269a1165d3faa824598c3f6a5f46df4b0648bc7020f23dd681f9",
+        "variants/baseline/53_refined_control/raw/seed_7213.xml": "2fa60c188a6f96881c76669b69c126b93da69cdeb023019ea9521d0a91cd841e"
+      }
+    },
+    {
+      "job_id": "53_E_Ph_seed_7001",
+      "member_id": "53_E_Ph",
+      "seed": 7001,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_Ph/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 21.326,
+      "raw_sha256": {
+        "variants/baseline/53_E_Ph/raw/seed_7001.log": "5a34d2942627e3317bc8fb4d04158490f8ab2f0fa1ba0ab407f7d7a9d935de1b",
+        "variants/baseline/53_E_Ph/raw/seed_7001.dlg": "c44a6d1560999dd4074e925c43257a5061cc0521902740ca281c290802655b51",
+        "variants/baseline/53_E_Ph/raw/seed_7001.xml": "4c81d2a898c59f5aa82b2bc368e6c3cb172206957f1b576faaca0d46009b3110"
+      }
+    },
+    {
+      "job_id": "53_E_Ph_seed_7109",
+      "member_id": "53_E_Ph",
+      "seed": 7109,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_Ph/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 21.248,
+      "raw_sha256": {
+        "variants/baseline/53_E_Ph/raw/seed_7109.dlg": "ed853c7e556b0180ed903ff29f5afc3383867be6502f41e116d36f284a8bbad4",
+        "variants/baseline/53_E_Ph/raw/seed_7109.xml": "c6aad643fa1b28d8595406e28d5e2adb0af6b2b49b8fad8eb7b51936cb556b2c",
+        "variants/baseline/53_E_Ph/raw/seed_7109.log": "e5d6e85c96f599679031305d63024cda086172eea453319db55ab84a10dc222f"
+      }
+    },
+    {
+      "job_id": "53_E_Ph_seed_7213",
+      "member_id": "53_E_Ph",
+      "seed": 7213,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_Ph/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 21.364,
+      "raw_sha256": {
+        "variants/baseline/53_E_Ph/raw/seed_7213.log": "593f3e36c0fd742ab88a3c0993f0b07ea7940f54e2ead53b5621685f62228a32",
+        "variants/baseline/53_E_Ph/raw/seed_7213.dlg": "08d0ebacd73d34fd6be4b880d191a7c4091cd424484caf29a4a011203df7d218",
+        "variants/baseline/53_E_Ph/raw/seed_7213.xml": "8e8344d45fc91429378a899bc33ebc5968afb8d317cb9233742521bd0c241ad2"
+      }
+    },
+    {
+      "job_id": "53_E_3F_Ph_seed_7001",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7001,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3F_Ph/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 21.92,
+      "raw_sha256": {
+        "variants/baseline/53_E_3F_Ph/raw/seed_7001.log": "9137d5a1e12afe57244d8b0ef6accbeaf97521574103e788c0ca2c2bdd320abd",
+        "variants/baseline/53_E_3F_Ph/raw/seed_7001.dlg": "8adc3a23b53a3fb0919c54a586844cb6535dfe9a4a945abd562f2b172d12804b",
+        "variants/baseline/53_E_3F_Ph/raw/seed_7001.xml": "2f363d02df04f86750883c80667ed59d6b8842f3ab54fa44b1ec501d7153135c"
+      }
+    },
+    {
+      "job_id": "53_E_3F_Ph_seed_7109",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7109,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3F_Ph/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 21.854,
+      "raw_sha256": {
+        "variants/baseline/53_E_3F_Ph/raw/seed_7109.dlg": "ab35a43fa13a0b2bcceaef70eb71b10b75d80aee2216d5e308e913f2deba0d3f",
+        "variants/baseline/53_E_3F_Ph/raw/seed_7109.xml": "f90a74cb4140c6191d6ef2fe834e587b383e67a3dcedb5dd4868d10accf41aad",
+        "variants/baseline/53_E_3F_Ph/raw/seed_7109.log": "5d9bb52485b259301b7e3367b3dddd597d681353bce15ed0c74a8aa5a9ac2416"
+      }
+    },
+    {
+      "job_id": "53_E_3F_Ph_seed_7213",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7213,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3F_Ph/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 21.826,
+      "raw_sha256": {
+        "variants/baseline/53_E_3F_Ph/raw/seed_7213.log": "d7a971afd18dfa22bd6f6870a02eb0f92d40ed2850247c74f900884e880f7252",
+        "variants/baseline/53_E_3F_Ph/raw/seed_7213.dlg": "1555039515d316a7558db6bccf158781325677eccfbf8f84d7d19ef649c29778",
+        "variants/baseline/53_E_3F_Ph/raw/seed_7213.xml": "b37eb26c0dcd12f92793f30994e07399dd2bede826d557269a1a97eaa2b59b39"
+      }
+    },
+    {
+      "job_id": "53_E_3CN_Ph_seed_7001",
+      "member_id": "53_E_3CN_Ph",
+      "seed": 7001,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3CN_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3CN_Ph/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 22.529,
+      "raw_sha256": {
+        "variants/baseline/53_E_3CN_Ph/raw/seed_7001.log": "fdec2c2482e81b7b9ecaf0ede52f3f3671f43215c51d3299a0ecbd70099e213d",
+        "variants/baseline/53_E_3CN_Ph/raw/seed_7001.dlg": "d0aa9a69d182a7fb2e28e11fc8013c952c67c8f4c3b3d09e059a745fccde9c2a",
+        "variants/baseline/53_E_3CN_Ph/raw/seed_7001.xml": "eb6868ebc968e89bdad75aea0db971c6931f8ce552a3d600b161601045d3eca3"
+      }
+    },
+    {
+      "job_id": "53_E_3CN_Ph_seed_7109",
+      "member_id": "53_E_3CN_Ph",
+      "seed": 7109,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3CN_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3CN_Ph/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 22.549,
+      "raw_sha256": {
+        "variants/baseline/53_E_3CN_Ph/raw/seed_7109.dlg": "1eae451308d4a9122d5b0d89e01da4ebff6bca544e31c8ec1350efc32b32706a",
+        "variants/baseline/53_E_3CN_Ph/raw/seed_7109.xml": "70a710aa5ebb9ff7fdfb8abbc00c8b79c35f30a748be3b80e73527113f35059e",
+        "variants/baseline/53_E_3CN_Ph/raw/seed_7109.log": "a83bbeaac4831df212d85e2d8e1a1cfed611a39aba9fb24796eac5f4bc4e2c27"
+      }
+    },
+    {
+      "job_id": "53_E_3CN_Ph_seed_7213",
+      "member_id": "53_E_3CN_Ph",
+      "seed": 7213,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3CN_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3CN_Ph/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 22.519,
+      "raw_sha256": {
+        "variants/baseline/53_E_3CN_Ph/raw/seed_7213.log": "0d89a1b496c21d496657c4be07ed69b6e4c30212934ad3a78a73b5aa3c155549",
+        "variants/baseline/53_E_3CN_Ph/raw/seed_7213.dlg": "883135fefd92346bd1846d66b6da2261a8b0af24c6990c6a17a8f45bfe36b545",
+        "variants/baseline/53_E_3CN_Ph/raw/seed_7213.xml": "7c44beac3bb080de7d3161d5b37c832a827ebab00b05e6b6bee2c20b6f761765"
+      }
+    },
+    {
+      "job_id": "53_E_3pyridyl_seed_7001",
+      "member_id": "53_E_3pyridyl",
+      "seed": 7001,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3pyridyl/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3pyridyl/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 21.129,
+      "raw_sha256": {
+        "variants/baseline/53_E_3pyridyl/raw/seed_7001.log": "72d7e47497406c3c9dcf1fa55a1aa524c41fd25ea7108c597272bfe65265d1f5",
+        "variants/baseline/53_E_3pyridyl/raw/seed_7001.dlg": "112dd962b6aab76cbf8d9e8a0c18aa5a909ac8662f72441dd0c2fee8efa52bb7",
+        "variants/baseline/53_E_3pyridyl/raw/seed_7001.xml": "51e38800ef879e548e42c4b026bf6edec1b37cc08020b60904e161cb700f6ea3"
+      }
+    },
+    {
+      "job_id": "53_E_3pyridyl_seed_7109",
+      "member_id": "53_E_3pyridyl",
+      "seed": 7109,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3pyridyl/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3pyridyl/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 21.182,
+      "raw_sha256": {
+        "variants/baseline/53_E_3pyridyl/raw/seed_7109.dlg": "ba82ca87dfb53031ee322e98efd62119a956b597adfd9e31e831da8bf6d58d86",
+        "variants/baseline/53_E_3pyridyl/raw/seed_7109.xml": "b0e10be9c055a59e60f2ee1383a115f679abbf83c2e3462ee3bc52870bae4493",
+        "variants/baseline/53_E_3pyridyl/raw/seed_7109.log": "1442a4d850ffd626543be83a52cc708428fff4071fcc73bb90939f6f511bd1b2"
+      }
+    },
+    {
+      "job_id": "53_E_3pyridyl_seed_7213",
+      "member_id": "53_E_3pyridyl",
+      "seed": 7213,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3pyridyl/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3pyridyl/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 21.253,
+      "raw_sha256": {
+        "variants/baseline/53_E_3pyridyl/raw/seed_7213.log": "72e530cc5bd5b3206a68eb55a477ce4181de1e36b878b015bc13ea16238cac9a",
+        "variants/baseline/53_E_3pyridyl/raw/seed_7213.dlg": "5fa21378f719963eb7738352617c0d1b0ac825f89778f4a29a774725c4482611",
+        "variants/baseline/53_E_3pyridyl/raw/seed_7213.xml": "b0415f76b24602223024bf1419a9788d58af9f556688c7a37efa6251bc6d6ae7"
+      }
+    },
+    {
+      "job_id": "53_E_4pyridyl_seed_7001",
+      "member_id": "53_E_4pyridyl",
+      "seed": 7001,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_4pyridyl/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_4pyridyl/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 20.989,
+      "raw_sha256": {
+        "variants/baseline/53_E_4pyridyl/raw/seed_7001.log": "d0915c750f7f4679a2820744d8399586130c1b4339892bb1725cd3ea7a4b1fb6",
+        "variants/baseline/53_E_4pyridyl/raw/seed_7001.dlg": "693a835de51d5c17118ba5f5cac977de10b31907463d249a2dbd4292baa90fa8",
+        "variants/baseline/53_E_4pyridyl/raw/seed_7001.xml": "4695c9bc23bc909ba58afb9df74c2cd00014c053c7afa9040fa8e86a7fd76d1f"
+      }
+    },
+    {
+      "job_id": "53_E_4pyridyl_seed_7109",
+      "member_id": "53_E_4pyridyl",
+      "seed": 7109,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_4pyridyl/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_4pyridyl/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 21.017,
+      "raw_sha256": {
+        "variants/baseline/53_E_4pyridyl/raw/seed_7109.dlg": "a58453a4be84c8a15186565578cb9e2d51f11bf537bb4eafe8fc4c365d41b8e7",
+        "variants/baseline/53_E_4pyridyl/raw/seed_7109.xml": "d9683c1ade3ee37ac75c813cf392086995476dd619fa283c30a2779df51ccb60",
+        "variants/baseline/53_E_4pyridyl/raw/seed_7109.log": "a664dca87e8ebace37d43a494357acd6c2b10ad4eb217312496c48278b5e3448"
+      }
+    },
+    {
+      "job_id": "53_E_4pyridyl_seed_7213",
+      "member_id": "53_E_4pyridyl",
+      "seed": 7213,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_4pyridyl/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_4pyridyl/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 21.071,
+      "raw_sha256": {
+        "variants/baseline/53_E_4pyridyl/raw/seed_7213.log": "9a43a1e1856f6f1b19fdbe9a2628ec245b6d893718dfe75ad5c163f95db992a5",
+        "variants/baseline/53_E_4pyridyl/raw/seed_7213.dlg": "d1e260c7074727c2906da6267665755dae9527198017f380da1266f7abce23f1",
+        "variants/baseline/53_E_4pyridyl/raw/seed_7213.xml": "1ae2dcb247bb80523adaa5d8622f4c10ae7f150c5142faee9cd6927cfe369530"
+      }
+    },
+    {
+      "job_id": "53_E_crotonamide_seed_7001",
+      "member_id": "53_E_crotonamide",
+      "seed": 7001,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_crotonamide/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_crotonamide/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 17.376,
+      "raw_sha256": {
+        "variants/baseline/53_E_crotonamide/raw/seed_7001.log": "0fa89d6b935d971f39c6b0f2db83ab092fb5392cfbf038c936a88457c1510875",
+        "variants/baseline/53_E_crotonamide/raw/seed_7001.dlg": "1a2372f3adda58357ffb709495d0b48d23ab74ff1595142dd99143caef484a03",
+        "variants/baseline/53_E_crotonamide/raw/seed_7001.xml": "b9df65ea086a0a25276a8c8014de2381c8de3d07ad4262419b4ba067c24f3cfd"
+      }
+    },
+    {
+      "job_id": "53_E_crotonamide_seed_7109",
+      "member_id": "53_E_crotonamide",
+      "seed": 7109,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_crotonamide/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_crotonamide/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 17.386,
+      "raw_sha256": {
+        "variants/baseline/53_E_crotonamide/raw/seed_7109.dlg": "42d68f2736bd27d1e9d8a0fad5b9db4889561814c51e0916d50cc891b76112fc",
+        "variants/baseline/53_E_crotonamide/raw/seed_7109.xml": "4a0745d38b18e3a4a9417ea4c07592150917650e9c4d7387933c2f9125df0efe",
+        "variants/baseline/53_E_crotonamide/raw/seed_7109.log": "14cfa64996e0ffb3026d4e4e79b2e11446764a5dd2075e09fceedb059f7cdd45"
+      }
+    },
+    {
+      "job_id": "53_E_crotonamide_seed_7213",
+      "member_id": "53_E_crotonamide",
+      "seed": 7213,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_crotonamide/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_crotonamide/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 17.352,
+      "raw_sha256": {
+        "variants/baseline/53_E_crotonamide/raw/seed_7213.log": "bdf7f9e7aa3d84f8d3705b509a5f27a234b405e56b33c577b4a4ead561e396b0",
+        "variants/baseline/53_E_crotonamide/raw/seed_7213.dlg": "e1bac50bf1e46a1dfbd84cdd07467446d2b0966fd4fe0cdd4fc9a29867a47951",
+        "variants/baseline/53_E_crotonamide/raw/seed_7213.xml": "09f4e5a2a9edb483e62e5f19ac1908c7e0e29f541087e95c567a66cda7d54763"
+      }
+    },
+    {
+      "job_id": "53_E_3F_Ph_NH_seed_7001",
+      "member_id": "53_E_3F_Ph_NH",
+      "seed": 7001,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph_NH/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3F_Ph_NH/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 21.064,
+      "raw_sha256": {
+        "variants/baseline/53_E_3F_Ph_NH/raw/seed_7001.log": "0ad90d57438099cc48fc488db00d3669d173fe098e18ca17b573ee5a7a83309f",
+        "variants/baseline/53_E_3F_Ph_NH/raw/seed_7001.dlg": "7e7c6672066afeb8310022898174328e87a3ae6d7cfd16c5e6eb283749b5dbd6",
+        "variants/baseline/53_E_3F_Ph_NH/raw/seed_7001.xml": "63c38a9cbbd8de200426751c8678c46d5e6255763dc6518789ab197fbabc3b9f"
+      }
+    },
+    {
+      "job_id": "53_E_3F_Ph_NH_seed_7109",
+      "member_id": "53_E_3F_Ph_NH",
+      "seed": 7109,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph_NH/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3F_Ph_NH/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 21.108,
+      "raw_sha256": {
+        "variants/baseline/53_E_3F_Ph_NH/raw/seed_7109.dlg": "5fa541a9a4f2c0ca1be1b67e327790e4b271b1f02eb17cce36867a9ed8a0b46d",
+        "variants/baseline/53_E_3F_Ph_NH/raw/seed_7109.xml": "aca7834351cce401d1590f7257eddcd6415f44c0ee040f6a5cc7af47a41e3d6c",
+        "variants/baseline/53_E_3F_Ph_NH/raw/seed_7109.log": "bfba03a614d15766c17e726b694becfbc13ebf6fcaa3b7329f285d6f7cb249c6"
+      }
+    },
+    {
+      "job_id": "53_E_3F_Ph_NH_seed_7213",
+      "member_id": "53_E_3F_Ph_NH",
+      "seed": 7213,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph_NH/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3F_Ph_NH/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 21.038,
+      "raw_sha256": {
+        "variants/baseline/53_E_3F_Ph_NH/raw/seed_7213.log": "043f71d93e96524a50d0f0d8d311504b16042a23cc2cb5e72e420c51a9427b9b",
+        "variants/baseline/53_E_3F_Ph_NH/raw/seed_7213.dlg": "d9ee3c45e861f2f2168d451720262e8b7a5acc70a30a7724d78eb3ebc267b667",
+        "variants/baseline/53_E_3F_Ph_NH/raw/seed_7213.xml": "88e06340a623df095a9221ad48bc54eb3b580d8bdb95ed5f8b8ccaa8fa44a5b8"
+      }
+    },
+    {
+      "job_id": "53_E_3pyridyl_NH_seed_7001",
+      "member_id": "53_E_3pyridyl_NH",
+      "seed": 7001,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3pyridyl_NH/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7001,8001,9001 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3pyridyl_NH/raw/seed_7001",
+      "exit_code": 0,
+      "elapsed_seconds": 20.131,
+      "raw_sha256": {
+        "variants/baseline/53_E_3pyridyl_NH/raw/seed_7001.log": "e87d47a78036e00e833e9368a1e4ec16ab8b931cceaca9ae8086bc891392843e",
+        "variants/baseline/53_E_3pyridyl_NH/raw/seed_7001.dlg": "71d9ee1705bd8d5c6a75884a466754588629673beac99e58b30741351e083b80",
+        "variants/baseline/53_E_3pyridyl_NH/raw/seed_7001.xml": "40b57bacd2e8f4d9ffd8dc958fe662f23dc35ef287c7f2bdafa5f231f5c28906"
+      }
+    },
+    {
+      "job_id": "53_E_3pyridyl_NH_seed_7109",
+      "member_id": "53_E_3pyridyl_NH",
+      "seed": 7109,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3pyridyl_NH/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7109,8109,9109 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3pyridyl_NH/raw/seed_7109",
+      "exit_code": 0,
+      "elapsed_seconds": 19.944,
+      "raw_sha256": {
+        "variants/baseline/53_E_3pyridyl_NH/raw/seed_7109.dlg": "27bf4b4e38ba8ee53c70e93b259439ce799112e182794ceec820bc586e27a085",
+        "variants/baseline/53_E_3pyridyl_NH/raw/seed_7109.xml": "e96680a5a96ca0f9fd12641c10ce75c2ff162c42c4acb4ea7afd024b440d23da",
+        "variants/baseline/53_E_3pyridyl_NH/raw/seed_7109.log": "14c5c28d5687c3ce5e13f1cfb92833790b8a3730944d5e1141c88b8574e5d441"
+      }
+    },
+    {
+      "job_id": "53_E_3pyridyl_NH_seed_7213",
+      "member_id": "53_E_3pyridyl_NH",
+      "seed": 7213,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3pyridyl_NH/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7213,8213,9213 --resnam runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/variants/baseline/53_E_3pyridyl_NH/raw/seed_7213",
+      "exit_code": 0,
+      "elapsed_seconds": 19.915,
+      "raw_sha256": {
+        "variants/baseline/53_E_3pyridyl_NH/raw/seed_7213.log": "6e4dd142fe1e419a5532b1e65ddc8347fbc27943c9a0f64d4308f505b669dd0f",
+        "variants/baseline/53_E_3pyridyl_NH/raw/seed_7213.dlg": "6a1cdfab1f37b886909abfb77e0d87a37a1c2a5aa91d61749c035171a054d9d4",
+        "variants/baseline/53_E_3pyridyl_NH/raw/seed_7213.xml": "44d058c560818dd8d41cfc61289d2c10555c250daca9b51942dc7b00d1d38133"
+      }
+    }
+  ],
+  "docking_results": {
+    "53_refined_control": {
+      "product_id": "53_refined_control",
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "clean_top1_seeds": 3,
+      "total_seeds": 3,
+      "valid_poses": 150,
+      "clean_poses": 150,
+      "median_score_kcal_mol": -14.15,
+      "best_score_kcal_mol": -14.15,
+      "median_core_rmsd_A": 0.224,
+      "median_local_mmff_penalty_kcal_mol": 13.077,
+      "his335_contact_seeds": 3,
+      "observed_hbonds_union": [],
+      "leader_sdf": "poses/53_refined_control_baseline_leader.sdf",
+      "leader_sha256": "3503e90a1007d193c57138fa1fa62d05f4f4edb9c6a020c1d66098af49865bcd",
+      "seed_winners": [
+        {
+          "seed": 7001,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -14.15,
+          "shared_core_rmsd_A": 0.234,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 13.115,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8475
+        },
+        {
+          "seed": 7109,
+          "status": "clean_top1",
+          "pose_index": 2,
+          "score_kcal_mol": -14.15,
+          "shared_core_rmsd_A": 0.224,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 12.655,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8481
+        },
+        {
+          "seed": 7213,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -14.15,
+          "shared_core_rmsd_A": 0.17,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 13.077,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8483
+        }
+      ]
+    },
+    "53_E_Ph": {
+      "product_id": "53_E_Ph",
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "clean_top1_seeds": 3,
+      "total_seeds": 3,
+      "valid_poses": 150,
+      "clean_poses": 150,
+      "median_score_kcal_mol": -13.23,
+      "best_score_kcal_mol": -13.23,
+      "median_core_rmsd_A": 2.676,
+      "median_local_mmff_penalty_kcal_mol": 30.165,
+      "his335_contact_seeds": 3,
+      "observed_hbonds_union": [],
+      "leader_sdf": "poses/53_E_Ph_baseline_leader.sdf",
+      "leader_sha256": "20e68e37982433bd58e38a4d09e282b5f52448f6ad4dad84fd79ce4f45ec7f00",
+      "seed_winners": [
+        {
+          "seed": 7001,
+          "status": "clean_top1",
+          "pose_index": 8,
+          "score_kcal_mol": -13.23,
+          "shared_core_rmsd_A": 2.676,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 29.805,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8596
+        },
+        {
+          "seed": 7109,
+          "status": "clean_top1",
+          "pose_index": 3,
+          "score_kcal_mol": -13.23,
+          "shared_core_rmsd_A": 2.68,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 30.165,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8585
+        },
+        {
+          "seed": 7213,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.23,
+          "shared_core_rmsd_A": 2.675,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 30.334,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8595
+        }
+      ]
+    },
+    "53_E_3F_Ph": {
+      "product_id": "53_E_3F_Ph",
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "clean_top1_seeds": 3,
+      "total_seeds": 3,
+      "valid_poses": 150,
+      "clean_poses": 150,
+      "median_score_kcal_mol": -12.92,
+      "best_score_kcal_mol": -12.92,
+      "median_core_rmsd_A": 2.156,
+      "median_local_mmff_penalty_kcal_mol": 16.557,
+      "his335_contact_seeds": 3,
+      "observed_hbonds_union": [
+        "ASN333:ND2"
+      ],
+      "leader_sdf": "poses/53_E_3F_Ph_baseline_leader.sdf",
+      "leader_sha256": "66d81fe077559e8901b4227e6f1eb716251b0efe73ae1da5f95fcbf849ed2c45",
+      "seed_winners": [
+        {
+          "seed": 7001,
+          "status": "clean_top1",
+          "pose_index": 5,
+          "score_kcal_mol": -12.92,
+          "shared_core_rmsd_A": 2.156,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 16.557,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8507
+        },
+        {
+          "seed": 7109,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -12.92,
+          "shared_core_rmsd_A": 2.309,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 16.378,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8518
+        },
+        {
+          "seed": 7213,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -12.92,
+          "shared_core_rmsd_A": 2.09,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 21.624,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8513
+        }
+      ]
+    },
+    "53_E_3CN_Ph": {
+      "product_id": "53_E_3CN_Ph",
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "clean_top1_seeds": 3,
+      "total_seeds": 3,
+      "valid_poses": 150,
+      "clean_poses": 150,
+      "median_score_kcal_mol": -13.95,
+      "best_score_kcal_mol": -13.95,
+      "median_core_rmsd_A": 0.254,
+      "median_local_mmff_penalty_kcal_mol": 18.476,
+      "his335_contact_seeds": 3,
+      "observed_hbonds_union": [],
+      "leader_sdf": "poses/53_E_3CN_Ph_baseline_leader.sdf",
+      "leader_sha256": "ba2da12e30aa6c437f0bd8a997b19428064bccd8bde3f151dec99cf48c5a718e",
+      "seed_winners": [
+        {
+          "seed": 7001,
+          "status": "clean_top1",
+          "pose_index": 17,
+          "score_kcal_mol": -13.95,
+          "shared_core_rmsd_A": 0.256,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 18.597,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8493
+        },
+        {
+          "seed": 7109,
+          "status": "clean_top1",
+          "pose_index": 6,
+          "score_kcal_mol": -13.95,
+          "shared_core_rmsd_A": 0.253,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 18.329,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8498
+        },
+        {
+          "seed": 7213,
+          "status": "clean_top1",
+          "pose_index": 30,
+          "score_kcal_mol": -13.95,
+          "shared_core_rmsd_A": 0.254,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 18.476,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8504
+        }
+      ]
+    },
+    "53_E_3pyridyl": {
+      "product_id": "53_E_3pyridyl",
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "clean_top1_seeds": 3,
+      "total_seeds": 3,
+      "valid_poses": 150,
+      "clean_poses": 150,
+      "median_score_kcal_mol": -14.65,
+      "best_score_kcal_mol": -14.65,
+      "median_core_rmsd_A": 13.305,
+      "median_local_mmff_penalty_kcal_mol": 62.555,
+      "his335_contact_seeds": 3,
+      "observed_hbonds_union": [
+        "CYS277:N"
+      ],
+      "leader_sdf": "poses/53_E_3pyridyl_baseline_leader.sdf",
+      "leader_sha256": "1201051c39d1684419c90ddfd18a6c74f311352f027fc8054d879520648b2c3c",
+      "seed_winners": [
+        {
+          "seed": 7001,
+          "status": "clean_top1",
+          "pose_index": 8,
+          "score_kcal_mol": -14.65,
+          "shared_core_rmsd_A": 13.305,
+          "observed_hbonds": [
+            "CYS277:N"
+          ],
+          "all_hbonds": [
+            "CYS277:N"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 1,
+          "local_mmff_penalty_kcal_mol": 62.555,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8504
+        },
+        {
+          "seed": 7109,
+          "status": "clean_top1",
+          "pose_index": 31,
+          "score_kcal_mol": -14.65,
+          "shared_core_rmsd_A": 13.3,
+          "observed_hbonds": [
+            "CYS277:N"
+          ],
+          "all_hbonds": [
+            "CYS277:N"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 1,
+          "local_mmff_penalty_kcal_mol": 62.557,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8501
+        },
+        {
+          "seed": 7213,
+          "status": "clean_top1",
+          "pose_index": 10,
+          "score_kcal_mol": -14.64,
+          "shared_core_rmsd_A": 13.317,
+          "observed_hbonds": [
+            "CYS277:N"
+          ],
+          "all_hbonds": [
+            "CYS277:N"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 1,
+          "local_mmff_penalty_kcal_mol": 61.769,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8502
+        }
+      ]
+    },
+    "53_E_4pyridyl": {
+      "product_id": "53_E_4pyridyl",
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "clean_top1_seeds": 3,
+      "total_seeds": 3,
+      "valid_poses": 150,
+      "clean_poses": 150,
+      "median_score_kcal_mol": -13.04,
+      "best_score_kcal_mol": -13.04,
+      "median_core_rmsd_A": 1.204,
+      "median_local_mmff_penalty_kcal_mol": 29.572,
+      "his335_contact_seeds": 3,
+      "observed_hbonds_union": [],
+      "leader_sdf": "poses/53_E_4pyridyl_baseline_leader.sdf",
+      "leader_sha256": "338240c44c95985fe2f723c6404e84e8feea8e8fd037d456c6a9db7a6c4d4300",
+      "seed_winners": [
+        {
+          "seed": 7001,
+          "status": "clean_top1",
+          "pose_index": 2,
+          "score_kcal_mol": -13.04,
+          "shared_core_rmsd_A": 1.204,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 29.308,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8513
+        },
+        {
+          "seed": 7109,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.04,
+          "shared_core_rmsd_A": 1.197,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 29.895,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8511
+        },
+        {
+          "seed": 7213,
+          "status": "clean_top1",
+          "pose_index": 2,
+          "score_kcal_mol": -13.04,
+          "shared_core_rmsd_A": 1.207,
+          "observed_hbonds": [],
+          "all_hbonds": [],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 29.572,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.851
+        }
+      ]
+    },
+    "53_E_crotonamide": {
+      "product_id": "53_E_crotonamide",
+      "beta_cip": "R",
+      "beta_face_sign": 1,
+      "clean_top1_seeds": 3,
+      "total_seeds": 3,
+      "valid_poses": 150,
+      "clean_poses": 150,
+      "median_score_kcal_mol": -11.65,
+      "best_score_kcal_mol": -11.65,
+      "median_core_rmsd_A": 13.025,
+      "median_local_mmff_penalty_kcal_mol": 47.027,
+      "his335_contact_seeds": 3,
+      "observed_hbonds_union": [
+        "CYS277:N",
+        "TRP241:NE1"
+      ],
+      "leader_sdf": "poses/53_E_crotonamide_baseline_leader.sdf",
+      "leader_sha256": "38b5e61f2a3887b5fc9206b6c2737cd7f60966128f9437f7867e5cb2fcd365d7",
+      "seed_winners": [
+        {
+          "seed": 7001,
+          "status": "clean_top1",
+          "pose_index": 3,
+          "score_kcal_mol": -11.63,
+          "shared_core_rmsd_A": 13.025,
+          "observed_hbonds": [
+            "CYS277:N",
+            "TRP241:NE1"
+          ],
+          "all_hbonds": [
+            "CYS277:N",
+            "TRP241:NE1"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 1,
+          "local_mmff_penalty_kcal_mol": 47.008,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8434
+        },
+        {
+          "seed": 7109,
+          "status": "clean_top1",
+          "pose_index": 37,
+          "score_kcal_mol": -11.65,
+          "shared_core_rmsd_A": 13.025,
+          "observed_hbonds": [
+            "CYS277:N",
+            "TRP241:NE1"
+          ],
+          "all_hbonds": [
+            "CYS277:N",
+            "TRP241:NE1"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 1,
+          "local_mmff_penalty_kcal_mol": 47.027,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8431
+        },
+        {
+          "seed": 7213,
+          "status": "clean_top1",
+          "pose_index": 28,
+          "score_kcal_mol": -11.65,
+          "shared_core_rmsd_A": 13.021,
+          "observed_hbonds": [
+            "CYS277:N",
+            "TRP241:NE1"
+          ],
+          "all_hbonds": [
+            "CYS277:N",
+            "TRP241:NE1"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 1,
+          "local_mmff_penalty_kcal_mol": 47.544,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8437
+        }
+      ]
+    },
+    "53_E_3F_Ph_NH": {
+      "product_id": "53_E_3F_Ph_NH",
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "clean_top1_seeds": 3,
+      "total_seeds": 3,
+      "valid_poses": 150,
+      "clean_poses": 150,
+      "median_score_kcal_mol": -14.16,
+      "best_score_kcal_mol": -14.16,
+      "median_core_rmsd_A": 13.425,
+      "median_local_mmff_penalty_kcal_mol": 43.358,
+      "his335_contact_seeds": 3,
+      "observed_hbonds_union": [
+        "CYS277:N",
+        "TRP241:NE1"
+      ],
+      "leader_sdf": "poses/53_E_3F_Ph_NH_baseline_leader.sdf",
+      "leader_sha256": "f641fa136368d6213bddc356938e6eb06d5cbef559e151bca40dc4b9aea325bb",
+      "seed_winners": [
+        {
+          "seed": 7001,
+          "status": "clean_top1",
+          "pose_index": 50,
+          "score_kcal_mol": -14.16,
+          "shared_core_rmsd_A": 13.43,
+          "observed_hbonds": [
+            "CYS277:N"
+          ],
+          "all_hbonds": [
+            "CYS277:N"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 1,
+          "local_mmff_penalty_kcal_mol": 43.358,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8504
+        },
+        {
+          "seed": 7109,
+          "status": "clean_top1",
+          "pose_index": 37,
+          "score_kcal_mol": -14.16,
+          "shared_core_rmsd_A": 13.418,
+          "observed_hbonds": [
+            "CYS277:N",
+            "TRP241:NE1"
+          ],
+          "all_hbonds": [
+            "CYS277:N",
+            "TRP241:NE1"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 1,
+          "local_mmff_penalty_kcal_mol": 49.632,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8496
+        },
+        {
+          "seed": 7213,
+          "status": "clean_top1",
+          "pose_index": 33,
+          "score_kcal_mol": -14.16,
+          "shared_core_rmsd_A": 13.425,
+          "observed_hbonds": [
+            "CYS277:N"
+          ],
+          "all_hbonds": [
+            "CYS277:N"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 1,
+          "local_mmff_penalty_kcal_mol": 43.186,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8499
+        }
+      ]
+    },
+    "53_E_3pyridyl_NH": {
+      "product_id": "53_E_3pyridyl_NH",
+      "beta_cip": "S",
+      "beta_face_sign": 1,
+      "clean_top1_seeds": 3,
+      "total_seeds": 3,
+      "valid_poses": 150,
+      "clean_poses": 150,
+      "median_score_kcal_mol": -12.79,
+      "best_score_kcal_mol": -12.79,
+      "median_core_rmsd_A": 1.3,
+      "median_local_mmff_penalty_kcal_mol": 22.462,
+      "his335_contact_seeds": 3,
+      "observed_hbonds_union": [
+        "ASN333:OD1"
+      ],
+      "leader_sdf": "poses/53_E_3pyridyl_NH_baseline_leader.sdf",
+      "leader_sha256": "8120e1bb3bd7390b46dc0bbfda2b4822e2719090f01426cbba3e54e0d853bf63",
+      "seed_winners": [
+        {
+          "seed": 7001,
+          "status": "clean_top1",
+          "pose_index": 8,
+          "score_kcal_mol": -12.79,
+          "shared_core_rmsd_A": 1.3,
+          "observed_hbonds": [
+            "ASN333:OD1"
+          ],
+          "all_hbonds": [
+            "ASN333:OD1"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 21.477,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8477
+        },
+        {
+          "seed": 7109,
+          "status": "clean_top1",
+          "pose_index": 3,
+          "score_kcal_mol": -12.79,
+          "shared_core_rmsd_A": 1.302,
+          "observed_hbonds": [
+            "ASN333:OD1"
+          ],
+          "all_hbonds": [
+            "ASN333:OD1"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 22.462,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8482
+        },
+        {
+          "seed": 7213,
+          "status": "clean_top1",
+          "pose_index": 5,
+          "score_kcal_mol": -12.79,
+          "shared_core_rmsd_A": 1.298,
+          "observed_hbonds": [
+            "ASN333:OD1"
+          ],
+          "all_hbonds": [
+            "ASN333:OD1"
+          ],
+          "his335_contact_4A": true,
+          "rebuilt_contact_count": 0,
+          "local_mmff_penalty_kcal_mol": 22.468,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8479
+        }
+      ]
+    }
+  }
+}

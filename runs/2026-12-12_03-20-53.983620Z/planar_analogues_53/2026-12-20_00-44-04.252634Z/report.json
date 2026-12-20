@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "source_manifest_sha256": "8582fc0b3772daab0793b3498a6ae08bfa5bd4bf1b4cb7e880a603038e917d71",
+  "input_sha256": {
+    "scripts/analogues/report_planar_analogues_53.py": "864f441a16aae1270215334aa0cff889df93d237fe15053a29beae92154a4413",
+    "scripts/analogues/report_planar_analogues_53.r": "2d72ae0f77759a47e0b5c490ccba54d42cf7877a148200b0189bd71c613a1eb8"
+  },
+  "output_sha256": {
+    "analogue_summary.csv": "7675503099d05ceca88ef8079d15312872c5155a526657bc379b4fe0bf8e80eb",
+    "qm_warhead_panel.csv": "99d22716f0aa9cad8beebca6c2346b5a131ec2549091eb345dbfd48cc82b136f",
+    "docking_winners.csv": "c1593306fc4cf6a6496349377681328a4e4b71b641f3c1476337f6f2ea8c31c8",
+    "planar_analogues_53.png": "ef6d23b2e0c5b1527f75a0e541dda4f4c8614f4ad4b5ffca42892287ec69e2f3",
+    "planar_analogues_53.pdf": "3e7fdcbbc20ed6530d8b5d5ef2c16770cd33530fd0df4eb4960ce4c1818f1a90",
+    "report.md": "f95bb67d5f1a20ff8934eb703cfea8fb7ffea421ef95e298809aea0c4f28e635"
+  }
+}

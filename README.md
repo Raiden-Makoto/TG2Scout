@@ -1563,3 +1563,38 @@ bash scripts/md/run_md.sh python -m unittest discover -s tests -p test_md_stabil
 ```
 
 [Explicit-solvent OpenMM MD report, CSV tables, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z/report.md)
+
+
+## Planar warhead analogues of Candidate 53
+
+Two-stage series exploring 9 planar `(E)` replacements of Candidate 53's
+twisted `(Z)`-3-Br-cinnamamide: **Stage 1** GFN2-xTB/ALPB(water) warhead
+planarity/reactivity (`n<=5`, `--vfukui`) + RDKit developability on all 10
+compounds; **Stage 2/3** stereo-matched (`3D` β-carbon steric face matching `53`
+stereo_01: `(S)` for aryl/heteroaryl, **`(R)`** CIP label for
+`53_E_crotonamide`) covalent docking into `9BC2` on Apple M3 Pro GPU (`3 seeds
+× 50 runs`, native gate **`3/3`**, `1.341–1.349 Å`).
+
+- **Planarity restored:** `53_Z_Br_parent` twist `50.6°` → `0.1°–17.2°` across
+  all 9 `(E)` analogues (`0` PAINS and `0` non-warhead Brenk alerts).
+- **Best overall analogue — `53_E_3pyridyl_NH`:** `6.3°` twist, `ΔE_enolate
+  −8.09 kcal/mol`, **`QED 0.717`**, **`cLogP 2.10`**, `TPSA 82.6 Å²`, retains
+  the `53` core pose (`1.300 Å` RMSD), gains a direct **`ASN333:OD1` H-bond**,
+  and stays moderately strained (`22.46 kcal/mol` local MMFF94 penalty).
+- **Close aryl controls:** `53_E_3CN_Ph` retains the exact `53` pose (`0.254 Å`
+  core RMSD, `-13.95`, `18.48` penalty); `53_E_3F_Ph` is dead-flat (`0.1°`,
+  `ΔE_enolate −7.11`) with `ASN333:ND2` (`16.56` penalty). `53_Z_Br_parent` and
+  `53_E_Br_isomer` yield the identical saturated adduct (`53_refined_control`,
+  `-14.15`, `0.224 Å`, `13.08` penalty).
+- **Strain/pose filter catches decoys:** `53_E_3pyridyl` (`-14.65`) and
+  `53_E_3F_Ph_NH` (`-14.16`) flipped `13.3–13.4 Å` out of the `53` core pocket
+  at high local MMFF94 penalties (`62.55` / `43.36 kcal/mol`).
+- All 6 derived report/CSV/figure files reproduce byte-for-byte on rerun.
+
+```sh
+Rscript scripts/analogues/run_planar_analogues_53.r
+Rscript scripts/analogues/report_planar_analogues_53.r runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z
+bash scripts/docking/run.sh python -m unittest discover -s tests -p test_planar_analogues_53.py
+```
+
+[Planar analogue 53 report, CSV tables, pose SDFs, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/report.md)
