@@ -60,3 +60,6 @@ runs/*/protonation_sensitivity/*/receptors/*/raw/
 runs/*/protonation_sensitivity/*/variants/*/*/raw/
 
 runs/*/reactivity_developability/*/raw/
+
+runs/*/md_stability/*/raw/
+runs/*/md_stability/*/systems/*/raw/

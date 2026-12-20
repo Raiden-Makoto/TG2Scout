@@ -1,0 +1,12 @@
+name: celiac-md
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - openmm=8.6.1=*_apple
+  - ambertools=26.0
+  - parmed=4.3.1
+  - rdkit
+  - numpy
+  - scipy
+  - matplotlib

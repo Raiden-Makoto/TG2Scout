@@ -1525,3 +1525,41 @@ Rscript scripts/reactivity/report_reactivity_developability.r runs/2026-12-12_03
 ```
 
 [Reactivity & developability report, CSV tables, and 2-panel figure](runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z/report.md)
+
+
+## Explicit-solvent OpenMM MD stress-test (`1 ns × 3`)
+
+A dedicated Conda environment (`.conda/md`, `environment.md.yml` /
+`environment.md.lock.yml`) runs **OpenMM 8.6.1** (`OpenCL`, `single` precision,
+PME cutoff `0.9 nm`, HMR `3.0 amu`, `4 fs` step) with **AmberTools 26.0
+ff14SB + GAFF2/AM1-BCC** covalent Cys277 adducts (`C9B`, `C06`, `C53`; `0`
+`parmchk2` `ATTN` warnings), `Cys370–Cys371` disulfide, `His335=HIP`, neutral
+`ACE`/`NME` caps at the 5 crystal breaks (`1.0 kcal/mol/Å²` break-flank Cα
+restraints), and PCA-aligned rectangular TIP3P solvation (`0.15 M NaCl`,
+~94K atoms / 28K waters per system) at `300 K`, `1 bar`.
+
+| System | Pocket Cα med (Å) | Ligand RMSD med [IQR] (Å) | 2nd-half med (Å) | Cβ–S (Å) | Top direct H-bond | Top water bridge |
+|---|---:|---|---:|---|---|---|
+| `9BC2_native` | 0.774 | 1.186 [1.109–1.312] | 1.172 | 1.762–1.955 | `TRP241:NE1->O04` (100%) | `O03~H2O~GLN276` (60%) |
+| `lead_6_39_refined` | 0.867 | 5.376 [4.254–6.237] | 6.225 | 1.758–1.968 | `TRP241:NE1->O01` (72%) | `N01~H2O~PHE334` (50%) |
+| `lead_53_refined` | 0.593 | 2.603 [2.329–3.515] | 3.524 | 1.756–1.940 | `TRP241:NE1->O03` (99%) | `O01~H2O~GLN276` (74%) |
+
+- **Key reversal:** Rigid dry docking favored `6/39` for its direct `Gln276`
+  H-bond, but in explicit water `6/39` loses direct `Gln276` (`7%` water-bridged)
+  and drifts at `0.22 ns` to `5–7 Å`, whereas `53` retains `TRP241` (`99%`),
+  gains `ASN333:ND2` (`36%`), and locks into a **`GLN276` water bridge (`74%`,
+  stronger than native's `60%`)** at `2.603 Å` median RMSD.
+- **Post-MD MMFF94 strain (`25/25` frames, `0.5–1 ns`):** Thermal-stripped
+  local-min excess drops to **`0.42 kcal/mol`** (`6/39`) and **`2.08 kcal/mol`**
+  (`53`); raw 300 K fixed-heavy H-only penalties (`45.25` / `49.99 kcal/mol`)
+  and amide dihedral deviations (`37.2°` / `58.4°` med, orbits unchanged) are
+  reported transparently alongside relaxation RMSDs (`3.625` / `6.919 Å`).
+- All 7 derived report/figure/CSV files reproduce byte-for-byte on rerun.
+
+```sh
+Rscript scripts/md/run_md_stability.r
+Rscript scripts/md/report_md_stability.r runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z
+bash scripts/md/run_md.sh python -m unittest discover -s tests -p test_md_stability.py
+```
+
+[Explicit-solvent OpenMM MD report, CSV tables, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z/report.md)

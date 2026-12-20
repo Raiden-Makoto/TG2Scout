@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "configuration": {
+    "active_deliverable": "runs/active_deliverable.json",
+    "base_receptor_pdb": "tools/9BC2/redocking/protein_H.pdb",
+    "native_bound_sdf": "tools/9BC2/redocking/native_adduct_bound.sdf",
+    "lead1_pose_sdf": "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority1_6_39_stereo01_core02_refined_baseline_leader.sdf",
+    "lead2_pose_sdf": "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf",
+    "output_base": "runs/2026-12-12_03-20-53.983620Z/md_stability",
+    "his335_state": "HIP",
+    "disulfide_pairs": [
+      [
+        370,
+        371
+      ]
+    ],
+    "chain_break_flanks": [
+      306,
+      309,
+      318,
+      328,
+      361,
+      367,
+      406,
+      414,
+      461,
+      472
+    ],
+    "solvent_padding_angstrom": 10.0,
+    "nonbonded_cutoff_nm": 0.9,
+    "ionic_strength_molar": 0.15,
+    "hmr_hydrogen_mass_amu": 3.0,
+    "temperature_kelvin": 300.0,
+    "pressure_bar": 1.0,
+    "equil_nvt_ps": 50.0,
+    "equil_npt_restraint_ps": 100.0,
+    "equil_npt_free_pocket_ps": 100.0,
+    "production_ns": 1.0,
+    "save_interval_ps": 10.0,
+    "break_flank_restraint_kcal_mol_a2": 1.0,
+    "random_seed": 9103,
+    "max_projected_total_minutes": 95.0
+  },
+  "openmm_version": "8.6.1",
+  "parmed_version": "4.3.1",
+  "systems": {
+    "9BC2_native": {
+      "metrics_json": "systems/9BC2_native/metrics.json",
+      "metrics_sha256": "b64383a0c4b704c7cd1465cd6468a8686eb9475ec5dad102c3c85af54e4e7afc",
+      "final_pdb": "systems/9BC2_native/final_complex_dry.pdb",
+      "ligand_rmsd_median_A": 1.186,
+      "ns_per_day": 66.64
+    },
+    "lead_6_39_refined": {
+      "metrics_json": "systems/lead_6_39_refined/metrics.json",
+      "metrics_sha256": "ce211376420876e3496288ca6bab31e1fac3097e83ef1895a1ddaee423356003",
+      "final_pdb": "systems/lead_6_39_refined/final_complex_dry.pdb",
+      "ligand_rmsd_median_A": 5.376,
+      "ns_per_day": 66.6
+    },
+    "lead_53_refined": {
+      "metrics_json": "systems/lead_53_refined/metrics.json",
+      "metrics_sha256": "12d7554097d7834a9821a8508769769955ff267ece7627921f9f70019f60f260",
+      "final_pdb": "systems/lead_53_refined/final_complex_dry.pdb",
+      "ligand_rmsd_median_A": 2.603,
+      "ns_per_day": 66.99
+    }
+  },
+  "input_sha256": {
+    "runs/md_stability.toml": "23e0d51c6ac29f3f083c544a6a54bbbe2121631c42058267f419996058fdb84d",
+    "scripts/md/run_md_stability.py": "641b0f9c551f7c867ffd829a80296026bba59c21e7549d30aaa64d475ae272e8",
+    "scripts/md/run_md.sh": "af23b10d5925ed72c45b3e667d4f7f11d6547b455621f1e72308f2e7ca1851ab",
+    "scripts/md/run_md_stability.r": "33a3f7289a45156f788c9ae6dcd854b5b70775518ace2b5d6159d63bd3ddc78f",
+    "tools/9BC2/redocking/protein_H.pdb": "ce90fa178a709043b3f81455d24a9d88fd64f0873bfb343fbd4187775046af43",
+    "tools/9BC2/redocking/native_adduct_bound.sdf": "baf67beb5b59db69d008fa75140d32bc81e357da6947fbde6d28934b03321d24",
+    "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority1_6_39_stereo01_core02_refined_baseline_leader.sdf": "f7a7556abf08e7abdc0e9079ea76f4137729f48f98a96064aa9d0b9e151e2921",
+    "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf": "2501b11194c1b6985fa430a67e7101b3b44ce71d3c3d0b7b66074b8d5dd9a3be"
+  },
+  "benchmark": {
+    "platform": "OpenCL",
+    "precision": "single",
+    "cutoff_nm": 0.9,
+    "box_type": "PCA-aligned rectangular TIP3P box",
+    "ns_per_day": 78.5,
+    "projected_total_minutes": 81.0
+  }
+}

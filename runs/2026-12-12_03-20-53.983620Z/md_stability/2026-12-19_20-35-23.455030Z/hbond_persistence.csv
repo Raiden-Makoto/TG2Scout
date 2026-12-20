@@ -1,0 +1,33 @@
+system_id,kind,signature,frames,occupancy_pct
+9BC2_native,direct,TRP241:NE1 -> O04,100,100.0
+9BC2_native,direct,ASN333:N -> O05,100,100.0
+9BC2_native,direct,N04 -> ASN333:OD1,100,100.0
+9BC2_native,direct,N02 -> GLN276:OE1,99,99.0
+9BC2_native,direct,N06 -> ILE331:O,84,84.0
+9BC2_native,direct,ASN333:ND2 -> O02,39,39.0
+9BC2_native,direct,N04 -> ASN333:ND2,21,21.0
+9BC2_native,direct,N07 -> ILE313:O,20,20.0
+9BC2_native,direct,N07 -> ARG317:N,6,6.0
+9BC2_native,water_bridge,O03 ~ H2O ~ GLN276,60,60.0
+9BC2_native,water_bridge,O07 ~ H2O ~ PHE316,44,44.0
+9BC2_native,water_bridge,O03 ~ H2O ~ TRP241,39,39.0
+9BC2_native,water_bridge,O02 ~ H2O ~ ASN333,19,19.0
+9BC2_native,water_bridge,O03 ~ H2O ~ ASN243,19,19.0
+9BC2_native,water_bridge,O07 ~ H2O ~ ARG317,11,11.0
+9BC2_native,water_bridge,O07 ~ H2O ~ ILE313,9,9.0
+9BC2_native,water_bridge,O01 ~ H2O ~ GLN169,9,9.0
+9BC2_native,water_bridge,O06 ~ H2O ~ ARG317,9,9.0
+9BC2_native,water_bridge,O01 ~ H2O ~ LYS176,8,8.0
+lead_6_39_refined,direct,TRP241:NE1 -> O01,72,72.0
+lead_6_39_refined,water_bridge,N01 ~ H2O ~ PHE334,50,50.0
+lead_6_39_refined,water_bridge,O01 ~ H2O ~ TRP241,41,41.0
+lead_6_39_refined,water_bridge,O02 ~ H2O ~ TYR245,38,38.0
+lead_6_39_refined,water_bridge,O03 ~ H2O ~ ASN243,23,23.0
+lead_6_39_refined,water_bridge,O02 ~ H2O ~ ASN333,17,17.0
+lead_6_39_refined,water_bridge,O01 ~ H2O ~ TRP332,13,13.0
+lead_6_39_refined,water_bridge,O02 ~ H2O ~ GLN276,7,7.0
+lead_53_refined,direct,TRP241:NE1 -> O03,99,99.0
+lead_53_refined,direct,ASN333:ND2 -> O02,36,36.0
+lead_53_refined,water_bridge,O01 ~ H2O ~ GLN276,74,74.0
+lead_53_refined,water_bridge,O02 ~ H2O ~ ASN333,10,10.0
+lead_53_refined,water_bridge,O02 ~ H2O ~ TRP241,10,10.0

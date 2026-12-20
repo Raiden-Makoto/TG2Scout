@@ -1,7 +1,7 @@
 # TG2Scout — agent handoff
 
-Last verified: 2026-12-19, after Deliverable #1 and GFN2-xTB warhead reactivity + celiac developability profiling.
-Repository baseline before this update: commit `59fd0f5` (`dliverable #1 complete`).
+Last verified: 2026-12-19, after Deliverable #1, GFN2-xTB warhead reactivity + celiac developability profiling, and explicit-solvent OpenMM MD (`1 ns × 3`).
+Repository baseline before this update: commit `d433370` (reactivity/developability).
 
 ## Start here
 
@@ -288,4 +288,4 @@ bash scripts/docking/run.sh python -m unittest discover -s tests -p test_shortli
 
 `refine_packing.r` starts a **new**120-minimization experiment; it is not required to continue. `redock_refined_pair.r` starts the existing **6/39** experiment; it does not perform the missing53 task. `review_shortlist.r` starts a new review and updates the active pointer; its currently frozen sources predate the53 refinement, so it does not automatically incorporate that new evidence. Treat report reruns as writes to derived artifacts; verify hashes afterward, especially if a producer/report script was changed.
 
-**Checkpoint status: Deliverable #1 is complete and verified (`runs/active_deliverable.json`). Next step when resuming: commit this checkpoint, investigate a held product (`candidate_053_site_01_stereo_02` or `candidate_012_*`), or expand Mol2Mol generation beyond the initial 60 attempts.**
+**Checkpoint status: Deliverable #1, GFN2-xTB reactivity/developability, and explicit-solvent OpenMM MD (`runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z/`) are complete and verified.** MD (`1 ns × 3`, OpenMM 8.6.1 `OpenCL` single precision, ff14SB + GAFF2/AM1-BCC, PCA-aligned rectangular TIP3P box, ~94K atoms) showed `9BC2_native` rock-solid (**1.186 Å**, `100% < 2.0 Å`, `TRP241`/`ASN333`/`GLN276` 99–100%), **`lead_53_refined` markedly more stable in water** (**2.603 Å**, `TRP241` 99%, `ASN333:ND2` 36%, `GLN276` water bridge 74%), and **`lead_6_39_refined` drifting at 0.22 ns** (**5.376 Å**, `TRP241` 72%, loses direct `GLN276`). Next step: run longer/replicate MD (`5 ns` × 2–3 seeds) on `53` and `6/39` or swap `53`'s twisted `(Z)`-Br-cinnamamide to planar analogues while investigating held/new Mol2Mol candidates.
