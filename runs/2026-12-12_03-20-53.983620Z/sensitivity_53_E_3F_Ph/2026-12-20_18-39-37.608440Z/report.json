@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "source_manifest_sha256": "6656a0e0633a85c1d41436cd29e5e6b1f897ac9920ea2ab6cb35d2f8f2660dba",
+  "input_sha256": {
+    "scripts/analogues/report_sensitivity_53_E_3F_Ph.py": "d1f3b2ad6356a9f90901bc85ef38ad77117987e908d610e96e2d0dd6a0c69a6a",
+    "scripts/analogues/report_sensitivity_53_E_3F_Ph.r": "2d263589e02ac5f36f4be391018c7c610ec672e71db7bd164802399fc76a97f6"
+  },
+  "output_sha256": {
+    "variant_summary.csv": "674382299b755ec2bb3e04490cae8add26d90318a55d133bda0b9341b024e035",
+    "seed_winners.csv": "3a2638020358910e244f02ee2a9e6583bd8984b43574a4cb30aa128207eda251",
+    "native_controls.csv": "502b5641116919e347b92b85505b5f0b030bc90d83a99e3e5fcb6750ddb4e473",
+    "sensitivity_53_E_3F_Ph.png": "dbef1157665345095279656e5ed90d5e1df7997f1ab95b0864389822eaad7fd1",
+    "sensitivity_53_E_3F_Ph.pdf": "ff49266c1f100b2c5af8a0b53dea3aa04356b737045c5c218bb1763c0a632122",
+    "report.md": "d53037dae6260f72ace60ae743853cfdc73f6898b9f36e8d4e405b9aab68cdc7"
+  }
+}

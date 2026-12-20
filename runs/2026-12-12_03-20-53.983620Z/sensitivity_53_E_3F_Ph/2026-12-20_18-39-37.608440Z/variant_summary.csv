@@ -1,0 +1,6 @@
+variant_id,panel,label,native_passed,native_top1_rmsd_med_A,valid_poses,clean_poses,clean_top1_seeds,target_family_top1_seeds,strict_clean_target_top1_seeds,rebuilt_exception_seeds,median_score_kcal_mol,score_shift_vs_baseline_kcal_mol,target_rmsd_med_A,core_rmsd_med_A,asn333_hbond_seeds,his335_contact_seeds,observed_hbonds_union,local_mmff_penalty_med_kcal_mol,leader_sdf
+baseline_HIP,both,Baseline / His335 HIP,5/5,1.348,250,250,5/5,5/5,5/5,0,-12.92,0.0,1.748,2.128,5/5,5/5,ASN333:ND2,21.016,poses/baseline_HIP_leader.sdf
+glu329_mm_30,glu329,Glu329 mm-30,5/5,1.346,250,250,5/5,5/5,5/5,0,-12.92,0.0,0.023,2.144,5/5,5/5,ASN333:ND2,16.848,poses/glu329_mm_30_leader.sdf
+glu329_mp0,glu329,Glu329 mp0,5/5,1.347,250,250,5/5,5/5,5/5,0,-12.92,0.0,1.755,2.137,5/5,5/5,ASN333:ND2,20.74,poses/glu329_mp0_leader.sdf
+his335_HID,his335,His335 HID (ND1-H),5/5,1.346,250,250,5/5,5/5,5/5,0,-13.02,-0.1,0.198,2.154,5/5,5/5,ASN333:ND2,16.593,poses/his335_HID_leader.sdf
+his335_HIE,his335,His335 HIE (NE2-H),4/5,2.258,250,250,5/5,5/5,5/5,0,-13.01,-0.09,0.201,2.309,5/5,5/5,ASN333:ND2,16.478,poses/his335_HIE_leader.sdf

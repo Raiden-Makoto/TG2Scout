@@ -1,0 +1,1836 @@
+{
+  "status": "complete",
+  "configuration": {
+    "output_base": "runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph",
+    "search_config": "runs/redocking.toml",
+    "evaluation_config": "runs/candidate_docking.toml",
+    "source_analogues_manifest": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/planar_analogues_53.json",
+    "candidate_input_dir": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph",
+    "target_leader_sdf": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3F_Ph_baseline_leader.sdf",
+    "lead53_core_sdf": "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf",
+    "seeds": [
+      7501,
+      7607,
+      7717,
+      7823,
+      7933
+    ],
+    "runs_per_seed": 50,
+    "per_job_timeout_seconds": 600,
+    "native_rmsd_cutoff_angstrom": 2.0,
+    "native_min_passed_seeds": 4,
+    "target_family_rmsd_cutoff_angstrom": 2.0,
+    "minimization_iterations": 2000,
+    "variants": [
+      {
+        "id": "baseline_HIP",
+        "panel": "both",
+        "label": "Baseline / His335 HIP",
+        "preparation_dir": "tools/9BC2/redocking"
+      },
+      {
+        "id": "glu329_mm_30",
+        "panel": "glu329",
+        "label": "Glu329 mm-30",
+        "preparation_dir": "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30"
+      },
+      {
+        "id": "glu329_mp0",
+        "panel": "glu329",
+        "label": "Glu329 mp0",
+        "preparation_dir": "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0"
+      },
+      {
+        "id": "his335_HID",
+        "panel": "his335",
+        "label": "His335 HID (ND1-H)",
+        "preparation_dir": "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID"
+      },
+      {
+        "id": "his335_HIE",
+        "panel": "his335",
+        "label": "His335 HIE (NE2-H)",
+        "preparation_dir": "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE"
+      }
+    ]
+  },
+  "rdkit_version": "2026.09.3",
+  "native_gates": {
+    "baseline_HIP": {
+      "passed_seeds": 5,
+      "total_seeds": 5,
+      "passed": true,
+      "top1_rmsd_median_A": 1.348,
+      "seeds": [
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7501,
+          "top1_rmsd_A": 1.348,
+          "top5_min_rmsd_A": 1.347,
+          "passed": true
+        },
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7607,
+          "top1_rmsd_A": 1.347,
+          "top5_min_rmsd_A": 1.341,
+          "passed": true
+        },
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7717,
+          "top1_rmsd_A": 1.348,
+          "top5_min_rmsd_A": 1.348,
+          "passed": true
+        },
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7823,
+          "top1_rmsd_A": 1.349,
+          "top5_min_rmsd_A": 1.34,
+          "passed": true
+        },
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7933,
+          "top1_rmsd_A": 1.34,
+          "top5_min_rmsd_A": 1.34,
+          "passed": true
+        }
+      ]
+    },
+    "glu329_mm_30": {
+      "passed_seeds": 5,
+      "total_seeds": 5,
+      "passed": true,
+      "top1_rmsd_median_A": 1.346,
+      "seeds": [
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7501,
+          "top1_rmsd_A": 1.346,
+          "top5_min_rmsd_A": 1.344,
+          "passed": true
+        },
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7607,
+          "top1_rmsd_A": 1.346,
+          "top5_min_rmsd_A": 1.345,
+          "passed": true
+        },
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7717,
+          "top1_rmsd_A": 1.346,
+          "top5_min_rmsd_A": 1.345,
+          "passed": true
+        },
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7823,
+          "top1_rmsd_A": 1.348,
+          "top5_min_rmsd_A": 1.34,
+          "passed": true
+        },
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7933,
+          "top1_rmsd_A": 1.348,
+          "top5_min_rmsd_A": 1.345,
+          "passed": true
+        }
+      ]
+    },
+    "glu329_mp0": {
+      "passed_seeds": 5,
+      "total_seeds": 5,
+      "passed": true,
+      "top1_rmsd_median_A": 1.347,
+      "seeds": [
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7501,
+          "top1_rmsd_A": 1.347,
+          "top5_min_rmsd_A": 1.347,
+          "passed": true
+        },
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7607,
+          "top1_rmsd_A": 1.345,
+          "top5_min_rmsd_A": 1.344,
+          "passed": true
+        },
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7717,
+          "top1_rmsd_A": 1.348,
+          "top5_min_rmsd_A": 1.343,
+          "passed": true
+        },
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7823,
+          "top1_rmsd_A": 1.346,
+          "top5_min_rmsd_A": 1.342,
+          "passed": true
+        },
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7933,
+          "top1_rmsd_A": 1.347,
+          "top5_min_rmsd_A": 1.344,
+          "passed": true
+        }
+      ]
+    },
+    "his335_HID": {
+      "passed_seeds": 5,
+      "total_seeds": 5,
+      "passed": true,
+      "top1_rmsd_median_A": 1.346,
+      "seeds": [
+        {
+          "variant_id": "his335_HID",
+          "seed": 7501,
+          "top1_rmsd_A": 1.346,
+          "top5_min_rmsd_A": 1.346,
+          "passed": true
+        },
+        {
+          "variant_id": "his335_HID",
+          "seed": 7607,
+          "top1_rmsd_A": 1.343,
+          "top5_min_rmsd_A": 1.34,
+          "passed": true
+        },
+        {
+          "variant_id": "his335_HID",
+          "seed": 7717,
+          "top1_rmsd_A": 1.349,
+          "top5_min_rmsd_A": 1.34,
+          "passed": true
+        },
+        {
+          "variant_id": "his335_HID",
+          "seed": 7823,
+          "top1_rmsd_A": 1.342,
+          "top5_min_rmsd_A": 1.341,
+          "passed": true
+        },
+        {
+          "variant_id": "his335_HID",
+          "seed": 7933,
+          "top1_rmsd_A": 2.258,
+          "top5_min_rmsd_A": 1.342,
+          "passed": true
+        }
+      ]
+    },
+    "his335_HIE": {
+      "passed_seeds": 4,
+      "total_seeds": 5,
+      "passed": true,
+      "top1_rmsd_median_A": 2.258,
+      "seeds": [
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7501,
+          "top1_rmsd_A": 2.295,
+          "top5_min_rmsd_A": 2.236,
+          "passed": false
+        },
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7607,
+          "top1_rmsd_A": 1.346,
+          "top5_min_rmsd_A": 1.343,
+          "passed": true
+        },
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7717,
+          "top1_rmsd_A": 2.258,
+          "top5_min_rmsd_A": 1.339,
+          "passed": true
+        },
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7823,
+          "top1_rmsd_A": 1.343,
+          "top5_min_rmsd_A": 1.341,
+          "passed": true
+        },
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7933,
+          "top1_rmsd_A": 2.284,
+          "top5_min_rmsd_A": 1.335,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "executions": [
+    {
+      "job_id": "baseline_HIP__9BC2_native__seed_7501",
+      "variant_id": "baseline_HIP",
+      "member_id": "9BC2_native",
+      "seed": 7501,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres tools/9BC2/redocking/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/9BC2_native/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 54.307,
+      "raw_sha256": {
+        "variants/baseline_HIP/9BC2_native/raw/seed_7501.log": "5d71b5616eebf228abc95ed2ca928c0ee118bf85666122b7e0ff841c02cb9611",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7501.xml": "e6368acded85566290cee90bb60b1c4f44390fa7dff6dd003b26c93fe55f2193",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7501.dlg": "9b80413339ba0fd3875d6755bdbad4a08a7b2d7fec986f4a094d139c144a8ace"
+      }
+    },
+    {
+      "job_id": "baseline_HIP__9BC2_native__seed_7607",
+      "variant_id": "baseline_HIP",
+      "member_id": "9BC2_native",
+      "seed": 7607,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres tools/9BC2/redocking/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/9BC2_native/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 54.331,
+      "raw_sha256": {
+        "variants/baseline_HIP/9BC2_native/raw/seed_7607.log": "a8d31a0826c6924861e18e1e85220251e21e028e6cd83ac929509314f41cf319",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7607.dlg": "b7d7d1c6e2cfbbe485ecdcfe5eaacaa8f846707605aa9184167b78565ce112e7",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7607.xml": "33de2f163fa495b7a392b60fe2d3c869a12a74a6b20ae05f286e42ae3a0d7079"
+      }
+    },
+    {
+      "job_id": "baseline_HIP__9BC2_native__seed_7717",
+      "variant_id": "baseline_HIP",
+      "member_id": "9BC2_native",
+      "seed": 7717,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres tools/9BC2/redocking/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/9BC2_native/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 54.077,
+      "raw_sha256": {
+        "variants/baseline_HIP/9BC2_native/raw/seed_7717.log": "778530b11327eb9462df0507e1388f63fef997807bd5f5123373b82db9ae4764",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7717.xml": "6df71cf5faf346bbdea0a8d916e485c240d049d21c37fc32280d2cfeea1737eb",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7717.dlg": "f1e33d72800867008182f378358470c24fb280a62b5ab5a0e32a4f7f36293f22"
+      }
+    },
+    {
+      "job_id": "baseline_HIP__9BC2_native__seed_7823",
+      "variant_id": "baseline_HIP",
+      "member_id": "9BC2_native",
+      "seed": 7823,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres tools/9BC2/redocking/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/9BC2_native/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 54.149,
+      "raw_sha256": {
+        "variants/baseline_HIP/9BC2_native/raw/seed_7823.log": "ca28402a4b5c2a70ee6d0a34db6d02a81d09594254c2042eee182e877a0060ec",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7823.dlg": "4b0cae0cf937d56b8853d1b5574c60a7ed5e9cbe5882048d96eb8044936544cc",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7823.xml": "d371c04cc6b9e0be543a0e6642fb624adeeb68111447362520fc85dc8bfe71d4"
+      }
+    },
+    {
+      "job_id": "baseline_HIP__9BC2_native__seed_7933",
+      "variant_id": "baseline_HIP",
+      "member_id": "9BC2_native",
+      "seed": 7933,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres tools/9BC2/redocking/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/9BC2_native/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 54.481,
+      "raw_sha256": {
+        "variants/baseline_HIP/9BC2_native/raw/seed_7933.log": "c7bd638063c115569fad8d7de7513f11dea813d1642876e823a9e963a4d24956",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7933.xml": "9c82b7477ac92fd3e04c60bd84229480ae8039bff96c4e019b21e15289be0b46",
+        "variants/baseline_HIP/9BC2_native/raw/seed_7933.dlg": "340a237599c8906cd66a49b76e346161bcedcc8b657438ee580886bf4e5f80b4"
+      }
+    },
+    {
+      "job_id": "baseline_HIP__53_E_3F_Ph__seed_7501",
+      "variant_id": "baseline_HIP",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7501,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/53_E_3F_Ph/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 22.212,
+      "raw_sha256": {
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7501.log": "57456142a88dd15a9ae74774834c01ff1de9005c2efd81a827f8fe58a60d3a89",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7501.xml": "bfd5dbb74f00e6c2a7417a7e8b827ced3f7f6ae3135386c509565c11c28198ff",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7501.dlg": "034abbdd7e0df20d3336f16654a161de051e06575d73ccd7cb03f3cfc84f7295"
+      }
+    },
+    {
+      "job_id": "baseline_HIP__53_E_3F_Ph__seed_7607",
+      "variant_id": "baseline_HIP",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7607,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/53_E_3F_Ph/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 22.267,
+      "raw_sha256": {
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7607.log": "5157147c0edc2878fc9bf01833d521b911da6c8056ee693e4c714b6a116af20f",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7607.dlg": "2d1057e7455b528d95f9b21a89308359259541f9f055ff3911045c598055c7c8",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7607.xml": "b63aa8a976d6f40f8b2c6db1d7ae735e4f9543964ff5f50ca894d824b47dd035"
+      }
+    },
+    {
+      "job_id": "baseline_HIP__53_E_3F_Ph__seed_7717",
+      "variant_id": "baseline_HIP",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7717,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/53_E_3F_Ph/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 22.118,
+      "raw_sha256": {
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7717.log": "bf51299f5258be02c97fe27cb46be7e379280259a286275d1ce43a9bc40db868",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7717.xml": "8efc1739fbd0beafce161410735d2cf13a2d7fa6427075d9837d5f8b91f05666",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7717.dlg": "bae9a24653ecbae15615299f258ee107fde0a7a79a4817916709018756d9e9db"
+      }
+    },
+    {
+      "job_id": "baseline_HIP__53_E_3F_Ph__seed_7823",
+      "variant_id": "baseline_HIP",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7823,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/53_E_3F_Ph/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 22.28,
+      "raw_sha256": {
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7823.log": "c53663a6ce80136f1cf4ad94f462aaf00b9bf0d4283b02dfa37b9dc829307530",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7823.dlg": "9d372eede6d6a6981ca3c3d0df47979e7a65c207e1eccbaacef31171f539a6ee",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7823.xml": "058d06c9538ebd9a717700247bd52d11fd767a8411c355bdb77745faea15a2d2"
+      }
+    },
+    {
+      "job_id": "baseline_HIP__53_E_3F_Ph__seed_7933",
+      "variant_id": "baseline_HIP",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7933,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile tools/9BC2/redocking/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/baseline_HIP/53_E_3F_Ph/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 22.244,
+      "raw_sha256": {
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7933.log": "1d4a86b47a80a6dcb467078e2527f8727e322c86c04557a656cfcd0cf9aad7bc",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7933.xml": "822363939d028ebe4a8233aee999901fc0263e3350eb49a209cdfb903a384b28",
+        "variants/baseline_HIP/53_E_3F_Ph/raw/seed_7933.dlg": "4e359967324dd6b8dbdfc157d02ca22d0ae5a75a619eb9b8dc886bc132d8c96f"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__9BC2_native__seed_7501",
+      "variant_id": "glu329_mm_30",
+      "member_id": "9BC2_native",
+      "seed": 7501,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/9BC2_native/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 54.298,
+      "raw_sha256": {
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7501.log": "4854673b65d13069589c18b09d002bd6160126020bf9a32ffb1287ceb2ab04aa",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7501.xml": "90ff94273793a215b69ddee95c384bb450ed903bfecb11c322fad9f371ea824c",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7501.dlg": "97a31f6fc0df52bf7fc1e59229f7c9e59c5d2eb483d94adaf5b44ebe69ccca35"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__9BC2_native__seed_7607",
+      "variant_id": "glu329_mm_30",
+      "member_id": "9BC2_native",
+      "seed": 7607,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/9BC2_native/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 54.365,
+      "raw_sha256": {
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7607.log": "d35ddc8707cd8422f5e55675d946bc362bc51a4c74cec0aece77b5c7bc23469c",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7607.dlg": "daa8af53ded376009fde3b0ff256d7b98b5e56f831cf3bf761597c5a876fb7fa",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7607.xml": "f793fd468716f7f80b88bd862fd96b5b601f500f1583858800e19ad464376b12"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__9BC2_native__seed_7717",
+      "variant_id": "glu329_mm_30",
+      "member_id": "9BC2_native",
+      "seed": 7717,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/9BC2_native/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 54.355,
+      "raw_sha256": {
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7717.log": "5e1c188a44cfd05fc2f4055f789fb5c0045bc64c1dba28adcd826bdb657e6b73",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7717.xml": "05ae50049aee62a5e34bb3c78a66d000092e1a140ea7bbba04aa26c0c394b520",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7717.dlg": "04092af37459600c2b888928d490facc7c7a8ad7976ba5c9c6ca143ba327d50e"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__9BC2_native__seed_7823",
+      "variant_id": "glu329_mm_30",
+      "member_id": "9BC2_native",
+      "seed": 7823,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/9BC2_native/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 54.161,
+      "raw_sha256": {
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7823.log": "b73cf376732b3d5169921b80eb4a13bd1509e592ef24c7368558f6a1e759b474",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7823.dlg": "ef6947cd16ff8c7dbd800410d5e402f2937f04c23478466a381d29e412efa5f7",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7823.xml": "c139b1f42d89ed144c8c01e8a4fbe79d4b02e774dfb055ad1be321d697c1ddd3"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__9BC2_native__seed_7933",
+      "variant_id": "glu329_mm_30",
+      "member_id": "9BC2_native",
+      "seed": 7933,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/9BC2_native/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 54.169,
+      "raw_sha256": {
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7933.log": "063718ac93c7e64b0c4cd177a91a24ab050b18824340812966a5c312303adbf2",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7933.xml": "48a31860c17044a7e82f374a50edd6f6ec5b0700f40c4a6f9ddbacff6ca1bedf",
+        "variants/glu329_mm_30/9BC2_native/raw/seed_7933.dlg": "64bfe46a382fb0468690151af38dbf487e8086d920b13a7bd59f0423ac3fa036"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__53_E_3F_Ph__seed_7501",
+      "variant_id": "glu329_mm_30",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7501,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 22.137,
+      "raw_sha256": {
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7501.log": "7a161e6258b4ab830627a767f0da9efec941cf90acd3b7cbcaee89101b297913",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7501.xml": "1232f7fa8c49ed3ac9dbcf0499b9757c81834154085db7d79c0de9052f4154e1",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7501.dlg": "b72fe0e6c7afd1414900017645803572be88e3add973ae8ee79c240189cc755c"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__53_E_3F_Ph__seed_7607",
+      "variant_id": "glu329_mm_30",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7607,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 22.123,
+      "raw_sha256": {
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7607.log": "e3bff7cc87c0dbea3723d594a6f176324c5c071a8f6dd27bfc022ddf9c193c36",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7607.dlg": "3a7118ac09c6cdccacbcdc669a1aa0903ebb7436af7f5d2b9301f5a8e2f6c6f9",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7607.xml": "953560975d5043a80997eeb698644c68a2199b312b8ee4a10749c0636816bee3"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__53_E_3F_Ph__seed_7717",
+      "variant_id": "glu329_mm_30",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7717,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 22.192,
+      "raw_sha256": {
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7717.log": "0a3a1fdaef57a1667f38dd751288cd1c455cea8010e1a3b5aef0205ada50b415",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7717.xml": "abb4a5bec88caca6d8ba83fa16c61c71660cf3de8688e2471cb2017bd1e39460",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7717.dlg": "e6aa3edb5ec9cbc5d3a67d64928dedaae7e9a7b4a215dedb83588e473edc2f34"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__53_E_3F_Ph__seed_7823",
+      "variant_id": "glu329_mm_30",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7823,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 22.208,
+      "raw_sha256": {
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7823.log": "3ff13220f0343770166fef2708334b94362adc641475f18c494858ba4a14c3fe",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7823.dlg": "d268b98be4e5d55737c9f1d42a6773bd3ea645e3e6c1f4f31071efad07ba20fc",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7823.xml": "10ab57aaab78d408f13eb11cf4ca3e6a43a69a180d11067e3e267242cfb03e8a"
+      }
+    },
+    {
+      "job_id": "glu329_mm_30__53_E_3F_Ph__seed_7933",
+      "variant_id": "glu329_mm_30",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7933,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 22.355,
+      "raw_sha256": {
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7933.log": "e70012b6adfb0df0caad651a46cc7fb3664c82f1bc95ca7153bf2a77e1e97679",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7933.xml": "39964a60f59d931a7ea4ef18db91ca8c175fda5a72ee371363990109a533a6ad",
+        "variants/glu329_mm_30/53_E_3F_Ph/raw/seed_7933.dlg": "a69871a2c56f26010df48a5dc138d5723010603a5fc11633a87c0ac0faf9bbd1"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__9BC2_native__seed_7501",
+      "variant_id": "glu329_mp0",
+      "member_id": "9BC2_native",
+      "seed": 7501,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/9BC2_native/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 54.237,
+      "raw_sha256": {
+        "variants/glu329_mp0/9BC2_native/raw/seed_7501.log": "cf7f1bbd3555f255df64188a808dd85db9dc9f2161ca8a85adf7c54d42836f43",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7501.xml": "c866dc47e802a03f0047d22af2074145baf8918beb4695bc3840380f7acead60",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7501.dlg": "321805080eb3b63003ef9295c7290715e661271f9225795c9d767508ae269aa2"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__9BC2_native__seed_7607",
+      "variant_id": "glu329_mp0",
+      "member_id": "9BC2_native",
+      "seed": 7607,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/9BC2_native/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 54.55,
+      "raw_sha256": {
+        "variants/glu329_mp0/9BC2_native/raw/seed_7607.log": "e456b329e832fb6d576b97ed27da9600bce5a021e79a0f0d22f398ce56fabcce",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7607.dlg": "476144707982c72ca4672f534e12585a7200d22e12efca59ec0ea70f2cfb080b",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7607.xml": "ad4c66f8fabd7863f9e9239b007c469f8e5965c1d1f526b9cff91a1d0fc7fa88"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__9BC2_native__seed_7717",
+      "variant_id": "glu329_mp0",
+      "member_id": "9BC2_native",
+      "seed": 7717,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/9BC2_native/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 54.257,
+      "raw_sha256": {
+        "variants/glu329_mp0/9BC2_native/raw/seed_7717.log": "ec13aac748d1e289fb6721b22501c5d59e86859c47758a3f43d74d0960edab86",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7717.xml": "bb6419f04460d8346c7d31d3dbe6493e1211ec8a17ee0181193254ffe9cc64ee",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7717.dlg": "981e242f00715116355a225d38d9dd25a52c94c5711c14137e5a88d1d8761918"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__9BC2_native__seed_7823",
+      "variant_id": "glu329_mp0",
+      "member_id": "9BC2_native",
+      "seed": 7823,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/9BC2_native/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 54.355,
+      "raw_sha256": {
+        "variants/glu329_mp0/9BC2_native/raw/seed_7823.log": "b290dcd61ba5516c0a3591ad1f28bbccf61029bb00a7cbdb893d2ee96239de5a",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7823.dlg": "b1e12c8e2c14bacfe509ce6f58fd9f699ddbaa94b3d724cf45be9fb02ec38de6",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7823.xml": "12d363b3c6925c1e2284f670eb918209a96e399ad2d8a7359a414dd4c2a8317a"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__9BC2_native__seed_7933",
+      "variant_id": "glu329_mp0",
+      "member_id": "9BC2_native",
+      "seed": 7933,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/9BC2_native/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 54.373,
+      "raw_sha256": {
+        "variants/glu329_mp0/9BC2_native/raw/seed_7933.log": "57782db043c4446a5ccd18e7fa6695a2a2ddd4ae1aec97ad8c6a3c187503e1cb",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7933.xml": "a101e1b67025c86bbeb30c30fb949fd472c2ff3b6dd40e6d3a26c84a8f45f9de",
+        "variants/glu329_mp0/9BC2_native/raw/seed_7933.dlg": "3733c55be426de3c6017cb6e0f629473d29330506e6790a182e9a97f1e3ba3f8"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__53_E_3F_Ph__seed_7501",
+      "variant_id": "glu329_mp0",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7501,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/53_E_3F_Ph/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 22.202,
+      "raw_sha256": {
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7501.log": "4e3258cd60a5adcc623e905cf92e0afab83eebab05feefdceb848fa7ea621bae",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7501.xml": "e5b303d9443ab9b64c9db10671a049c6a20bbe11ec0a072837b80c6dde0d55cd",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7501.dlg": "4be0a2ebb67d4156368214c06853bd3c38231dab63be711ebed9e6157000d328"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__53_E_3F_Ph__seed_7607",
+      "variant_id": "glu329_mp0",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7607,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/53_E_3F_Ph/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 22.253,
+      "raw_sha256": {
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7607.log": "7129ccfdf48a8e9459a0c70cbdf46b6e87c822ded9792c008e06ccd52d06cbe2",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7607.dlg": "3743eb4e7901f6869be87b27254a6f8d2597e151de79e8c4fec0dac2bc7f46b0",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7607.xml": "430ef194f4d9bf93c4b5e8a07c4ff98109c6626411c47e6412ba983aa948ce1c"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__53_E_3F_Ph__seed_7717",
+      "variant_id": "glu329_mp0",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7717,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/53_E_3F_Ph/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 22.158,
+      "raw_sha256": {
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7717.log": "66ae42d2a4473b3091c0a79a790ba88a482b2ab97a783a021aa3ce1659c68d3c",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7717.xml": "d38c27e4ac9c56ca81f505e33b16f96b9c67a9f9bd498e9085873339aaba00c0",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7717.dlg": "e829a33322cc8fb8165423b493619a7328e172e308beabc4beae21052852112d"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__53_E_3F_Ph__seed_7823",
+      "variant_id": "glu329_mp0",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7823,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/53_E_3F_Ph/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 22.196,
+      "raw_sha256": {
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7823.log": "2b619880d93d97c81fde1211c76015af2c8783adb945347482e3527345bb1c14",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7823.dlg": "dc632fbe8f3f219703d19f7d3436bd5fa677a93457688c8e4d412848db664482",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7823.xml": "846e73807696e0c3e978d2b6bef59968b2b44d074df07da39f672ef81252c895"
+      }
+    },
+    {
+      "job_id": "glu329_mp0__53_E_3F_Ph__seed_7933",
+      "variant_id": "glu329_mp0",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7933,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/glu329_mp0/53_E_3F_Ph/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 22.121,
+      "raw_sha256": {
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7933.log": "cc008758dfc6cb847e5f789acda54c62cd62e8497f8b21b6e5d976fb779185c3",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7933.xml": "7bfa7f654302ff7a3d709c179bbd86d010300ca4ff61a1ecad57610791f96c5e",
+        "variants/glu329_mp0/53_E_3F_Ph/raw/seed_7933.dlg": "b368eb6ccaf3ad200bf7f55aab4529ea24efc4151700bc7ade3a568b72399076"
+      }
+    },
+    {
+      "job_id": "his335_HID__9BC2_native__seed_7501",
+      "variant_id": "his335_HID",
+      "member_id": "9BC2_native",
+      "seed": 7501,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/9BC2_native/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 54.315,
+      "raw_sha256": {
+        "variants/his335_HID/9BC2_native/raw/seed_7501.log": "e2d8e02bc1da3895281606f53b49fe9820fe50f8415b5008201dadfd0904babb",
+        "variants/his335_HID/9BC2_native/raw/seed_7501.xml": "8646908ca3d98a166a874db81b62bb70d2ef2a627b6eeff9287fcb2f1641fb9f",
+        "variants/his335_HID/9BC2_native/raw/seed_7501.dlg": "25d77ab115a5ed65207ff8fca65fc8db02340d618b1c4c9f352ef25fe021d3fd"
+      }
+    },
+    {
+      "job_id": "his335_HID__9BC2_native__seed_7607",
+      "variant_id": "his335_HID",
+      "member_id": "9BC2_native",
+      "seed": 7607,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/9BC2_native/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 54.377,
+      "raw_sha256": {
+        "variants/his335_HID/9BC2_native/raw/seed_7607.log": "0cf3b7eecdafb0a52e8b475e3573d0bbaafc1634f3b390fa0c53d8aeba12b6a4",
+        "variants/his335_HID/9BC2_native/raw/seed_7607.dlg": "d7cf1d6e30ecd78d1d4c6edaabe340bbe003e1d766ad33ab94fcd6d0b50585df",
+        "variants/his335_HID/9BC2_native/raw/seed_7607.xml": "caefe5a94db36170452fe319f519eeaa90c825974bd9ad8328acc439176f0604"
+      }
+    },
+    {
+      "job_id": "his335_HID__9BC2_native__seed_7717",
+      "variant_id": "his335_HID",
+      "member_id": "9BC2_native",
+      "seed": 7717,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/9BC2_native/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 54.492,
+      "raw_sha256": {
+        "variants/his335_HID/9BC2_native/raw/seed_7717.log": "bed1b99436f919e5878c1508d367b6f20b53a29f3f26167d2c33fb5c7ce5e008",
+        "variants/his335_HID/9BC2_native/raw/seed_7717.xml": "14e3c95774fc38969cf550cf5923c39927ef28a5aab70e4d2544d21c1d2bfc0d",
+        "variants/his335_HID/9BC2_native/raw/seed_7717.dlg": "600835056bcaceca4f1bd389e2a7a94dcc07f4ed092848c952a5dd04b070f63b"
+      }
+    },
+    {
+      "job_id": "his335_HID__9BC2_native__seed_7823",
+      "variant_id": "his335_HID",
+      "member_id": "9BC2_native",
+      "seed": 7823,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/9BC2_native/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 54.402,
+      "raw_sha256": {
+        "variants/his335_HID/9BC2_native/raw/seed_7823.log": "2e616fcd52a59de9ae3f2cff4a8784373e3e0b5f2591a5b245058611819b9a61",
+        "variants/his335_HID/9BC2_native/raw/seed_7823.dlg": "bb54cc9299399abd3ce01cacbeb702200b6868a28935723b7f5fe702000228fa",
+        "variants/his335_HID/9BC2_native/raw/seed_7823.xml": "7be63b5d90a9662fa561cbf7ec2bed33a4611ff31dc3ae70bd8ba4aa3afaa094"
+      }
+    },
+    {
+      "job_id": "his335_HID__9BC2_native__seed_7933",
+      "variant_id": "his335_HID",
+      "member_id": "9BC2_native",
+      "seed": 7933,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/9BC2_native/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 54.331,
+      "raw_sha256": {
+        "variants/his335_HID/9BC2_native/raw/seed_7933.log": "59998f08fb0d893ea2ed3eee38454a30cc0648779494a1e3b13b5f27dd50284c",
+        "variants/his335_HID/9BC2_native/raw/seed_7933.xml": "0eff85a506ca9855aef45c94d0a70031aa32ab123b4fa406883cd453528da76c",
+        "variants/his335_HID/9BC2_native/raw/seed_7933.dlg": "46f6954264ccf6abc19a2ac1febfe54dcdac8e6010d27caf090885e65c1bec35"
+      }
+    },
+    {
+      "job_id": "his335_HID__53_E_3F_Ph__seed_7501",
+      "variant_id": "his335_HID",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7501,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/53_E_3F_Ph/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 22.179,
+      "raw_sha256": {
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7501.log": "65d2c34599f24b1c96137126f927caef13add140d7d846781ed489be796413a4",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7501.xml": "30efef71107c7f4e38a5b7b9bd667e807a0482b103b9e20f18b3efde8688e3a9",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7501.dlg": "b30a9f2baf324dd542620852720c8027bd2013ddafabf55fe3e6c78a016fc402"
+      }
+    },
+    {
+      "job_id": "his335_HID__53_E_3F_Ph__seed_7607",
+      "variant_id": "his335_HID",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7607,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/53_E_3F_Ph/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 22.191,
+      "raw_sha256": {
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7607.log": "7df7565c9e976f049f5c4b226be3363cb52d79a5e80b4f77caf1afc91a4e1e58",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7607.dlg": "bb921e7c305a36381780f1b7642354a364693745fdd0cbc3f6f87cbda934ea45",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7607.xml": "cf1619bf2141bcec0b4014e77ebe62346ca0130ab330976d3265ca47ae625efc"
+      }
+    },
+    {
+      "job_id": "his335_HID__53_E_3F_Ph__seed_7717",
+      "variant_id": "his335_HID",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7717,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/53_E_3F_Ph/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 22.179,
+      "raw_sha256": {
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7717.log": "b39355aa70cb95c0e62a04b4cee8f1b3f2254a312263fb76f4d61c562664cdc5",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7717.xml": "3481a6dad6135d23aea03b4b5a67e2716ea059b8e2dcf84f6d5941cf0b353240",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7717.dlg": "7a26850dec4ac6512883203f3ce06e41356e14ee3f343c8dc9d94423149e2af1"
+      }
+    },
+    {
+      "job_id": "his335_HID__53_E_3F_Ph__seed_7823",
+      "variant_id": "his335_HID",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7823,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/53_E_3F_Ph/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 22.311,
+      "raw_sha256": {
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7823.log": "b6ed0b78c24902a9b096067a94c1a6d3bf483bf2c3b0493e645fa282665ddc3b",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7823.dlg": "276e3c452d55ef16fb0d7f89ecd144bcc411295e0811f2ce85b4b59511ea01fe",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7823.xml": "ef96d4dfc1a604bce3b59cf296cb7f62374acb2805a28af433b2dba44908ffd3"
+      }
+    },
+    {
+      "job_id": "his335_HID__53_E_3F_Ph__seed_7933",
+      "variant_id": "his335_HID",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7933,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HID/53_E_3F_Ph/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 22.234,
+      "raw_sha256": {
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7933.log": "fdbd0b397433e54eec5c352870b0df1f60f4ed8e4a46b7adb827a5529f74bb7a",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7933.xml": "f71e6a504dc57981b4e568b1b863e1d94311f5854e540afc7698ea0a94751422",
+        "variants/his335_HID/53_E_3F_Ph/raw/seed_7933.dlg": "1819f9084d3293679c3df64b43870d6aa1cd1dddf522b76089c17111dc8d953f"
+      }
+    },
+    {
+      "job_id": "his335_HIE__9BC2_native__seed_7501",
+      "variant_id": "his335_HIE",
+      "member_id": "9BC2_native",
+      "seed": 7501,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/9BC2_native/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 54.432,
+      "raw_sha256": {
+        "variants/his335_HIE/9BC2_native/raw/seed_7501.log": "5e65d1342115e56f4b0dcc07928874f90b69a87cc10316d682451af3cd0552ab",
+        "variants/his335_HIE/9BC2_native/raw/seed_7501.xml": "6d00457f7ba834a6010b2508da36d966f729f3aaf55818fd0aa85c045e5fe667",
+        "variants/his335_HIE/9BC2_native/raw/seed_7501.dlg": "5024133bf6a1793b6b0bad728f272db5d3232ea460a8dbbd52aee50e5035eaf6"
+      }
+    },
+    {
+      "job_id": "his335_HIE__9BC2_native__seed_7607",
+      "variant_id": "his335_HIE",
+      "member_id": "9BC2_native",
+      "seed": 7607,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/9BC2_native/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 54.178,
+      "raw_sha256": {
+        "variants/his335_HIE/9BC2_native/raw/seed_7607.log": "a18e065e2ea7c8e09fb05c591b6753cbdc521ad908497c8cd81243370450b822",
+        "variants/his335_HIE/9BC2_native/raw/seed_7607.dlg": "c05d4ea07066c3acdfdb3747dc9e40d11066efeab126a80ccbfe7becee343de2",
+        "variants/his335_HIE/9BC2_native/raw/seed_7607.xml": "79c4ee9aba22b25db235f473604b64e51ecbd2c4b4a5c8a58904be3a0971e041"
+      }
+    },
+    {
+      "job_id": "his335_HIE__9BC2_native__seed_7717",
+      "variant_id": "his335_HIE",
+      "member_id": "9BC2_native",
+      "seed": 7717,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/9BC2_native/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 54.134,
+      "raw_sha256": {
+        "variants/his335_HIE/9BC2_native/raw/seed_7717.log": "956b0f42518ad22fa1d642a38ce7f5f4ac1ad1b5209c0ab6dc6363dfe78b93c5",
+        "variants/his335_HIE/9BC2_native/raw/seed_7717.xml": "f11ae687aa46f0279b1f4c78cc388dd60d1d5dcb024307417e0561290dd2926d",
+        "variants/his335_HIE/9BC2_native/raw/seed_7717.dlg": "d52d68dda918da8280d820f37afd1195577ecabacb4a5d867daf65781738b8dc"
+      }
+    },
+    {
+      "job_id": "his335_HIE__9BC2_native__seed_7823",
+      "variant_id": "his335_HIE",
+      "member_id": "9BC2_native",
+      "seed": 7823,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/9BC2_native/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 53.237,
+      "raw_sha256": {
+        "variants/his335_HIE/9BC2_native/raw/seed_7823.log": "1a9ac95f605dd95751b0930e2b0469888e3d666b380f28f8d8c785227db84b39",
+        "variants/his335_HIE/9BC2_native/raw/seed_7823.dlg": "4aafbe5dbdd2b1f826c7289d417c1b537e13dd71fd3b87b8e20cf914deda5f3a",
+        "variants/his335_HIE/9BC2_native/raw/seed_7823.xml": "12ef4c2ea633d4364a96cd0c97c0250f6449ad7119c68466e82a4341ed14f524"
+      }
+    },
+    {
+      "job_id": "his335_HIE__9BC2_native__seed_7933",
+      "variant_id": "his335_HIE",
+      "member_id": "9BC2_native",
+      "seed": 7933,
+      "runs": 50,
+      "role": "native_control",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/9BC2_native/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 54.293,
+      "raw_sha256": {
+        "variants/his335_HIE/9BC2_native/raw/seed_7933.log": "933b5e7206d6f4cc031fc4e26737362de1c8fd2385e6c8943ccc456e07acbb97",
+        "variants/his335_HIE/9BC2_native/raw/seed_7933.xml": "e71de53c983b00df649d0178512ee0ffb017be2f6d95e967ab509c281a2f8f9e",
+        "variants/his335_HIE/9BC2_native/raw/seed_7933.dlg": "bb033c919c5075428c934a7a496c3a6676c1095f879f946798bae231fd556ffb"
+      }
+    },
+    {
+      "job_id": "his335_HIE__53_E_3F_Ph__seed_7501",
+      "variant_id": "his335_HIE",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7501,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7501,8501,9501 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/53_E_3F_Ph/raw/seed_7501",
+      "exit_code": 0,
+      "elapsed_seconds": 22.206,
+      "raw_sha256": {
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7501.log": "5194f90c157e2cc3d42d4aba48727c15d210830e5af306209e4cd9b208c93fcd",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7501.xml": "cb7687bb52f289feae1f467b5eb5d0da8fb10dea8267f3b8a61c72aa043f7d44",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7501.dlg": "daaa383c1c0a92c4e5eec96362fa5c21edf25cb695a3f29609c1dcc118173413"
+      }
+    },
+    {
+      "job_id": "his335_HIE__53_E_3F_Ph__seed_7607",
+      "variant_id": "his335_HIE",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7607,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7607,8607,9607 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/53_E_3F_Ph/raw/seed_7607",
+      "exit_code": 0,
+      "elapsed_seconds": 22.225,
+      "raw_sha256": {
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7607.log": "f9977b862b79b0ba21a7b01d091f2b317166833c4c1b6d2826b6a7024504d09f",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7607.dlg": "13b7346bea504bd3e0d1f2abe61997e413c981db460411d3ef3bf949c8ce4a95",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7607.xml": "845fdb9dd2bcc2738341cd281929b24485c6f5abb260c1c48a0d817ab843d2d4"
+      }
+    },
+    {
+      "job_id": "his335_HIE__53_E_3F_Ph__seed_7717",
+      "variant_id": "his335_HIE",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7717,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7717,8717,9717 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/53_E_3F_Ph/raw/seed_7717",
+      "exit_code": 0,
+      "elapsed_seconds": 22.232,
+      "raw_sha256": {
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7717.log": "bd6b8636bfaaf4f681d02f187cf5e835d1b34ea720e57fe5353890bb2fb6ae1d",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7717.xml": "db10110d8179a2fcd6344a622c26aaff06c5b91e56b8c7b50944d74f9d13557c",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7717.dlg": "b4523ed68fc748c3679f7e6adba2001db68e74c7d437622803e169da7a161121"
+      }
+    },
+    {
+      "job_id": "his335_HIE__53_E_3F_Ph__seed_7823",
+      "variant_id": "his335_HIE",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7823,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7823,8823,9823 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/53_E_3F_Ph/raw/seed_7823",
+      "exit_code": 0,
+      "elapsed_seconds": 22.105,
+      "raw_sha256": {
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7823.log": "af014e8f8c3d932edd1fbbd46eb6b77d9717981adbda049b7dec8f90e99dc413",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7823.dlg": "0078215c4c629abb85f5e97f2925738b6b33cd9511d36ecf789edc6747585a33",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7823.xml": "1b678dca6122abe516a5f36d565179e85c9f6fb10c1c5d80e3c914ab7d714926"
+      }
+    },
+    {
+      "job_id": "his335_HIE__53_E_3F_Ph__seed_7933",
+      "variant_id": "his335_HIE",
+      "member_id": "53_E_3F_Ph",
+      "seed": 7933,
+      "runs": 50,
+      "role": "candidate",
+      "command": "tools/AutoDock-GPU/bin/autodock_gpu --flexres runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt --ffile runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/grids/receptor_rigid.maps.fld --nrun 50 --nev 2500000 --ngen 42000 --psize 150 --lsit 300 --heuristics 0 --autostop 0 --seed 7933,8933,9933 --resnam runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/variants/his335_HIE/53_E_3F_Ph/raw/seed_7933",
+      "exit_code": 0,
+      "elapsed_seconds": 22.117,
+      "raw_sha256": {
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7933.log": "947b4a83f74c6f694eb726f6519fe371685eb7f9556d65ff33b9ddd55d47d39a",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7933.xml": "d535ee4a9d41e9a2f916b79bda4f2def2342b5d95025c0dc57c35bf846759911",
+        "variants/his335_HIE/53_E_3F_Ph/raw/seed_7933.dlg": "13cc3e050ce4107f1e6a5d593163e378df522a3ae861d3451c6a239aec6162b6"
+      }
+    }
+  ],
+  "variant_results": {
+    "baseline_HIP": {
+      "variant_id": "baseline_HIP",
+      "panel": "both",
+      "label": "Baseline / His335 HIP",
+      "valid_poses": 250,
+      "clean_poses": 250,
+      "total_seeds": 5,
+      "clean_top1_seeds": 5,
+      "target_family_top1_seeds": 5,
+      "strict_clean_target_top1_seeds": 5,
+      "rebuilt_exception_seeds": 0,
+      "asn333_nd2_hbond_seeds": 5,
+      "his335_contact_seeds": 5,
+      "median_score_kcal_mol": -12.92,
+      "target_rmsd_median_A": 1.748,
+      "core_rmsd_median_A": 2.128,
+      "local_mmff_penalty_median_kcal_mol": 21.016,
+      "observed_hbonds_union": [
+        "ASN333:ND2"
+      ],
+      "leader_sdf": "poses/baseline_HIP_leader.sdf",
+      "leader_sha256": "8a620791b856baa2e6aa32fee267e74b6011d39116391f9ba889318ee6767633",
+      "seed_winners": [
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7501,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 1.773,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.102,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.395,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8511
+        },
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7607,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 1.748,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.079,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.717,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8514
+        },
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7717,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 1.779,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.128,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.016,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8506
+        },
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7823,
+          "status": "clean_top1",
+          "pose_index": 3,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 0.19,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.301,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.316,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8508
+        },
+        {
+          "variant_id": "baseline_HIP",
+          "seed": 7933,
+          "status": "clean_top1",
+          "pose_index": 4,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 0.009,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.156,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.679,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8508
+        }
+      ]
+    },
+    "glu329_mm_30": {
+      "variant_id": "glu329_mm_30",
+      "panel": "glu329",
+      "label": "Glu329 mm-30",
+      "valid_poses": 250,
+      "clean_poses": 250,
+      "total_seeds": 5,
+      "clean_top1_seeds": 5,
+      "target_family_top1_seeds": 5,
+      "strict_clean_target_top1_seeds": 5,
+      "rebuilt_exception_seeds": 0,
+      "asn333_nd2_hbond_seeds": 5,
+      "his335_contact_seeds": 5,
+      "median_score_kcal_mol": -12.92,
+      "target_rmsd_median_A": 0.023,
+      "core_rmsd_median_A": 2.144,
+      "local_mmff_penalty_median_kcal_mol": 16.848,
+      "observed_hbonds_union": [
+        "ASN333:ND2"
+      ],
+      "leader_sdf": "poses/glu329_mm_30_leader.sdf",
+      "leader_sha256": "b196386c6d5c6cd6f5560d50762657baf7daf09a7c27a071b71065521f5f0f17",
+      "seed_winners": [
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7501,
+          "status": "clean_top1",
+          "pose_index": 7,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 0.024,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.144,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.848,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8507
+        },
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7607,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 0.016,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.147,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.589,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8508
+        },
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7717,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 0.023,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.15,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.875,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8508
+        },
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7823,
+          "status": "clean_top1",
+          "pose_index": 3,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 0.018,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.144,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.73,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8507
+        },
+        {
+          "variant_id": "glu329_mm_30",
+          "seed": 7933,
+          "status": "clean_top1",
+          "pose_index": 13,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 1.757,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.087,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.769,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8512
+        }
+      ]
+    },
+    "glu329_mp0": {
+      "variant_id": "glu329_mp0",
+      "panel": "glu329",
+      "label": "Glu329 mp0",
+      "valid_poses": 250,
+      "clean_poses": 250,
+      "total_seeds": 5,
+      "clean_top1_seeds": 5,
+      "target_family_top1_seeds": 5,
+      "strict_clean_target_top1_seeds": 5,
+      "rebuilt_exception_seeds": 0,
+      "asn333_nd2_hbond_seeds": 5,
+      "his335_contact_seeds": 5,
+      "median_score_kcal_mol": -12.92,
+      "target_rmsd_median_A": 1.755,
+      "core_rmsd_median_A": 2.137,
+      "local_mmff_penalty_median_kcal_mol": 20.74,
+      "observed_hbonds_union": [
+        "ASN333:ND2"
+      ],
+      "leader_sdf": "poses/glu329_mp0_leader.sdf",
+      "leader_sha256": "4f89e45689ed782259104440f2bc1660d6daeb6ca60ac3471a23f7c927fddfba",
+      "seed_winners": [
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7501,
+          "status": "clean_top1",
+          "pose_index": 10,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 1.755,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.085,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.573,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.851
+        },
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7607,
+          "status": "clean_top1",
+          "pose_index": 24,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 0.012,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.15,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.591,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8511
+        },
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7717,
+          "status": "clean_top1",
+          "pose_index": 6,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 0.011,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.148,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.559,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8511
+        },
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7823,
+          "status": "clean_top1",
+          "pose_index": 27,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 1.761,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.137,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 20.74,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8515
+        },
+        {
+          "variant_id": "glu329_mp0",
+          "seed": 7933,
+          "status": "clean_top1",
+          "pose_index": 3,
+          "score_kcal_mol": -12.92,
+          "target_rmsd_A": 1.776,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.113,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.24,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8514
+        }
+      ]
+    },
+    "his335_HID": {
+      "variant_id": "his335_HID",
+      "panel": "his335",
+      "label": "His335 HID (ND1-H)",
+      "valid_poses": 250,
+      "clean_poses": 250,
+      "total_seeds": 5,
+      "clean_top1_seeds": 5,
+      "target_family_top1_seeds": 5,
+      "strict_clean_target_top1_seeds": 5,
+      "rebuilt_exception_seeds": 0,
+      "asn333_nd2_hbond_seeds": 5,
+      "his335_contact_seeds": 5,
+      "median_score_kcal_mol": -13.02,
+      "target_rmsd_median_A": 0.198,
+      "core_rmsd_median_A": 2.154,
+      "local_mmff_penalty_median_kcal_mol": 16.593,
+      "observed_hbonds_union": [
+        "ASN333:ND2"
+      ],
+      "leader_sdf": "poses/his335_HID_leader.sdf",
+      "leader_sha256": "265d0124a8ad318cbc1c3bd41148912088964eb7a0e5532bac75385ca3e914f5",
+      "seed_winners": [
+        {
+          "variant_id": "his335_HID",
+          "seed": 7501,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.02,
+          "target_rmsd_A": 0.007,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.154,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.593,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.851
+        },
+        {
+          "variant_id": "his335_HID",
+          "seed": 7607,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.02,
+          "target_rmsd_A": 1.75,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.083,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.859,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8514
+        },
+        {
+          "variant_id": "his335_HID",
+          "seed": 7717,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.02,
+          "target_rmsd_A": 0.198,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.308,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.42,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8515
+        },
+        {
+          "variant_id": "his335_HID",
+          "seed": 7823,
+          "status": "clean_top1",
+          "pose_index": 19,
+          "score_kcal_mol": -13.03,
+          "target_rmsd_A": 1.757,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.096,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.326,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8513
+        },
+        {
+          "variant_id": "his335_HID",
+          "seed": 7933,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.02,
+          "target_rmsd_A": 0.198,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.31,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.288,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8508
+        }
+      ]
+    },
+    "his335_HIE": {
+      "variant_id": "his335_HIE",
+      "panel": "his335",
+      "label": "His335 HIE (NE2-H)",
+      "valid_poses": 250,
+      "clean_poses": 250,
+      "total_seeds": 5,
+      "clean_top1_seeds": 5,
+      "target_family_top1_seeds": 5,
+      "strict_clean_target_top1_seeds": 5,
+      "rebuilt_exception_seeds": 0,
+      "asn333_nd2_hbond_seeds": 5,
+      "his335_contact_seeds": 5,
+      "median_score_kcal_mol": -13.01,
+      "target_rmsd_median_A": 0.201,
+      "core_rmsd_median_A": 2.309,
+      "local_mmff_penalty_median_kcal_mol": 16.478,
+      "observed_hbonds_union": [
+        "ASN333:ND2"
+      ],
+      "leader_sdf": "poses/his335_HIE_leader.sdf",
+      "leader_sha256": "c9187320384329b788bac16d41756d72e2ade10995f7dd9abecafe556fe64a14",
+      "seed_winners": [
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7501,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.01,
+          "target_rmsd_A": 1.769,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.102,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.525,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.851
+        },
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7607,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.01,
+          "target_rmsd_A": 0.201,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.312,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.478,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8516
+        },
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7717,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.01,
+          "target_rmsd_A": 0.194,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.309,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.348,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8513
+        },
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7823,
+          "status": "clean_top1",
+          "pose_index": 1,
+          "score_kcal_mol": -13.01,
+          "target_rmsd_A": 0.195,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.311,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 16.273,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8508
+        },
+        {
+          "variant_id": "his335_HIE",
+          "seed": 7933,
+          "status": "clean_top1",
+          "pose_index": 5,
+          "score_kcal_mol": -13.02,
+          "target_rmsd_A": 1.762,
+          "target_family_hit": true,
+          "shared_core_rmsd_A": 2.095,
+          "observed_hbonds": [
+            "ASN333:ND2"
+          ],
+          "all_hbonds": [
+            "ASN333:ND2"
+          ],
+          "asn333_nd2_hbond": true,
+          "his335_contact_4A": true,
+          "rebuilt_contact_atoms": [],
+          "rebuilt_contact_exception": false,
+          "clean_target_top1": true,
+          "local_mmff_penalty_kcal_mol": 21.809,
+          "anchor_error_A": 0.0,
+          "cb_s_dist_A": 1.8514
+        }
+      ]
+    }
+  },
+  "input_sha256": {
+    "runs/sensitivity_53_E_3F_Ph.toml": "c4c17cc55cd70850a3b976d587f55ab7b9c28fb9689ed51b7f3bd59a56dc47e1",
+    "scripts/analogues/run_sensitivity_53_E_3F_Ph.py": "07db471da43d4162df0db4b677327fc76850692ca7da5045345959d73f656ae2",
+    "scripts/analogues/run_sensitivity_53_E_3F_Ph.r": "d0a195613bb41b42a2f424af21d02ebfa8c428371c410f0a49ed6be9d30d6bd8",
+    "runs/redocking.toml": "7bf5393a6bc9f95adf50c75c17f136de518924dae645bd06ad2fb25363300b6a",
+    "runs/candidate_docking.toml": "1617ac577190ae6ee3d2609a93930e77871f98eec813faa647af6cbba9be8def",
+    "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/planar_analogues_53.json": "8582fc0b3772daab0793b3498a6ae08bfa5bd4bf1b4cb7e880a603038e917d71",
+    "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_start.sdf": "0e07883c488a176305d9a5123739f9af21340ef2d5400cb2bc04539c4152d123",
+    "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph/adduct_flex.pdbqt": "829f64c9e1d03867174463fff110313a9d0ce327e5404b6190e1419843942131",
+    "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3F_Ph_baseline_leader.sdf": "66d81fe077559e8901b4227e6f1eb716251b0efe73ae1da5f95fcbf849ed2c45",
+    "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf": "2501b11194c1b6985fa430a67e7101b3b44ce71d3c3d0b7b66074b8d5dd9a3be",
+    "tools/9BC2/redocking/receptor_rigid.pdbqt": "f83e919f9283fc61804f69242c75064779225a1882645844b67984f5ad08d015",
+    "tools/9BC2/redocking/repair_atoms.csv": "4e69db4930ee7a578f3dc981a77784de0649c822c4da67f5b11ff6bbfa46c497",
+    "tools/9BC2/redocking/native_adduct_bound.sdf": "baf67beb5b59db69d008fa75140d32bc81e357da6947fbde6d28934b03321d24",
+    "tools/9BC2/redocking/adduct_flex.pdbqt": "a8f2f85df0c7d94ddfede3cd890297a7002850b1cb42cffdf587c9b7ea1ef4a6",
+    "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/receptor_rigid.pdbqt": "143f07d4fae00f72568ce485557b845f454ca67596cb7b73bafd8b5ca3e25bcf",
+    "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/repair_atoms.csv": "32d0c0b72e1c595034d1bc7f11f4c0a5f6d63d929f6f4477530753eb54d9f176",
+    "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/native_adduct_bound.sdf": "baf67beb5b59db69d008fa75140d32bc81e357da6947fbde6d28934b03321d24",
+    "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30/adduct_flex.pdbqt": "a8f2f85df0c7d94ddfede3cd890297a7002850b1cb42cffdf587c9b7ea1ef4a6",
+    "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/receptor_rigid.pdbqt": "82171a1eb939d7b07e574f1b9806b28b0026af89131f9747f8e2ea39da3dea52",
+    "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/repair_atoms.csv": "9f4c3e172424cfb11890d598386f5bbcf59b6c2585416efc3f44e8a4532e2a89",
+    "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/native_adduct_bound.sdf": "baf67beb5b59db69d008fa75140d32bc81e357da6947fbde6d28934b03321d24",
+    "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0/adduct_flex.pdbqt": "a8f2f85df0c7d94ddfede3cd890297a7002850b1cb42cffdf587c9b7ea1ef4a6",
+    "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/receptor_rigid.pdbqt": "18202f1a0eb7f8589bedc3aa13f9d56862294298c3063eded8f5f817a9692faa",
+    "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/repair_atoms.csv": "4e69db4930ee7a578f3dc981a77784de0649c822c4da67f5b11ff6bbfa46c497",
+    "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/native_adduct_bound.sdf": "baf67beb5b59db69d008fa75140d32bc81e357da6947fbde6d28934b03321d24",
+    "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID/adduct_flex.pdbqt": "a8f2f85df0c7d94ddfede3cd890297a7002850b1cb42cffdf587c9b7ea1ef4a6",
+    "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/receptor_rigid.pdbqt": "b1f5e2f906e86e819a72292a0b83074c2fc115ae86bd2efd31c2137a9e22651d",
+    "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/repair_atoms.csv": "4e69db4930ee7a578f3dc981a77784de0649c822c4da67f5b11ff6bbfa46c497",
+    "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/native_adduct_bound.sdf": "baf67beb5b59db69d008fa75140d32bc81e357da6947fbde6d28934b03321d24",
+    "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE/adduct_flex.pdbqt": "a8f2f85df0c7d94ddfede3cd890297a7002850b1cb42cffdf587c9b7ea1ef4a6"
+  }
+}

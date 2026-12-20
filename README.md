@@ -1632,3 +1632,29 @@ bash scripts/md/run_md.sh python -m unittest discover -s tests -p test_md_analog
 ```
 
 [Planar analogue 53 MD report, CSV tables, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/md_analogues_53/2026-12-20_02-21-17.028495Z/report.md)
+
+
+## Glu329 & His335 sensitivity docking on `53_E_3F_Ph`
+
+Full evidence-parity sensitivity suite matching `53` and `6/39`: `5` frozen
+receptor variants (`baseline_HIP`, `glu329_mm_30`, `glu329_mp0`, `his335_HID`,
+`his335_HIE`) × `5` fresh seeds × `50` runs = **`2,500` Apple M3 Pro GPU
+searches** (`1,250/1,250` valid overlap-free candidate poses).
+
+- **Native gates:** `5/5` passed on `baseline_HIP` (`1.348 Å`), `glu329_mm_30`
+  (`1.346 Å`), `glu329_mp0` (`1.347 Å`), `his335_HID` (`1.346 Å`); `4/5` passed
+  on `his335_HIE` (`2.258 Å` med top-1).
+- **Clean sweep — `25/25` strict clean top-1:** **`5/5 / 5/5 / 5/5`** across
+  Glu329 (`base / mm_30 / mp0`, `-12.92 kcal/mol`) and **`5/5 / 5/5 / 5/5`**
+  across His335 (`HIP / HID / HIE`, `≤ 0.10 kcal/mol` shift).
+- **Persistent contacts:** **`ASN333:ND2` direct H-bond in `25/25` seeds**,
+  `His335 ≤ 4 Å` packing in `25/25` seeds, **`0/25` rebuilt-atom exceptions**.
+- All 6 derived report/CSV/figure files reproduce byte-for-byte on rerun.
+
+```sh
+Rscript scripts/analogues/run_sensitivity_53_E_3F_Ph.r
+Rscript scripts/analogues/report_sensitivity_53_E_3F_Ph.r runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z
+bash scripts/docking/run.sh python -m unittest discover -s tests -p test_sensitivity_53_E_3F_Ph.py
+```
+
+[53_E_3F_Ph Glu329 & His335 sensitivity report, CSV tables, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/report.md)

@@ -1,0 +1,45 @@
+output_base = "runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph"
+search_config = "runs/redocking.toml"
+evaluation_config = "runs/candidate_docking.toml"
+source_analogues_manifest = "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/planar_analogues_53.json"
+candidate_input_dir = "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/inputs/53_E_3F_Ph"
+target_leader_sdf = "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3F_Ph_baseline_leader.sdf"
+lead53_core_sdf = "runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf"
+
+seeds = [7501, 7607, 7717, 7823, 7933]
+runs_per_seed = 50
+per_job_timeout_seconds = 600
+native_rmsd_cutoff_angstrom = 2.0
+native_min_passed_seeds = 4
+target_family_rmsd_cutoff_angstrom = 2.0
+minimization_iterations = 2000
+
+[[variants]]
+id = "baseline_HIP"
+panel = "both"
+label = "Baseline / His335 HIP"
+preparation_dir = "tools/9BC2/redocking"
+
+[[variants]]
+id = "glu329_mm_30"
+panel = "glu329"
+label = "Glu329 mm-30"
+preparation_dir = "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mm_30"
+
+[[variants]]
+id = "glu329_mp0"
+panel = "glu329"
+label = "Glu329 mp0"
+preparation_dir = "runs/2026-12-12_03-20-53.983620Z/receptor_sensitivity/2026-12-18_16-53-07.740123Z/receptors/mp0"
+
+[[variants]]
+id = "his335_HID"
+panel = "his335"
+label = "His335 HID (ND1-H)"
+preparation_dir = "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HID"
+
+[[variants]]
+id = "his335_HIE"
+panel = "his335"
+label = "His335 HIE (NE2-H)"
+preparation_dir = "runs/2026-12-12_03-20-53.983620Z/protonation_sensitivity/2026-12-19_03-32-24.922674Z/receptors/HIE"

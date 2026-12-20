@@ -1,7 +1,7 @@
 # TG2Scout — agent handoff
 
-Last verified: 2026-12-19, after Deliverable #1, GFN2-xTB reactivity/developability, baseline MD (`1 ns × 3`), planar analogues of 53, and analogue OpenMM MD (`1 ns × 3`).
-Repository baseline before this update: commit `3eda401` (planar analogues of 53).
+Last verified: 2026-12-20, after `53_E_3F_Ph` Glu329 & His335 sensitivity docking (full parity with `53` and `6/39`).
+Repository baseline before this update: committed analogue MD run (`2026-12-20_02-21-17.028495Z`).
 
 ## Start here
 
@@ -288,4 +288,4 @@ bash scripts/docking/run.sh python -m unittest discover -s tests -p test_shortli
 
 `refine_packing.r` starts a **new**120-minimization experiment; it is not required to continue. `redock_refined_pair.r` starts the existing **6/39** experiment; it does not perform the missing53 task. `review_shortlist.r` starts a new review and updates the active pointer; its currently frozen sources predate the53 refinement, so it does not automatically incorporate that new evidence. Treat report reruns as writes to derived artifacts; verify hashes afterward, especially if a producer/report script was changed.
 
-**Checkpoint status: Explicit-solvent OpenMM MD on the top 3 planar Candidate 53 analogues (`runs/2026-12-12_03-20-53.983620Z/md_analogues_53/2026-12-20_02-21-17.028495Z/`) is complete and verified.** **`53_E_3F_Ph`** (`tert-NEt`, `0.1°` planar, `ΔE_enolate −7.11`, `−61 Da`, `−0.62 cLogP`) **beat `lead_53_refined`** in water: **`2.216 Å` median RMSD** (`96.0% < 2.5 Å`, `2.237 Å` 2nd-half vs `53`'s `2.603 Å` / `39.0%` / `3.524 Å`), `96%` `TRP241`, `45%` `GLN276`-H₂O, and `−3.98 kcal/mol` strain drop. `53_E_3CN_Ph` hit `4.055 Å` (`100%` `TRP241`, `79%` `GLN276`-H₂O) and `53_E_3pyridyl_NH` drifted to `6.074 Å` (`82%` `GLN276`-H₂O), reinforcing that `tert-NEt` outperforms `sec-NH` in solvated `9BC2`. Next step: run longer/replicate MD (`5 ns × 2–3 seeds`) + Glu329/His335 sensitivity on **`53_E_3F_Ph`** (or package Deliverable #2 including `53_E_3F_Ph`).
+**Checkpoint status: `53_E_3F_Ph` now has full evidence parity with `53` and `6/39` (`runs/2026-12-12_03-20-53.983620Z/sensitivity_53_E_3F_Ph/2026-12-20_18-39-37.608440Z/`).** Across 2,500 GPU searches (`5` frozen variants × `5` seeds × `50` runs, `1,250/1,250` valid clean candidate poses), **`53_E_3F_Ph` achieved `25/25` strict clean top-1** (`Glu329` `5/5 / 5/5 / 5/5`, `His335` `5/5 / 5/5 / 5/5`, `≤ 0.10 kcal/mol` shift, `ASN333:ND2` H-bond `25/25`, `His335 ≤ 4 Å` `25/25`, `0` rebuilt exceptions). All native gates passed (`5/5` on 4 variants, `4/5` on `his335_HIE`). Next step: package **Deliverable #2** (`deliverable_02`) uniting `53_E_3F_Ph`, `53`, and `6/39` with full QM, developability, MD, and sensitivity evidence.
