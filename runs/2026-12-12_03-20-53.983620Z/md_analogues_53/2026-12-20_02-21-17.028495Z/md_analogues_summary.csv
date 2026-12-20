@@ -1,0 +1,6 @@
+system_id,source,ns_per_day,n_atoms,pocket_ca_rmsd_median_A,ligand_rmsd_median_A,ligand_rmsd_iqr_A,ligand_rmsd_second_half_median_A,pct_lt_2A,pct_lt_2p5A,cb_s_range_A,trp241_direct_pct,asn333_direct_pct,gln276_water_bridge_pct,top_direct_hbond,top_water_bridge,md_vs_dock_local_min_delta_median_kcal_mol,md_vs_dock_local_min_delta_iqr_kcal_mol,relax_heavy_rmsd_median_A
+9BC2_native,baseline_md,66.64,94173,0.774,1.186,1.109-1.312,1.172,100.0,100.0,1.762-1.955,100.0,100.0,60.0,TRP241:NE1 -> O04 (100.0%),O03 ~ H2O ~ GLN276 (60.0%),,,
+lead_53_refined,baseline_md,66.99,94432,0.593,2.603,2.329-3.515,3.524,11.0,39.0,1.756-1.940,99.0,36.0,74.0,TRP241:NE1 -> O03 (99.0%),O01 ~ H2O ~ GLN276 (74.0%),,,
+53_E_3pyridyl_NH,new_md,66.73,94233,1.152,6.074,5.779-6.624,6.63,0.0,0.0,1.750-1.921,71.0,0.0,82.0,TRP241:NE1 -> O01 (71.0%),O02 ~ H2O ~ GLN276 (82.0%),-1.79,-2.16–-1.03,4.207
+53_E_3F_Ph,new_md,65.79,94429,0.615,2.216,2.089-2.335,2.237,11.0,96.0,1.769-1.960,96.0,0.0,45.0,TRP241:NE1 -> O03 (96.0%),O01 ~ H2O ~ GLN276 (45.0%),-3.98,-6.54–-3.52,5.828
+53_E_3CN_Ph,new_md,66.21,94448,0.768,4.055,2.172-4.893,4.864,17.0,36.0,1.734-1.983,100.0,12.0,79.0,TRP241:NE1 -> O03 (100.0%),O01 ~ H2O ~ GLN276 (79.0%),-6.17,-6.51–-3.64,7.294

@@ -1,0 +1,40 @@
+base_receptor_pdb = "tools/9BC2/redocking/protein_H.pdb"
+baseline_md_dir = "runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z"
+source_analogues_manifest = "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/planar_analogues_53.json"
+output_base = "runs/2026-12-12_03-20-53.983620Z/md_analogues_53"
+
+his335_state = "HIP"
+disulfide_pairs = [[370, 371]]
+chain_break_flanks = [306, 309, 318, 328, 361, 367, 406, 414, 461, 472]
+solvent_padding_angstrom = 10.0
+nonbonded_cutoff_nm = 0.9
+ionic_strength_molar = 0.15
+hmr_hydrogen_mass_amu = 3.0
+temperature_kelvin = 300.0
+pressure_bar = 1.0
+equil_nvt_ps = 50.0
+equil_npt_restraint_ps = 100.0
+equil_npt_free_pocket_ps = 100.0
+production_ns = 1.0
+save_interval_ps = 10.0
+break_flank_restraint_kcal_mol_a2 = 1.0
+random_seed = 9303
+max_projected_total_minutes = 95.0
+
+[[systems]]
+id = "53_E_3pyridyl_NH"
+resname = "PY3"
+n_ligand_heavy = 32
+pose_sdf = "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3pyridyl_NH_baseline_leader.sdf"
+
+[[systems]]
+id = "53_E_3F_Ph"
+resname = "F3P"
+n_ligand_heavy = 35
+pose_sdf = "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3F_Ph_baseline_leader.sdf"
+
+[[systems]]
+id = "53_E_3CN_Ph"
+resname = "CN3"
+n_ligand_heavy = 36
+pose_sdf = "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3CN_Ph_baseline_leader.sdf"

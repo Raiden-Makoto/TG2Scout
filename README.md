@@ -1598,3 +1598,37 @@ bash scripts/docking/run.sh python -m unittest discover -s tests -p test_planar_
 ```
 
 [Planar analogue 53 report, CSV tables, pose SDFs, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/report.md)
+
+
+## Explicit-solvent OpenMM MD on top 3 planar Candidate 53 analogues (`1 ns × 3`)
+
+Same OpenMM 8.6.1 / AmberTools 26.0 ff14SB + GAFF2/AM1-BCC protocol (`OpenCL`
+`single` precision, `0.9 nm` PME cutoff, HMR `3.0 amu`, `4 fs` step, PCA-aligned
+rectangular TIP3P box, `0.15 M NaCl`, `His335=HIP`; SYBYL `N.1` nitrile typing
+for `CN3`; `0` `parmchk2` `ATTN` warnings across `PY3`, `F3P`, `CN3`),
+benchmarked head-to-head against frozen `9BC2_native` and `lead_53_refined` MD:
+
+| System | Source | Pocket Cα med (Å) | Ligand RMSD med [IQR] (Å) | % < 2.5 Å | TRP241 dir | ASN333 dir | GLN276 H₂O | ΔE_loc MD−dock |
+|---|---|---:|---|---:|---:|---:|---:|---|
+| `9BC2_native` | baseline_md | 0.774 | 1.186 [1.109–1.312] | 100.0% | 100% | 100% | 60% | ref |
+| `lead_53_refined` | baseline_md | 0.593 | 2.603 [2.329–3.515] | 39.0% | 99% | 36% | 74% | ref |
+| `53_E_3F_Ph` | new_md | 0.615 | **2.216 [2.089–2.335]** | **96.0%** | **96%** | 0% | 45% | **−3.98 kcal/mol** |
+| `53_E_3CN_Ph` | new_md | 0.768 | 4.055 [2.172–4.893] | 36.0% | **100%** | 12% | **79%** | −6.17 kcal/mol |
+| `53_E_3pyridyl_NH` | new_md | 1.152 | 6.074 [5.779–6.624] | 0.0% | 71% | 0% | **82%** | −1.79 kcal/mol |
+
+- **New top lead — `53_E_3F_Ph`:** dead-flat warhead (`0.1°` twist), `−61 Da`
+  and `−0.62 cLogP` vs `53`, **tightest non-native pose across all MD runs
+  (`2.216 Å` median, `2.237 Å` 2nd-half, `96.0% < 2.5 Å`)**, `96%` `TRP241`
+  direct H-bond, and `−3.98 kcal/mol` internal strain relaxation.
+- **Secondary-amide pattern:** both `sec-NH` analogues tested in MD (`6/39`
+  `5.376 Å`, `53_E_3pyridyl_NH` `6.074 Å`) drifted more than the `tert-NEt`
+  analogues (`53_E_3F_Ph` `2.216 Å`, `53` `2.603 Å`, `53_E_3CN_Ph` `4.055 Å`).
+- All 7 derived report/CSV/figure files reproduce byte-for-byte on rerun.
+
+```sh
+Rscript scripts/md/run_md_analogues_53.r
+Rscript scripts/md/report_md_analogues_53.r runs/2026-12-12_03-20-53.983620Z/md_analogues_53/2026-12-20_02-21-17.028495Z
+bash scripts/md/run_md.sh python -m unittest discover -s tests -p test_md_analogues_53.py
+```
+
+[Planar analogue 53 MD report, CSV tables, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/md_analogues_53/2026-12-20_02-21-17.028495Z/report.md)

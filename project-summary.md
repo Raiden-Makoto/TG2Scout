@@ -1,7 +1,7 @@
 # TG2Scout — agent handoff
 
-Last verified: 2026-12-19, after Deliverable #1, GFN2-xTB warhead reactivity + developability, explicit-solvent OpenMM MD (`1 ns × 3`), and planar warhead analogues of Candidate 53.
-Repository baseline before this update: committed MD stress-test run.
+Last verified: 2026-12-19, after Deliverable #1, GFN2-xTB reactivity/developability, baseline MD (`1 ns × 3`), planar analogues of 53, and analogue OpenMM MD (`1 ns × 3`).
+Repository baseline before this update: commit `3eda401` (planar analogues of 53).
 
 ## Start here
 
@@ -288,4 +288,4 @@ bash scripts/docking/run.sh python -m unittest discover -s tests -p test_shortli
 
 `refine_packing.r` starts a **new**120-minimization experiment; it is not required to continue. `redock_refined_pair.r` starts the existing **6/39** experiment; it does not perform the missing53 task. `review_shortlist.r` starts a new review and updates the active pointer; its currently frozen sources predate the53 refinement, so it does not automatically incorporate that new evidence. Treat report reruns as writes to derived artifacts; verify hashes afterward, especially if a producer/report script was changed.
 
-**Checkpoint status: Deliverable #1, reactivity/developability, explicit-solvent OpenMM MD (`2026-12-19_20-35-23.455030Z`), and the Candidate 53 planar warhead analogue series (`runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/`) are complete and verified.** Planar `(E)` analogues cut warhead twist from `50.6°` to `0.1°–17.2°` (`0` PAINS / non-warhead Brenk); **`53_E_3pyridyl_NH`** delivers the best overall balance (`6.3°`, `ΔE_enolate −8.09`, `QED 0.717`, `cLogP 2.10`, `1.300 Å` `53` core RMSD, direct `ASN333:OD1` H-bond), alongside `53_E_3CN_Ph` (`0.254 Å` core RMSD, `18.48` strain) and `53_E_3F_Ph` (`0.1°` twist, `ASN333:ND2`, `16.56` strain). Next step: run explicit-solvent OpenMM MD (`1–5 ns`) on `53_E_3pyridyl_NH`, `53_E_3F_Ph`, and `53_E_3CN_Ph` against `53_refined_control` to test whether they match or beat `53`'s `2.60 Å` / `74%` `GLN276`-water-bridge stability.
+**Checkpoint status: Explicit-solvent OpenMM MD on the top 3 planar Candidate 53 analogues (`runs/2026-12-12_03-20-53.983620Z/md_analogues_53/2026-12-20_02-21-17.028495Z/`) is complete and verified.** **`53_E_3F_Ph`** (`tert-NEt`, `0.1°` planar, `ΔE_enolate −7.11`, `−61 Da`, `−0.62 cLogP`) **beat `lead_53_refined`** in water: **`2.216 Å` median RMSD** (`96.0% < 2.5 Å`, `2.237 Å` 2nd-half vs `53`'s `2.603 Å` / `39.0%` / `3.524 Å`), `96%` `TRP241`, `45%` `GLN276`-H₂O, and `−3.98 kcal/mol` strain drop. `53_E_3CN_Ph` hit `4.055 Å` (`100%` `TRP241`, `79%` `GLN276`-H₂O) and `53_E_3pyridyl_NH` drifted to `6.074 Å` (`82%` `GLN276`-H₂O), reinforcing that `tert-NEt` outperforms `sec-NH` in solvated `9BC2`. Next step: run longer/replicate MD (`5 ns × 2–3 seeds`) + Glu329/His335 sensitivity on **`53_E_3F_Ph`** (or package Deliverable #2 including `53_E_3F_Ph`).

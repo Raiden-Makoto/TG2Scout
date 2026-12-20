@@ -1,0 +1,108 @@
+{
+  "status": "complete",
+  "configuration": {
+    "base_receptor_pdb": "tools/9BC2/redocking/protein_H.pdb",
+    "baseline_md_dir": "runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z",
+    "source_analogues_manifest": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/planar_analogues_53.json",
+    "output_base": "runs/2026-12-12_03-20-53.983620Z/md_analogues_53",
+    "his335_state": "HIP",
+    "disulfide_pairs": [
+      [
+        370,
+        371
+      ]
+    ],
+    "chain_break_flanks": [
+      306,
+      309,
+      318,
+      328,
+      361,
+      367,
+      406,
+      414,
+      461,
+      472
+    ],
+    "solvent_padding_angstrom": 10.0,
+    "nonbonded_cutoff_nm": 0.9,
+    "ionic_strength_molar": 0.15,
+    "hmr_hydrogen_mass_amu": 3.0,
+    "temperature_kelvin": 300.0,
+    "pressure_bar": 1.0,
+    "equil_nvt_ps": 50.0,
+    "equil_npt_restraint_ps": 100.0,
+    "equil_npt_free_pocket_ps": 100.0,
+    "production_ns": 1.0,
+    "save_interval_ps": 10.0,
+    "break_flank_restraint_kcal_mol_a2": 1.0,
+    "random_seed": 9303,
+    "max_projected_total_minutes": 95.0,
+    "systems": [
+      {
+        "id": "53_E_3pyridyl_NH",
+        "resname": "PY3",
+        "n_ligand_heavy": 32,
+        "pose_sdf": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3pyridyl_NH_baseline_leader.sdf"
+      },
+      {
+        "id": "53_E_3F_Ph",
+        "resname": "F3P",
+        "n_ligand_heavy": 35,
+        "pose_sdf": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3F_Ph_baseline_leader.sdf"
+      },
+      {
+        "id": "53_E_3CN_Ph",
+        "resname": "CN3",
+        "n_ligand_heavy": 36,
+        "pose_sdf": "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3CN_Ph_baseline_leader.sdf"
+      }
+    ]
+  },
+  "openmm_version": "8.6.1",
+  "parmed_version": "4.3.1",
+  "systems": {
+    "53_E_3pyridyl_NH": {
+      "metrics_json": "systems/53_E_3pyridyl_NH/metrics.json",
+      "metrics_sha256": "5c6cbd455d67b5a5eaa5c104df9d9da874da765199b17b0dee906c093e9a39d6",
+      "final_pdb": "systems/53_E_3pyridyl_NH/final_complex_dry.pdb",
+      "ligand_rmsd_median_A": 6.074,
+      "ns_per_day": 66.73
+    },
+    "53_E_3F_Ph": {
+      "metrics_json": "systems/53_E_3F_Ph/metrics.json",
+      "metrics_sha256": "f230b6585e15202715ec2417eb67ae9f0f924e77ec2ddfb0f63898141bb1e0b5",
+      "final_pdb": "systems/53_E_3F_Ph/final_complex_dry.pdb",
+      "ligand_rmsd_median_A": 2.216,
+      "ns_per_day": 65.79
+    },
+    "53_E_3CN_Ph": {
+      "metrics_json": "systems/53_E_3CN_Ph/metrics.json",
+      "metrics_sha256": "988abed1cf00574b2c5a4bd4a57251370f0a9bedf8169b187184654d32972b58",
+      "final_pdb": "systems/53_E_3CN_Ph/final_complex_dry.pdb",
+      "ligand_rmsd_median_A": 4.055,
+      "ns_per_day": 66.21
+    }
+  },
+  "input_sha256": {
+    "runs/md_analogues_53.toml": "098feb18a2e05a2fa344d39dc0618e5cbf17557529d5e3d2232c2c032b360962",
+    "scripts/md/run_md_analogues_53.py": "2fe31d87c98a21d992acbb8ccde3f942451ed8eed3983c4955a6f4eb252eb79b",
+    "scripts/md/run_md.sh": "af23b10d5925ed72c45b3e667d4f7f11d6547b455621f1e72308f2e7ca1851ab",
+    "scripts/md/run_md_stability.py": "641b0f9c551f7c867ffd829a80296026bba59c21e7549d30aaa64d475ae272e8",
+    "scripts/md/run_md_analogues_53.r": "06fdd5e0f1fd93e85bdea3b593c0f18f98fcefb32c8739065f7000a37e417f5e",
+    "tools/9BC2/redocking/protein_H.pdb": "ce90fa178a709043b3f81455d24a9d88fd64f0873bfb343fbd4187775046af43",
+    "runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z/md_stability.json": "21ca81a35b5b3ea4810f2cca1c69969cfdf05a3a773016e923fec0e62de990a9",
+    "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/planar_analogues_53.json": "8582fc0b3772daab0793b3498a6ae08bfa5bd4bf1b4cb7e880a603038e917d71",
+    "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3pyridyl_NH_baseline_leader.sdf": "8120e1bb3bd7390b46dc0bbfda2b4822e2719090f01426cbba3e54e0d853bf63",
+    "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3F_Ph_baseline_leader.sdf": "66d81fe077559e8901b4227e6f1eb716251b0efe73ae1da5f95fcbf849ed2c45",
+    "runs/2026-12-12_03-20-53.983620Z/planar_analogues_53/2026-12-20_00-44-04.252634Z/poses/53_E_3CN_Ph_baseline_leader.sdf": "ba2da12e30aa6c437f0bd8a997b19428064bccd8bde3f151dec99cf48c5a718e"
+  },
+  "benchmark": {
+    "platform": "OpenCL",
+    "precision": "single",
+    "cutoff_nm": 0.9,
+    "box_type": "PCA-aligned rectangular TIP3P box",
+    "ns_per_day": 76.16,
+    "projected_total_minutes": 83.4
+  }
+}

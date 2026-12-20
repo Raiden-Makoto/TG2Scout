@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "source_manifest_sha256": "22181baf1f74edeca39c5de0105806f7be94ce8aa88ea4a72dc343683b184462",
+  "baseline_manifest_sha256": "21ca81a35b5b3ea4810f2cca1c69969cfdf05a3a773016e923fec0e62de990a9",
+  "input_sha256": {
+    "scripts/md/report_md_analogues_53.py": "11b8ad49bbea9eec4c73a98ed5dd6dfc68dcd6bff462cf948c3d32cdce232049",
+    "scripts/md/report_md_analogues_53.r": "99aae47ff71d7b8cb8051a70f91966a5383b37ed14b7a5a7c40152ab71cc43c3"
+  },
+  "output_sha256": {
+    "md_analogues_summary.csv": "f7ae81f29b8b51e66f00ab2bf721195d1f0895f3d727f7fcb3a83d7c28501682",
+    "rmsd_timeseries.csv": "0ac9ec6c8a953f8d85a000d20109229215603216fc7d02ba4de125344f4a7706",
+    "hbond_persistence.csv": "63999c193758ce590496672066218f646ba877fc08e049e16e7a2086f0f4568a",
+    "md_strain_shift.csv": "25b5a506a56509013fec8abf287481ab699d21866527915f44e13168e63d4625",
+    "md_analogues_53.png": "3bf16330b442e544215dfd14a5518f067cd2c3448848b8e0647c34f1ea4dedfd",
+    "md_analogues_53.pdf": "9317f7c12984b73ff4dc05d28a3a475927e4373841a6cb301a1887bd350f1f4e",
+    "report.md": "bb686b17eb13afcfc18f65c43e6c22a6d505a3f7f80990bcd727db1fbca80aca"
+  }
+}

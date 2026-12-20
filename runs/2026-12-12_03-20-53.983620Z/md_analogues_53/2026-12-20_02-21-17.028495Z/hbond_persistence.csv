@@ -1,0 +1,27 @@
+system_id,source,kind,signature,frames,occupancy_pct
+lead_53_refined,baseline_md,direct,TRP241:NE1 -> O03,99,99.0
+lead_53_refined,baseline_md,direct,ASN333:ND2 -> O02,36,36.0
+lead_53_refined,baseline_md,water_bridge,O01 ~ H2O ~ GLN276,74,74.0
+lead_53_refined,baseline_md,water_bridge,O02 ~ H2O ~ ASN333,10,10.0
+lead_53_refined,baseline_md,water_bridge,O02 ~ H2O ~ TRP241,10,10.0
+53_E_3pyridyl_NH,new_md,direct,TRP241:NE1 -> O01,71,71.0
+53_E_3pyridyl_NH,new_md,water_bridge,O02 ~ H2O ~ GLN276,82,82.0
+53_E_3pyridyl_NH,new_md,water_bridge,O01 ~ H2O ~ TRP241,44,44.0
+53_E_3pyridyl_NH,new_md,water_bridge,N01 ~ H2O ~ TRP332,29,29.0
+53_E_3pyridyl_NH,new_md,water_bridge,N02 ~ H2O ~ PHE334,15,15.0
+53_E_3pyridyl_NH,new_md,water_bridge,O02 ~ H2O ~ TRP241,11,11.0
+53_E_3pyridyl_NH,new_md,water_bridge,N02 ~ H2O ~ ASN333,8,8.0
+53_E_3pyridyl_NH,new_md,water_bridge,N02 ~ H2O ~ GLN276,7,7.0
+53_E_3F_Ph,new_md,direct,TRP241:NE1 -> O03,96,96.0
+53_E_3F_Ph,new_md,water_bridge,O01 ~ H2O ~ GLN276,45,45.0
+53_E_3F_Ph,new_md,water_bridge,O01 ~ H2O ~ ASN333,37,37.0
+53_E_3F_Ph,new_md,water_bridge,O01 ~ H2O ~ ASN243,7,7.0
+53_E_3F_Ph,new_md,water_bridge,O02 ~ H2O ~ ASN333,5,5.0
+53_E_3CN_Ph,new_md,direct,TRP241:NE1 -> O03,100,100.0
+53_E_3CN_Ph,new_md,direct,ASN333:ND2 -> O02,12,12.0
+53_E_3CN_Ph,new_md,water_bridge,O01 ~ H2O ~ GLN276,79,79.0
+53_E_3CN_Ph,new_md,water_bridge,N04 ~ H2O ~ SER328,28,28.0
+53_E_3CN_Ph,new_md,water_bridge,O02 ~ H2O ~ ASN333,13,13.0
+53_E_3CN_Ph,new_md,water_bridge,O02 ~ H2O ~ PHE316,7,7.0
+53_E_3CN_Ph,new_md,water_bridge,O03 ~ H2O ~ GLN276,6,6.0
+53_E_3CN_Ph,new_md,water_bridge,O01 ~ H2O ~ ASN333,5,5.0
