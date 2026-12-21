@@ -1,0 +1,103 @@
+{
+  "status": "complete",
+  "configuration": {
+    "base_receptor_pdb": "tools/9BC2/redocking/protein_H.pdb",
+    "seed1_baseline_md_dir": "runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z",
+    "seed1_analogues_md_dir": "runs/2026-12-12_03-20-53.983620Z/md_analogues_53/2026-12-20_02-21-17.028495Z",
+    "output_base": "runs/2026-12-12_03-20-53.983620Z/md_replicates_53",
+    "his335_state": "HIP",
+    "disulfide_pairs": [
+      [
+        370,
+        371
+      ]
+    ],
+    "chain_break_flanks": [
+      306,
+      309,
+      318,
+      328,
+      361,
+      367,
+      406,
+      414,
+      461,
+      472
+    ],
+    "solvent_padding_angstrom": 10.0,
+    "nonbonded_cutoff_nm": 0.9,
+    "ionic_strength_molar": 0.15,
+    "hmr_hydrogen_mass_amu": 3.0,
+    "temperature_kelvin": 300.0,
+    "pressure_bar": 1.0,
+    "equil_nvt_ps": 25.0,
+    "equil_npt_restraint_ps": 50.0,
+    "equil_npt_free_pocket_ps": 50.0,
+    "production_ns": 2.0,
+    "save_interval_ps": 10.0,
+    "break_flank_restraint_kcal_mol_a2": 1.0,
+    "random_seed": 9501,
+    "max_projected_total_minutes": 115.0,
+    "systems": [
+      {
+        "id": "53_E_3F_Ph_rep2",
+        "ligand": "53_E_3F_Ph",
+        "resname": "F3P",
+        "n_ligand_heavy": 35,
+        "seed": 9501,
+        "pose_sdf": "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/poses/priority1_53_E_3F_Ph_baseline_leader.sdf"
+      },
+      {
+        "id": "53_E_Br_rep2",
+        "ligand": "53_E_Br",
+        "resname": "C53",
+        "n_ligand_heavy": 35,
+        "seed": 9601,
+        "pose_sdf": "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf"
+      }
+    ]
+  },
+  "openmm_version": "8.6.1",
+  "parmed_version": "4.3.1",
+  "systems": {
+    "53_E_3F_Ph_rep2": {
+      "metrics_json": "systems/53_E_3F_Ph_rep2/metrics.json",
+      "metrics_sha256": "41bb45288430d7fd9a6f124b37fb7339e635a2d27fd343f8736ced2b965dccbe",
+      "final_pdb": "systems/53_E_3F_Ph_rep2/final_complex_dry.pdb",
+      "ligand_rmsd_median_A": 5.519,
+      "first_ns_ligand_rmsd_median_A": 5.445,
+      "second_ns_ligand_rmsd_median_A": 5.554,
+      "ns_per_day": 66.55
+    },
+    "53_E_Br_rep2": {
+      "metrics_json": "systems/53_E_Br_rep2/metrics.json",
+      "metrics_sha256": "3ba5bc0116824d41f3ba76d72402197103cb035fc50581cc9f3dbb024d4d3031",
+      "final_pdb": "systems/53_E_Br_rep2/final_complex_dry.pdb",
+      "ligand_rmsd_median_A": 4.629,
+      "first_ns_ligand_rmsd_median_A": 1.921,
+      "second_ns_ligand_rmsd_median_A": 7.635,
+      "ns_per_day": 66.71
+    }
+  },
+  "input_sha256": {
+    "runs/md_replicates_53.toml": "5fbeac3a16a5170f1776e3217fee852a474639ada5e46a30e689015064fb77d5",
+    "scripts/md/run_md_replicates_53.py": "a56ffe01280c9a9ec3466c14516760f62e815092024971859f709df7b5fe8d71",
+    "scripts/md/run_md.sh": "af23b10d5925ed72c45b3e667d4f7f11d6547b455621f1e72308f2e7ca1851ab",
+    "scripts/md/run_md_stability.py": "641b0f9c551f7c867ffd829a80296026bba59c21e7549d30aaa64d475ae272e8",
+    "scripts/md/run_md_analogues_53.py": "2fe31d87c98a21d992acbb8ccde3f942451ed8eed3983c4955a6f4eb252eb79b",
+    "scripts/md/run_md_replicates_53.r": "ca449155783000482021f301665cff021b20d26fb0e01c7b4f1061b8b687aefc",
+    "tools/9BC2/redocking/protein_H.pdb": "ce90fa178a709043b3f81455d24a9d88fd64f0873bfb343fbd4187775046af43",
+    "runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z/md_stability.json": "21ca81a35b5b3ea4810f2cca1c69969cfdf05a3a773016e923fec0e62de990a9",
+    "runs/2026-12-12_03-20-53.983620Z/md_analogues_53/2026-12-20_02-21-17.028495Z/md_analogues_53.json": "22181baf1f74edeca39c5de0105806f7be94ce8aa88ea4a72dc343683b184462",
+    "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/poses/priority1_53_E_3F_Ph_baseline_leader.sdf": "66d81fe077559e8901b4227e6f1eb716251b0efe73ae1da5f95fcbf849ed2c45",
+    "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf": "2501b11194c1b6985fa430a67e7101b3b44ce71d3c3d0b7b66074b8d5dd9a3be"
+  },
+  "benchmark": {
+    "platform": "OpenCL",
+    "precision": "single",
+    "cutoff_nm": 0.9,
+    "box_type": "PCA-aligned rectangular TIP3P box",
+    "ns_per_day": 78.91,
+    "projected_total_minutes": 83.3
+  }
+}

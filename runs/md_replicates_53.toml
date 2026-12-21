@@ -1,0 +1,38 @@
+base_receptor_pdb = "tools/9BC2/redocking/protein_H.pdb"
+seed1_baseline_md_dir = "runs/2026-12-12_03-20-53.983620Z/md_stability/2026-12-19_20-35-23.455030Z"
+seed1_analogues_md_dir = "runs/2026-12-12_03-20-53.983620Z/md_analogues_53/2026-12-20_02-21-17.028495Z"
+output_base = "runs/2026-12-12_03-20-53.983620Z/md_replicates_53"
+
+his335_state = "HIP"
+disulfide_pairs = [[370, 371]]
+chain_break_flanks = [306, 309, 318, 328, 361, 367, 406, 414, 461, 472]
+solvent_padding_angstrom = 10.0
+nonbonded_cutoff_nm = 0.9
+ionic_strength_molar = 0.15
+hmr_hydrogen_mass_amu = 3.0
+temperature_kelvin = 300.0
+pressure_bar = 1.0
+equil_nvt_ps = 25.0
+equil_npt_restraint_ps = 50.0
+equil_npt_free_pocket_ps = 50.0
+production_ns = 2.0
+save_interval_ps = 10.0
+break_flank_restraint_kcal_mol_a2 = 1.0
+random_seed = 9501
+max_projected_total_minutes = 115.0
+
+[[systems]]
+id = "53_E_3F_Ph_rep2"
+ligand = "53_E_3F_Ph"
+resname = "F3P"
+n_ligand_heavy = 35
+seed = 9501
+pose_sdf = "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/poses/priority1_53_E_3F_Ph_baseline_leader.sdf"
+
+[[systems]]
+id = "53_E_Br_rep2"
+ligand = "53_E_Br"
+resname = "C53"
+n_ligand_heavy = 35
+seed = 9601
+pose_sdf = "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/poses/priority2_53_stereo01_core01_refined_baseline_leader.sdf"

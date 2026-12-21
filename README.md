@@ -1699,3 +1699,33 @@ ORDER BY priority NULLS LAST, md_ligand_rmsd_med_A;
 
 Active pointer: [runs/active_deliverable_02.json](runs/active_deliverable_02.json) ·
 [Deliverable #2 report, CSVs, poses, and 3-panel summary figure](runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/report.md)
+
+
+## Replicate & time-extension OpenMM MD (`2 × 2.0 ns`: `53_E_3F_Ph` vs `53-(E)`)
+
+Fresh independent `2.0 ns` Seed 2 trajectories (`OpenMM 8.6.1`, `OpenCL` single
+precision, ff14SB + GAFF2/AM1-BCC, `0` `ATTN`, `200` frames/system, `1h 36m`
+total) paired with the frozen `1.0 ns` Seed 1 runs (`3.0 ns` aggregate per
+ligand):
+
+| Trajectory | Duration | RMSD med (Å) | 0–1 ns med | 1–2 ns med | % < 2.5 Å | TRP241 dir | ASN333 dir | GLN276 H₂O | ΔE_loc MD−dock |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `53_E_3F_Ph_s1` | 1.0 ns | 2.216 | 2.216 | — | 96.0% | 96% | 0% | 45% | ref |
+| `53_E_3F_Ph_rep2` | 2.0 ns | 5.519 | 5.445 | 5.554 | 2.5% | 98% | 0% | 78% | −1.04 kcal/mol |
+| `53_E_Br_s1` | 1.0 ns | 2.603 | 2.603 | — | 39.0% | 99% | 36% | 74% | ref |
+| `53_E_Br_rep2` | 2.0 ns | 4.629 | 1.921 | 7.635 | 43.0% | 98% | 32% | 57% | −5.10 kcal/mol |
+
+- **Takeaway:** Replicates show that **total-ligand RMSD is seed-dependent**
+  for both `53_E_3F_Ph` (`2.22` vs `5.52 Å`, plateaued) and `53-(E)` (`2.60` vs
+  `4.63 Å`, `7.64 Å` in `1–2 ns`), while the **warhead oxyanion-hole anchor
+  (`TRP241 96–99%`) and `GLN276` water bridge (`45–78%`) stay consistently
+  locked** across all 4 trajectories (`6.0 ns` total).
+- All 7 derived report/CSV/figure files reproduce byte-for-byte on rerun.
+
+```sh
+Rscript scripts/md/run_md_replicates_53.r
+Rscript scripts/md/report_md_replicates_53.r runs/2026-12-12_03-20-53.983620Z/md_replicates_53/2026-12-20_23-04-58.523297Z
+bash scripts/md/run_md.sh python -m unittest discover -s tests -p test_md_replicates_53.py
+```
+
+[Replicate MD report, CSV tables, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/md_replicates_53/2026-12-20_23-04-58.523297Z/report.md)

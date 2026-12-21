@@ -1,7 +1,7 @@
 # TG2Scout — agent handoff
 
-Last verified: 2026-12-20, after **Deliverable #2 (`deliverable_02`)** packaging and DuckDB integration.
-Repository baseline before this update: committed `53_E_3F_Ph` sensitivity run (`2026-12-20_18-39-37.608440Z`).
+Last verified: 2026-12-20, after Deliverable #2 (`deliverable_02`) and `2 × 2.0 ns` replicate OpenMM MD (`53_E_3F_Ph` vs `53-(E)`).
+Repository baseline before this update: committed Deliverable #2.
 
 ## Start here
 
@@ -288,4 +288,4 @@ bash scripts/docking/run.sh python -m unittest discover -s tests -p test_shortli
 
 `refine_packing.r` starts a **new**120-minimization experiment; it is not required to continue. `redock_refined_pair.r` starts the existing **6/39** experiment; it does not perform the missing53 task. `review_shortlist.r` starts a new review and updates the active pointer; its currently frozen sources predate the53 refinement, so it does not automatically incorporate that new evidence. Treat report reruns as writes to derived artifacts; verify hashes afterward, especially if a producer/report script was changed.
 
-**Checkpoint reached: Deliverable #2 (`deliverable_02`) is complete and verified.** Active pointer: [runs/active_deliverable_02.json](runs/active_deliverable_02.json) · DuckDB view: `portfolio_candidates_v2` (7 rows: 5 ranked leads + 2 MD-evaluated backups; Deliverable #1 `portfolio_candidates` untouched). Priority 1 is **`53_E_3F_Ph`** (`rational_planar_analogue`, `0.1°` twist, `Glu329/His335 25/25`, MD **`2.216 Å`**, `96% < 2.5 Å`); Priority 2 is **`53_E_Br_isomer` / `cand_053`** (`2.603 Å`, `TRP241 99%`, `GLN276-H₂O 74%`); Priority 3 is **`cand_006` / `cand_039`** (`5.376 Å`, demoted after MD drift). Next step: commit Deliverable #2, then advance `53_E_3F_Ph` & `53-(E)` toward longer replicate MD (`5 ns × 2–3 seeds`) or experimental TG2 gluten-deamidation assay handoff.
+**Checkpoint reached: Deliverable #2 (`runs/active_deliverable_02.json`) and `2 × 2.0 ns` replicate MD (`runs/2026-12-12_03-20-53.983620Z/md_replicates_53/2026-12-20_23-04-58.523297Z/`) are complete and verified.** Replicate MD (`3.0 ns` aggregate/ligand) showed that **both `53_E_3F_Ph` and `53-(E)` keep `TRP241` (`96–99%`) and `GLN276`-H₂O (`45–78%`) consistently locked**, while whole-ligand RMSD is seed-dependent (`53_E_3F_Ph`: `2.22` / `5.52 Å` plateaued; `53-(E)`: `2.60` / `4.63 Å`, `7.64 Å` in `1–2 ns`). Another short MD run is unlikely to separate these two further; next step is committing this run and advancing `53_E_3F_Ph` + `53-(E)` to synthesis/biochemical TG2 gluten-deamidation assay handoff.
