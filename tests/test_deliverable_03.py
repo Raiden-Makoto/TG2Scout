@@ -93,11 +93,19 @@ class Deliverable03Outputs(unittest.TestCase):
 
     def test_markdown_contains_exact_br_doublet_and_no_local_paths(self):
         md = (RUN / 'synthesis_assay_handoff.md').read_text()
+        manifest_txt = (RUN / 'deliverable_03.json').read_text()
+        pointer_txt = (ROOT / 'runs/active_deliverable_03.json').read_text()
         self.assertIn('542.2013', md)
         self.assertIn('544.1992', md)
         self.assertNotIn('544.1993', md)
-        for token in ['/Users/', 'maxcui', '/private/var/']:
-            self.assertNotIn(token, md)
+        tokens = ['/Users/', Path.home().name, '/private/var/']
+        for name, txt in [
+            ('synthesis_assay_handoff.md', md),
+            ('deliverable_03.json', manifest_txt),
+            ('active_deliverable_03.json', pointer_txt),
+        ]:
+            for token in tokens:
+                self.assertNotIn(token, txt, f'Found {token!r} in {name}')
 
     def test_rerun_reproduces_byte_for_byte(self):
         files = [p.relative_to(RUN).as_posix() for p in sorted(RUN.rglob('*')) if p.is_file()]

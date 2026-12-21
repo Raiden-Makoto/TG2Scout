@@ -14,6 +14,18 @@ could block a disease-relevant effect of that target.
 target, reference structures, and criteria for ranking candidates. The model
 chooses the chemical changes.
 
+## Final deliverables & outcomes
+
+Computational work concludes at **Deliverable #3** — a reproducible, CRO-ready
+synthesis and Tier 1–3 TG2 gluten-deamidation assay handoff package. All three
+deliverables are frozen, hash-verified, and byte-for-byte reproducible.
+
+| Deliverable | Scope | Pointer | Report |
+| --- | --- | --- | --- |
+| **#1 (`deliverable_01`)** | Initial DuckDB-linked Mol2Mol shortlist (`cand_006`/`039`, `cand_053`), paired redocking, and 9BC2 His335 protonation check | [active_deliverable.json](runs/active_deliverable.json) | [report.md](runs/2026-12-12_03-20-53.983620Z/deliverable/2026-12-19_04-41-20.061137Z/report.md) |
+| **#2 (`deliverable_02`)** | Integrated portfolio (`portfolio_candidates_v2`): GFN2-xTB reactivity, explicit-solvent OpenMM MD, planar `53` analogues, and full `53_E_3F_Ph` sensitivity parity | [active_deliverable_02.json](runs/active_deliverable_02.json) | [report.md](runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/report.md) |
+| **#3 (`deliverable_03`)** | Final synthesis & Tier 1–3 TG2 gluten-deamidation assay handoff (`53_E_3F_Ph`, `53_E_Br_isomer`, `cand_006_E` + 2 ChEMBL active parent controls) | [active_deliverable_03.json](runs/active_deliverable_03.json) | [synthesis_assay_handoff.md](runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/synthesis_assay_handoff.md) |
+
 ## First target
 
 | Item | First project |
