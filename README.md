@@ -1729,3 +1729,38 @@ bash scripts/md/run_md.sh python -m unittest discover -s tests -p test_md_replic
 ```
 
 [Replicate MD report, CSV tables, and 3-panel figure](runs/2026-12-12_03-20-53.983620Z/md_replicates_53/2026-12-20_23-04-58.523297Z/report.md)
+
+
+## Deliverable #3 — Synthesis & TG2 gluten-deamidation assay handoff (`deliverable_03`)
+
+Concise, CRO-ready, hash-verified wet-lab handoff for the **3 final test leads**
+(`53_E_3F_Ph`, `53_E_Br_isomer`, `cand_006_E`) plus **2 matched ChEMBL active
+parent controls** (`CHEMBL6160356`, `CHEMBL6149222`). Zero new compute;
+**`celiac.duckdb`, Deliverable #1, and Deliverable #2 remain frozen and
+untouched.**
+
+- **Analytical specs:** 0 unspecified non-cage stereocenters or double bonds
+  across all 5 compounds (RDKit `FindPotentialStereo`; achiral adamant-1-yl
+  bridgeheads excluded), canonical isomeric SMILES, formulas, exact masses,
+  `[M+H]+` (including `⁷⁹Br/⁸¹Br` doublet `542.2013 / 544.1992` for
+  `53_E_Br_isomer`), and InChIKeys.
+- **Convergent 3-step synthesis:** Route A (`1-Boc-piperazine` → **Common
+  Intermediate A**, `C19H31N3O2` → divergent `(E)`-3-F/Br-cinnamic acid or
+  acryloyl chloride) and Route B (`8-Boc-2,8-diazaspiro[4.5]decane` →
+  `(E)`-crotonic acid or acryloyl chloride), with QC gates (`≥95%` LC-MS/HRMS,
+  `³J_HH ≈ 15–16 Hz`, VT-NMR `80 °C` DMSO-d₆, dry `−20 °C` storage).
+- **3-tier assay plan:** Tier 1 (`k_inact/K_I` w/ `CaCl₂` + `TCEP`, vs
+  `CHEMBL6160356` `≥3–5×` + `ZED1227`), Tier 2 (intact LC-MS, `100×`
+  jump-dilution, Cys277 mapping, `5 mM GSH t₁/₂ > 4–6 h`), Tier 3
+  (`α2-gliadin`/`33-mer` `Q→E +0.984 Da`, `FXIIIa/TG1/TG3` counter-screen,
+  Caco-2 + SGF/SIF).
+- All 6 exported bundle files reproduce byte-for-byte on rerun.
+
+```sh
+Rscript scripts/deliverable/export_deliverable_03.r
+Rscript scripts/deliverable/export_deliverable_03.r --output runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z
+python3 tests/test_deliverable_03.py
+```
+
+Active pointer: [runs/active_deliverable_03.json](runs/active_deliverable_03.json) ·
+[Synthesis & assay handoff, CSV/SMI/SDF, and 2×3 2D structure sheet](runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/synthesis_assay_handoff.md)

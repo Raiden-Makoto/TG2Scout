@@ -1,7 +1,7 @@
 # TG2Scout — agent handoff
 
-Last verified: 2026-12-20, after Deliverable #2 (`deliverable_02`) and `2 × 2.0 ns` replicate OpenMM MD (`53_E_3F_Ph` vs `53-(E)`).
-Repository baseline before this update: committed Deliverable #2.
+Last verified: 2026-12-21, after Deliverable #3 (`deliverable_03` synthesis & TG2 gluten-deamidation assay handoff).
+Repository baseline before this update: committed Deliverable #2 + uncommitted `2 × 2.0 ns` replicate MD (`md_replicates_53`).
 
 ## Start here
 
@@ -288,4 +288,7 @@ bash scripts/docking/run.sh python -m unittest discover -s tests -p test_shortli
 
 `refine_packing.r` starts a **new**120-minimization experiment; it is not required to continue. `redock_refined_pair.r` starts the existing **6/39** experiment; it does not perform the missing53 task. `review_shortlist.r` starts a new review and updates the active pointer; its currently frozen sources predate the53 refinement, so it does not automatically incorporate that new evidence. Treat report reruns as writes to derived artifacts; verify hashes afterward, especially if a producer/report script was changed.
 
-**Checkpoint reached: Deliverable #2 (`runs/active_deliverable_02.json`) and `2 × 2.0 ns` replicate MD (`runs/2026-12-12_03-20-53.983620Z/md_replicates_53/2026-12-20_23-04-58.523297Z/`) are complete and verified.** Replicate MD (`3.0 ns` aggregate/ligand) showed that **both `53_E_3F_Ph` and `53-(E)` keep `TRP241` (`96–99%`) and `GLN276`-H₂O (`45–78%`) consistently locked**, while whole-ligand RMSD is seed-dependent (`53_E_3F_Ph`: `2.22` / `5.52 Å` plateaued; `53-(E)`: `2.60` / `4.63 Å`, `7.64 Å` in `1–2 ns`). Another short MD run is unlikely to separate these two further; next step is committing this run and advancing `53_E_3F_Ph` + `53-(E)` to synthesis/biochemical TG2 gluten-deamidation assay handoff.
+**Checkpoint reached: Deliverable #3 (`runs/active_deliverable_03.json`) is complete and verified.** The CRO-ready synthesis & TG2 gluten-deamidation assay handoff packages the 3 final leads (`53_E_3F_Ph`, `53_E_Br_isomer`, `cand_006_E`) plus 2 matched ChEMBL active parent controls (`CHEMBL6160356`, `CHEMBL6149222`), with zero new compute and zero edits to `celiac.duckdb`, Deliverable #1, or Deliverable #2. All 6 exported files (`CSV`, `SMI`, `SDF`, `PNG`, `PDF`, `MD`) reproduce byte-for-byte; `test_deliverable_03.py` **5/5 OK**, `test_md_replicates_53.py` **4/4 OK**, `test_deliverable_02.py` **5/5 OK**, and `test_deliverable_outputs.py` **4/4 OK**.
+
+- **Deliverable #3 handoff:** [synthesis_assay_handoff.md](runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/synthesis_assay_handoff.md) · [runs/active_deliverable_03.json](runs/active_deliverable_03.json)
+- **Next step:** Commit the replicate-MD and Deliverable #3 artifacts, then send the handoff bundle (`synthesis_assay_handoff.md`, `handoff_compounds.sdf`/`.csv`/`.smi`, `handoff_2d_structures.pdf`) for synthesis and Tier 1–3 wet-lab testing.

@@ -1,0 +1,11 @@
+{
+  "deliverable_id": "deliverable_03",
+  "manifest": "runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/deliverable_03.json",
+  "manifest_sha256": "11db85e661535d997eff94ffa329a6dfbd0417f83a0b596942f06d22fc113f12",
+  "report": "runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/synthesis_assay_handoff.md",
+  "compounds_csv": "runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/handoff_compounds.csv",
+  "compounds_smi": "runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/handoff_compounds.smi",
+  "compounds_sdf": "runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/handoff_compounds.sdf",
+  "structures_png": "runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/handoff_2d_structures.png",
+  "structures_pdf": "runs/2026-12-12_03-20-53.983620Z/deliverable_03/2026-12-21_01-47-36.950952Z/handoff_2d_structures.pdf"
+}

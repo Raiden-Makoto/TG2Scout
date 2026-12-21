@@ -1,0 +1,42 @@
+{
+  "deliverable_id": "deliverable_03",
+  "status": "complete",
+  "new_compute_performed": false,
+  "new_docking_performed": false,
+  "new_qm_performed": false,
+  "new_md_performed": false,
+  "db_modified": false,
+  "source_runs": {
+    "deliverable_02_dir": "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z",
+    "md_replicates_dir": "runs/2026-12-12_03-20-53.983620Z/md_replicates_53/2026-12-20_23-04-58.523297Z",
+    "reactivity_dir": "runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z"
+  },
+  "common_intermediate_a": {
+    "smiles": "CCNCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1",
+    "formula": "C19H31N3O2",
+    "mw": 333.48,
+    "exact_mass": 333.2416,
+    "mh_plus": 334.2489,
+    "inchikey": "NZGLIBHIEVZDBU-UHFFFAOYSA-N"
+  },
+  "input_sha256": {
+    "runs/deliverable_03.toml": "2612ba822f106de13b4abcb2fd7881fb56b27160399e84d7542bfc66cc3d83ff",
+    "scripts/deliverable/export_deliverable_03.py": "3f2f41a39e46a263b9c98e0dd584bb501b2f5baa2121d8dee12b948882a0f24a",
+    "scripts/deliverable/export_deliverable_03.r": "50bc0d9defa1919b65aa06ad4ad811cbf94c3355dbfdfe0e6a262dd32e6e9e2e",
+    "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/deliverable_02.json": "0cce8223fad286d5cd6a6792e6cd38f255bbfb27a1aaac5d46ebf858b9f5fb12",
+    "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z/deliverable_02_candidates.csv": "1b9a505fcf68abb0b0d904864b0ada0f06a05898649aec295a2a1c7f2dfb918c",
+    "runs/2026-12-12_03-20-53.983620Z/md_replicates_53/2026-12-20_23-04-58.523297Z/md_replicates_53.json": "035b1c970e5970b3e953eb3bfc9a7bfb065f27d5588475302ccad82b54c0cc3d",
+    "runs/2026-12-12_03-20-53.983620Z/md_replicates_53/2026-12-20_23-04-58.523297Z/replicate_summary.csv": "b831ead420ce0a2818fc61006944cc1255d9388166cc4ab6b4de9dc6591f85de",
+    "runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z/reactivity_developability.json": "50b8156911b495c52388a6d36bd8d5b9bc45d713ddb8dd878f77ac735c6286a3",
+    "runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z/developability_profile.csv": "f0285bb30487ff14eabcd7829d171d65f8b24ebadb689b3742eaf8c6afbc13b7",
+    "runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z/warhead_reactivity.csv": "18170845c6b67a8479a881238e7eca1a4b4ee2fdce8bf46587b0f602221b65c4"
+  },
+  "output_sha256": {
+    "handoff_compounds.csv": "93af4ce228fa015b3240f1e60b5a78d101100cc81fa40e1a7b44476a1869e67b",
+    "handoff_compounds.smi": "78dce5e9c77f2611f6eda04d2186333017846bb5b4e17dd5d687bf01c8d47c66",
+    "handoff_compounds.sdf": "6fdef88be95c5821b8b3b2abbe5d23ffdfee640bec1a78fe829366b191e9f5e9",
+    "handoff_2d_structures.png": "5bf04ddb58b84371dbbc393bc0c621ed449e81687d2823a5b6adde8baa19b3e4",
+    "handoff_2d_structures.pdf": "0ffaebb6f6ad72392d88b0f49d03c3a8ff0734c4384b07659cd04dde92747ec2",
+    "synthesis_assay_handoff.md": "dcf0708b48f5dcbc6a1b99bdd7033e3f3906c437189adfd53cab311e393f6323"
+  }
+}

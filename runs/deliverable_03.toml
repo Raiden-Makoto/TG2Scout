@@ -1,0 +1,7 @@
+deliverable_id = "deliverable_03"
+output_base = "runs/2026-12-12_03-20-53.983620Z/deliverable_03"
+pointer_path = "runs/active_deliverable_03.json"
+
+deliverable_02_dir = "runs/2026-12-12_03-20-53.983620Z/deliverable_02/2026-12-20_19-30-59.829765Z"
+md_replicates_dir = "runs/2026-12-12_03-20-53.983620Z/md_replicates_53/2026-12-20_23-04-58.523297Z"
+reactivity_dir = "runs/2026-12-12_03-20-53.983620Z/reactivity_developability/2026-12-19_17-56-49.696448Z"
